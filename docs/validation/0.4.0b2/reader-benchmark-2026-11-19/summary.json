@@ -1,0 +1,317 @@
+{
+  "status": "FRESH_AND_WARM_COHORTS_ACCEPTED_C_MATH_REVIEW_PASS_WITHIN_CONTEXT_NO_GENERAL_WINNER_CLAIM",
+  "as_of_utc": "2026-11-19T15:41:20.387778+00:00",
+  "cohort_counts": {
+    "fresh_calls": 14,
+    "warm_calls": 84,
+    "total_calls": 98,
+    "fresh_pairs": 7,
+    "warm_pairs": 7,
+    "workers": 28,
+    "warm_calls_per_worker": 6,
+    "summary_unit": "paired worker pair; n=7 per endpoint"
+  },
+  "metrics": {
+    "fresh_api_read_elapsed_ms": {
+      "unit": "ms",
+      "arm_summaries": {
+        "A": {
+          "n": 7,
+          "median": 426.448555,
+          "q1_linear": 417.598562,
+          "q3_linear": 468.5316685,
+          "iqr": 50.93310650000001,
+          "min": 403.845543,
+          "max": 2096.354983
+        },
+        "B": {
+          "n": 7,
+          "median": 426.191755,
+          "q1_linear": 415.15085,
+          "q3_linear": 456.1546545,
+          "iqr": 41.0038045,
+          "min": 383.015336,
+          "max": 1503.912395
+        }
+      },
+      "paired_A_minus_B_ms": {
+        "n": 7,
+        "median": 7.10923600000001,
+        "q1_linear": -11.116505999999987,
+        "q3_linear": 46.137034,
+        "iqr": 57.25353999999999,
+        "min": -26.41383300000001,
+        "max": 592.4425880000001
+      },
+      "paired_B_lower_percent": {
+        "n": 7,
+        "median": 1.6628186871937543,
+        "q1_linear": -2.722621294853349,
+        "q3_linear": 9.876010356592225,
+        "iqr": 12.598631651445574,
+        "min": -6.193908430525697,
+        "max": 28.260604373033328
+      }
+    },
+    "fresh_dispatch_to_read_return_ms": {
+      "unit": "ms",
+      "arm_summaries": {
+        "A": {
+          "n": 7,
+          "median": 487.865667,
+          "q1_linear": 478.2234185,
+          "q3_linear": 529.8224775,
+          "iqr": 51.59905900000001,
+          "min": 467.465065,
+          "max": 2316.245193
+        },
+        "B": {
+          "n": 7,
+          "median": 486.641261,
+          "q1_linear": 475.7257065,
+          "q3_linear": 518.4533194999999,
+          "iqr": 42.727612999999906,
+          "min": 446.143355,
+          "max": 1649.837032
+        }
+      },
+      "paired_A_minus_B_ms": {
+        "n": 7,
+        "median": 7.376936999999998,
+        "q1_linear": -9.64274850000001,
+        "q3_linear": 44.793777000000034,
+        "iqr": 54.436525500000045,
+        "min": -27.399137999999994,
+        "max": 666.4081610000003
+      },
+      "paired_B_lower_percent": {
+        "n": 7,
+        "median": 1.5120836531421669,
+        "q1_linear": -2.0506222794316917,
+        "q3_linear": 8.453612395702772,
+        "iqr": 10.504234675134462,
+        "min": -5.605314103145974,
+        "max": 28.771054248227866
+      }
+    },
+    "warm_first_api_read_elapsed_ms": {
+      "unit": "ms",
+      "arm_summaries": {
+        "A": {
+          "n": 7,
+          "median": 424.251923,
+          "q1_linear": 421.176612,
+          "q3_linear": 518.9754195,
+          "iqr": 97.79880750000007,
+          "min": 416.373811,
+          "max": 621.26177
+        },
+        "B": {
+          "n": 7,
+          "median": 420.686002,
+          "q1_linear": 415.29076050000003,
+          "q3_linear": 421.7066515,
+          "iqr": 6.415890999999988,
+          "min": 403.705418,
+          "max": 448.719159
+        }
+      },
+      "paired_A_minus_B_ms": {
+        "n": 7,
+        "median": 12.66839299999998,
+        "q1_linear": 8.94119299999997,
+        "q3_linear": 97.342005,
+        "iqr": 88.40081200000003,
+        "min": -2.6912360000000035,
+        "max": 172.54261099999997
+      },
+      "paired_B_lower_percent": {
+        "n": 7,
+        "median": 3.0425527891810615,
+        "q1_linear": 2.1076552864318563,
+        "q3_linear": 18.0461210544847,
+        "iqr": 15.938465768052843,
+        "min": -0.643618888201509,
+        "max": 27.77293233414314
+      }
+    },
+    "warm_later5_per_worker_median_ms": {
+      "unit": "ms",
+      "arm_summaries": {
+        "A": {
+          "n": 7,
+          "median": 35.120468,
+          "q1_linear": 31.797159,
+          "q3_linear": 35.951326,
+          "iqr": 4.154167000000001,
+          "min": 25.656707,
+          "max": 49.435789
+        },
+        "B": {
+          "n": 7,
+          "median": 21.388943,
+          "q1_linear": 21.2691385,
+          "q3_linear": 21.846702999999998,
+          "iqr": 0.5775644999999976,
+          "min": 21.176436,
+          "max": 22.094653
+        }
+      },
+      "paired_A_minus_B_ms": {
+        "n": 7,
+        "median": 13.054511000000002,
+        "q1_linear": 10.385666,
+        "q3_linear": 14.585484500000002,
+        "iqr": 4.199818500000001,
+        "min": 4.480271000000002,
+        "max": 27.341136
+      },
+      "paired_B_lower_percent": {
+        "n": 7,
+        "median": 37.612032495878246,
+        "q1_linear": 31.950675909226714,
+        "q3_linear": 40.56756817454129,
+        "iqr": 8.61689226531458,
+        "min": 17.462377381477683,
+        "max": 55.30636114657742
+      }
+    }
+  },
+  "worker_lifetime_peak_rss_kib": {
+    "unit": "KiB",
+    "scope": "wait4-reported per-worker lifetime peak; not aggregate cgroup or whole-application memory",
+    "cohorts": {
+      "fresh": {
+        "A": {
+          "n": 7,
+          "median": 180008,
+          "q1_linear": 179822.0,
+          "q3_linear": 180018.0,
+          "iqr": 196.0,
+          "min": 179108,
+          "max": 180136
+        },
+        "B": {
+          "n": 7,
+          "median": 155236,
+          "q1_linear": 155190.0,
+          "q3_linear": 155312.0,
+          "iqr": 122.0,
+          "min": 154508,
+          "max": 155352
+        }
+      },
+      "warm": {
+        "A": {
+          "n": 7,
+          "median": 188144,
+          "q1_linear": 188050.0,
+          "q3_linear": 188218.0,
+          "iqr": 168.0,
+          "min": 187880,
+          "max": 188300
+        },
+        "B": {
+          "n": 7,
+          "median": 155308,
+          "q1_linear": 155306.0,
+          "q3_linear": 155318.0,
+          "iqr": 12.0,
+          "min": 155304,
+          "max": 155436
+        }
+      }
+    }
+  },
+  "runtime": {
+    "os": "Ubuntu 24.04 x86-64",
+    "kernel": "6.8.0-149-generic; carried same-boot runtime record, not queried during calls",
+    "glibc": "2.39; carried same-boot runtime record",
+    "python": "CPython 3.12",
+    "cpu": "1 vCPU, affinity CPU 0",
+    "vm_memory": "4 GiB WHPX VM",
+    "review": "Fresh F71 and warm W351 cohort evidence accepted within the declared finite context; C independently rechecked this packet\u2019s arithmetic.",
+    "acceptance": "F71 and W351 accepted by root within declared finite context; external clock/lifecycle receipts accepted under normal OS/log assumptions, not software-enforced TTL."
+  },
+  "arms": {
+    "A": {
+      "version": "SpinFlow 0.4.0b1",
+      "source": "0e3f896255a98dd766d73fa534951bf1ef6de725",
+      "wheel_sha256": "226459e86b5dbe914f9fb160f455503b09cf1808b94ab57e7987ca456aba2cd3",
+      "native_sha256": "a7f91a4cb82d472b0bc25dab5c3d9fd6fa671b75f1ba799805182b292abbe99b"
+    },
+    "B": {
+      "version": "private SpinFlow 0.4.0b2 rev2",
+      "source": "9c09e89ae1d2928097640f8c55451c6916ed5b53",
+      "wheel_sha256": "b6106203841b0f9d2e3d592c1817b5ca4012fc10da7b8532df9a96c5a20b01b4",
+      "native_sha256": "3d0e1b6a1bf1a21e6aad309c55baeeae54459d38732fd412cbfdb706966fd2fa"
+    }
+  },
+  "input": {
+    "kind": "one processed real NMRPipe F32 2D plane",
+    "shape": [
+      2048,
+      4096
+    ],
+    "values": 8388608,
+    "file_bytes": 33556480,
+    "input_sha256": "172884f2d6e88e14b1d50b2b458f86690fa55d075ae544f7934a34d14572021d",
+    "payload_sha256": "709b199b07ede1a972092dc22de0c633cff69d95c9d4babecaa00d3909261784",
+    "metadata_sha256": "72e93df8f3e265cd25df9ee6e29f72e5c0d4ffc1310275b4f0417513ffb18316",
+    "axis_checks": 6144,
+    "axis_bound_ppm": 2e-05,
+    "absolute_chemical_authority": "not established"
+  },
+  "method": {
+    "fresh_api": "read_one start to public read_dataset return; NumPy worker import before clock; nmrnext.io import inside read_one included",
+    "fresh_dispatch": "parent dispatch_ns to reader-return monotonic timestamp; worker startup and pre-API setup included; post-return adaptation/persistence/validation excluded",
+    "warm_first": "call index 0 in each six-call worker, same API clock as fresh",
+    "warm_steady": "per-worker median of call indices 1\u20135; seven worker medians per arm, no pooling",
+    "paired": "A-B milliseconds and per-pair 100*(A-B)/A; each endpoint summarized over seven matched pairs, do not divide group medians",
+    "summaries": "per arm and paired values: median, linear Q1/Q3/IQR, min/max; no p-values or confidence intervals",
+    "cache": "fresh means a new process, not cold OS filesystem cache; warm filesystem cache is uncontrolled"
+  },
+  "data_validation": {
+    "observed_call_records": 98,
+    "payload_receipt_hashes_expected": 98,
+    "payload_hash_matches_expected": true,
+    "all_reader_statuses_returned": true,
+    "all_worker_exits_zero_no_timeout": true,
+    "arrays_read_on_host": false,
+    "metadata_axes_recorded_per_arm": "C found all 98 per-call metadata objects semantically identical; F71/W351/root accepted full metadata, axes/roles and 6,144 coordinate checks within scope. No host array reread; absolute chemical reference remains unpromoted.",
+    "full_payload_metadata_axes_clock_postguards": "Accepted by root within exact fresh/warm cohort records; no host array reread."
+  },
+  "limitations": [
+    "No comparative NMRPipe program or end-to-end processing run: reader API only, one processed file.",
+    "Not CLI, GUI, vendor import, export, acquisition processing, or whole-app startup benchmark.",
+    "Clock and lifecycle conclusions depend on retained worker/controller receipts; external timing TTL is not enforced by the worker, subject to independent review.",
+    "RSS is per-worker lifetime diagnostic; not cgroup aggregate, application peak, or large-spectrum memory qualification.",
+    "No warm/fresh OS-cold cache claim, no fitted trend, no outlier filtering, no speed or memory winner claim.",
+    "Warm metrics remain distinct from fresh metrics; no pooling across 98 calls for inference."
+  ],
+  "sources": {
+    "predeclared_protocol_manifest": "Nov13 loader-before-after-report-prep-v1/manifest.json",
+    "predeclared_metric_definition": "Nov13 loader-before-after-report-prep-v1/metric-definition.json",
+    "fresh_transfer": "Nov13 loader-before-after-runtime2-fresh-transfer-v1/TRANSFER-freeze.json",
+    "warm_transfer": "Nov13 loader-before-after-runtime2-warm-transfer-v1/TRANSFER-freeze.json",
+    "fresh_records": "Nov13 loader-before-after-runtime2-fresh-transfer-v1/original-small/",
+    "warm_records": "Nov13 loader-before-after-runtime2-warm-transfer-v1/original-small/",
+    "warm_inventory_manifest_sha256": "2fbd9ac23d344371202edf69ffcef9bed71791f522c9f7052928859456709677",
+    "warm_inventory_bytes": 868576,
+    "warm_inventory_files": 351
+  },
+  "cohort_acceptance": {
+    "fresh": "Root accepts F71 review Bf571/cdab for 14 fresh workers; source/data/postguard evidence within declared context.",
+    "warm": "Root accepts W351 review Bf67ed95b7e4438f755491730e5f6129682674a99ffcb6069bf94981696385d46 and machine intake 81697dd06be18d1478dacad4be424c8fb61e05d4a8c5ef553bc4d600e3f88db8; eligible_metrics_cohort=true.",
+    "complete_cohort": "All 98 output payload hashes, full metadata, axes/roles, normal status, clock identity and postguards accepted within exact finite context.",
+    "remaining": "C math review PASS (58d977863dc7c45aebc4bf1986924066f4af8120a80bd33b01fcf125f4557264); no general or cross-workflow winner claim.",
+    "math_review": {
+      "status": "PASS",
+      "report_sha256": "58d977863dc7c45aebc4bf1986924066f4af8120a80bd33b01fcf125f4557264",
+      "review_json_sha256": "c506c367e837bedc4303e2c782afcdb9de5d93cf4c85e6a26aab77dcb5f8d39a",
+      "recomputation_sha256": "c0a05a2a6d863649be87fb72620fe770a03af11da96dcaea8cc87fe5668a1159",
+      "scope": "364 scalar checks; exact 98 calls and 28 RSS values; no scientific arrays opened"
+    }
+  },
+  "statistics_review": "Independent C PASS: 364 scalar comparisons rechecked all 98 calls, 28 worker-RSS rows, clocks, paired fields and arm/difference/percentage summaries to <1e-9 in displayed units; no numeric correction. Scope remains finite; this is not a general speed or memory winner claim."
+}

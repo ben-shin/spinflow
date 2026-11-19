@@ -9,3 +9,9 @@ This revision updates **cache retained-byte accounting** for eligible immutable 
 An earlier 0.4.0b2 revision had an incomplete suite and a cache-accounting finding; those remain historical results for that revision. They do not describe the current installed-suite outcome. No new-revision full original acquired-method or end-user-application acceptance is claimed.
 
 Scientific and researcher acceptance remain open. The six-of-18 fixed-target qualification failure remains in force. Full original NMRPipe protein processing, nonzero phase and LP/POLY compatibility, broader vendor/profile coverage, independent end-user reopening, and physical researcher acceptance have not been established. No stable, v1, general parity, or clinical-use claim is made.
+
+### November 17 validation checkpoint
+
+The current public release remains 0.4.0b1; 0.4.0b2 is an unreleased experimental candidate. A new archived-reference detector analysis matched all 18 deposited targets under a strict 0.002 ppm comparison, but the historical S19 result remains FAIL (50/56) and candidate processing was not evaluated by that analysis. The corrected current read-only loader preflight passed, while its matched timing cohort remains unmeasured. The authentic full protein-method scripts exist but their processing semantics are unqualified. See the [non-manual V1 closeout status](nonmanual-v1-closeout-2026-11-17.md) for the finite acceptance ledger and remaining evidence.
+
+Subsequent matched-reader measurements are reported separately in the [November 19 reader benchmark](reader-benchmark-2026-11-19/report.md).

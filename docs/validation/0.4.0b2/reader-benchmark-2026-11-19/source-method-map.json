@@ -1,0 +1,33 @@
+{
+  "status": "C_PASS_WITHIN_DECLARED_CONTEXT; NO_GENERAL_SPEED_OR_MEMORY_WINNER_CLAIM",
+  "predeclared_protocol_manifest_sha256": "15da75bdd7fde8b793639049849acd971e15bcb8ae112b27f67f4cd1142e50a6",
+  "predeclared_metric_definition_sha256": "26dec385415f57621b57675289b4f2d602d077f592fbcbac8d5def8336830d8f",
+  "matched_worker_source_sha256": "6f20636311953764099967c2ca4c7fa3debb7837801a2ec5ebb0f17c5262ecf4",
+  "fresh_transfer_freeze_sha256": "c03e35db4f7f63bf3b3e02955888ed00254d45c85fc83f5ad8cb73716d831f05",
+  "fresh_inventory_manifest_sha256": "c4a1a541869b8c436ab75ffae9527dd52f4b7458b15826cd10884213bf948806",
+  "fresh_cohort_journal_sha256": "f325fb0e977b39c949af494e02b6593c01dc34e7410fe960247f77bde4ce3b94",
+  "warm_transfer_freeze_sha256": "31fae6cc4f1209c1b5500aabd15b256c4f8d703ef6518c4adb30e14dc1a67260",
+  "warm_inventory_manifest_sha256": "2fbd9ac23d344371202edf69ffcef9bed71791f522c9f7052928859456709677",
+  "warm_cohort_journal_sha256": "8643d3ad7aa2e644bf878d5d8d55e22c62eafdaa2ed0458b9f4381e95b845e30",
+  "runtime_binding_sha256": "7133ca156b5ec80f664a8dbc32e866472b412ca4f4d6093c89dedade34e85d4e",
+  "independent_reviews": {
+    "fresh_review_md_sha256": "f571d32e32bebf362e651131eb424c094874db70f391835a46f82a203bac9514",
+    "fresh_review_json_sha256": "cdab19a1d89624184ba0d7b8d42af65e89cea5684d4e06b65767507749b06eeb",
+    "warm_review_md_sha256": "f67ed95b7e4438f755491730e5f6129682674a99ffcb6069bf94981696385d46",
+    "warm_review_json_sha256": "81697dd06be18d1478dacad4be424c8fb61e05d4a8c5ef553bc4d600e3f88db8",
+    "math_review_md_sha256": "58d977863dc7c45aebc4bf1986924066f4af8120a80bd33b01fcf125f4557264",
+    "math_review_json_sha256": "c506c367e837bedc4303e2c782afcdb9de5d93cf4c85e6a26aab77dcb5f8d39a",
+    "math_recomputation_sha256": "c0a05a2a6d863649be87fb72620fe770a03af11da96dcaea8cc87fe5668a1159",
+    "math_review_scope": "PASS; 364 scalar checks over all 98 reads, 28 RSS rows, clock conversions and summaries; no corrections"
+  },
+  "endpoint_mapping": {
+    "fresh_api_read_elapsed_ms": "read_elapsed_ns / 1e6, read_one start through public read_dataset return",
+    "fresh_dispatch_to_read_return_ms": "fresh_dispatch_to_read_ns / 1e6, dispatcher dispatch to reader return; includes startup/pre-API and excludes post-return work",
+    "warm_first_api_read_elapsed_ms": "call index 0 in each six-call worker",
+    "warm_later5_per_worker_median_ms": "median of calls 1\u20135 within each worker; seven worker values per arm"
+  },
+  "paired_calculation": "per matched pair A\u2212B milliseconds and 100*(A\u2212B)/A; summarize seven pairs; no group-median ratios or inferential statistics",
+  "rss_scope": "wait4 per-worker lifetime maximum includes setup/import/read/oracle and descendants waited for; not per-command sum, cgroup/app aggregate; orphan descendants not independently observed",
+  "privacy": "No arrays, private local paths, PIDs, command lines or usernames in public-safe output.",
+  "publication": "No publication or Git action performed."
+}

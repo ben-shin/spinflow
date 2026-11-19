@@ -1,0 +1,102 @@
+{
+  "name": "Exact retained beta2 CP313 installed full suite",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/batch-workflows"
+      ],
+      "paths": [
+        ".github/workflows/exact-cp313-installed.yml"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "jobs": {
+    "installed": {
+      "if": "github.repository == 'ben-shin/spinflow'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "QT_QPA_PLATFORM": "offscreen",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "ref": "7fb6d37a8b0ffac9002a2855f59c2f5ca2fed50c",
+            "path": "reviewed-source",
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "with": {
+            "python-version": "3.13.18"
+          }
+        },
+        {
+          "name": "Read exact owned artifact metadata",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "mkdir -p \"$RUNNER_TEMP/cp313-metadata\"\ngh api repos/ben-shin/spinflow/actions/artifacts/14002448604 > \"$RUNNER_TEMP/cp313-metadata/artifact.json\"\n"
+        },
+        {
+          "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "with": {
+            "artifact-ids": "14002448604",
+            "run-id": 43348956935,
+            "repository": "ben-shin/spinflow",
+            "github-token": "${{ github.token }}",
+            "merge-multiple": true,
+            "digest-mismatch": "error",
+            "path": "${{ runner.temp }}/exact-assets"
+          }
+        },
+        {
+          "name": "Verify retained bytes and copy fixed public test source",
+          "run": "python -I -B - <<'PY'\nimport hashlib,json,os,pathlib,subprocess,shutil,zipfile\ntemp=pathlib.Path(os.environ['RUNNER_TEMP']); meta=temp/'cp313-metadata'; assets=temp/'exact-assets'\ndef digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()\nrecord=json.loads((meta/'artifact.json').read_bytes())\nassert record['id']==14002448604 and record['name']=='spinflow-experimental-release-assets'\nassert record['expired'] is False and record['size_in_bytes']==1010782\nassert record['digest']=='sha256:d1e78f23eac0fc689a589ff91fad67f271ee2f279b97efa8105b767bb12ca29a'\nassert record['workflow_run']['id']==43348956935\nassert record['workflow_run']['head_sha']=='9c09e89ae1d2928097640f8c55451c6916ed5b53'\nEXPECTED_ASSETS={'build-manifest.json': {'bytes': 4327, 'sha256': '9eee5cd1c951f235f8a40dbbdbafe67f113b204ecee0e5f769d28f3101f7cc13'}, 'install-spinflow.py': {'bytes': 11078, 'sha256': '4edeea8b08f667795fe0a1323cdcd79bd20f982af5f467d955c2577578666166'}, 'SHA256SUMS': {'bytes': 486, 'sha256': '0c007ae6bc61514d0b93901662017f4a7f6b6610c7c7dc82d64f3d7d357e4d87'}, 'spinflow-0.4.0b2-cp312-cp312-linux_x86_64.whl': {'bytes': 407246, 'sha256': 'b6106203841b0f9d2e3d592c1817b5ca4012fc10da7b8532df9a96c5a20b01b4'}, 'spinflow-0.4.0b2-cp313-cp313-linux_x86_64.whl': {'bytes': 406894, 'sha256': '40e2879706a92a41a4369280f09c03fbfecd202ea23a6d05efcfdf2b60cb09d5'}, 'spinflow-0.4.0b2.tar.gz': {'bytes': 195141, 'sha256': '43a58fdc72a2173cc97086372eebd39726c9020c398da45075d54519a3d29ae7'}}\nassert {p.name for p in assets.iterdir()}==set(EXPECTED_ASSETS)\nfor name,pin in EXPECTED_ASSETS.items():\n    p=assets/name\n    assert p.is_file() and not p.is_symlink() and p.stat().st_size==pin['bytes'] and digest(p)==pin['sha256']\nmanifest=json.loads((assets/'build-manifest.json').read_bytes())\nassert manifest['commit']=='9c09e89ae1d2928097640f8c55451c6916ed5b53'\nsource=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'reviewed-source'\nassert subprocess.check_output(['git','rev-parse','HEAD'],cwd=source,text=True).strip()=='7fb6d37a8b0ffac9002a2855f59c2f5ca2fed50c'\ntarget=temp/'outside checkout test source'\ntarget.mkdir()\ntracked=subprocess.check_output(['git','ls-files','-z'],cwd=source).decode().split('\\0')[:-1]\ncopied=[]\nfor name in tracked:\n    src=source/name; dst=target/name\n    assert src.is_file() and not src.is_symlink()\n    dst.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(src,dst)\n    assert src.read_bytes()==dst.read_bytes()\n    copied.append({'path':name,'bytes':dst.stat().st_size,'sha256':digest(dst)})\nassert not (target/'.git').exists() and not (target/'.artifacts').exists()\nassert digest(target/'tests/import_origin_support.py')=='a8ce5faf4017b9956555ad66348d3ecdf60448247d18aee525c1daff618c0576'\nassert digest(target/'tests/test_import_origin_support.py')=='0e62d04c2fae9cc61e482aa5019dedf7390d34a34d17b8ce5069aa533822115a'\n(meta/'source-and-assets.json').write_text(json.dumps({'test_source':'7fb6d37a8b0ffac9002a2855f59c2f5ca2fed50c','package_source':manifest['commit'],'assets':EXPECTED_ASSETS,'tracked_source_files':copied},indent=2)+'\\n')\nPY\n"
+        },
+        {
+          "name": "Install Qt runtime libraries",
+          "run": "sudo apt-get update && sudo apt-get install -y libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0"
+        },
+        {
+          "name": "Install retained binary wheel in new spaced prefix",
+          "run": "set -euo pipefail\npython -m venv \"$RUNNER_TEMP/Spin Flow CP313 exact\"\n\"$RUNNER_TEMP/Spin Flow CP313 exact/bin/python\" -I -B -m pip install --only-binary=:all: 'pip==26.2.2'\n\"$RUNNER_TEMP/Spin Flow CP313 exact/bin/python\" -I -B -m pip install --only-binary=:all: \"$RUNNER_TEMP/exact-assets/spinflow-0.4.0b2-cp313-cp313-linux_x86_64.whl[gui,plot]\" 'pytest==9.2.0'\n\"$RUNNER_TEMP/Spin Flow CP313 exact/bin/python\" -I -B -m pip check\n\"$RUNNER_TEMP/Spin Flow CP313 exact/bin/python\" -I -B -m pip freeze --all > \"$RUNNER_TEMP/cp313-metadata/pip-freeze.txt\"\n"
+        },
+        {
+          "name": "Run complete installed parent suite outside checkout",
+          "timeout-minutes": 15,
+          "run": "set -euo pipefail\nunset PYTHONPATH\ncd \"$RUNNER_TEMP\"\n\"$RUNNER_TEMP/Spin Flow CP313 exact/bin/python\" -I -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,importlib.metadata,json,os,sys,sysconfig,zipfile,xml.etree.ElementTree as ET\ntemp=Path(os.environ['RUNNER_TEMP']); out=temp/'cp313-metadata'; tests=temp/'outside checkout test source'; prefix=temp/'Spin Flow CP313 exact'\nassert sys.version_info[:2]==(3,13) and Path(sys.prefix).resolve()==prefix\nassert sys.flags.isolated and sys.flags.dont_write_bytecode and not sys.flags.optimize\nassert 'PYTHONPATH' not in os.environ and str(tests/'src') not in sys.path\nassert all(not key.startswith('SPINFLOW_') for key in os.environ)\nassert not (tests/'.artifacts').exists()\nsys.path.append(str(tests/'tests/reference')); sys.path.append(str(tests/'tests'))\nimport pytest,nmrnext,nmrnext.model,nmrnext._native,numpy,scipy,h5py,matplotlib,pyqtgraph,PySide6\nassert pytest.__version__=='9.2.0'\nassert PySide6.__version__==importlib.metadata.version('PySide6-Essentials')==importlib.metadata.version('shiboken6')=='6.12.0'\ninstalled={d.metadata['Name'].lower().replace('-','_') for d in importlib.metadata.distributions()}\nassert not installed.intersection({'pyside6','pyside6_addons','pyside6_webengine','pyside6_pdf'})\npackage=Path(nmrnext.__file__).resolve().parent\nassert package==Path(sysconfig.get_path('purelib')).resolve()/'nmrnext' and package.is_relative_to(prefix)\nassert Path(pytest.__file__).resolve().is_relative_to(prefix)\nwheel=temp/'exact-assets/spinflow-0.4.0b2-cp313-cp313-linux_x86_64.whl'\ndef digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()\nassert digest(wheel)=='40e2879706a92a41a4369280f09c03fbfecd202ea23a6d05efcfdf2b60cb09d5'\nEXPECTED_PINS={'__init__.py': {'bytes': 207, 'sha256': 'c9bb7becfe00f3dd4ea9da507011da883d830b0e10757653234103a2118e0a3d'}, '__main__.py': {'bytes': 48, 'sha256': '935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d'}, '_block_engine.py': {'bytes': 12376, 'sha256': '4e4d09fb1333c6eb7e1810b281756a29ac7a23d8c873819ae60768948f49fd11'}, '_execution_cache.py': {'bytes': 6261, 'sha256': 'ff84e745ae4bcba766f049af480e129faa3ae1f207b20e9aa2122d70c79fa432'}, '_identity.py': {'bytes': 5176, 'sha256': '7936f086515588ae8df786f11b963a3516c8ca04ddcc9e6d7b2475aab688af26'}, '_native.cpython-313-x86_64-linux-gnu.so': {'bytes': 499888, 'sha256': '40a92be7c4d9d2f86d6607863dd1a5d135082177d9e4b48b758318fe1f09ea6e'}, '_viewport.py': {'bytes': 11205, 'sha256': '0dfc4a63c634c2b5d72521bd8a21ccc3631081def5368ee4692322c0dc5f5d8e'}, 'analysis.py': {'bytes': 58380, 'sha256': 'd8d7e1fdd77d1288d255d6f9de6b97d0a29831bf9f752c9b3349c55fd50889a8'}, 'assignments.py': {'bytes': 13552, 'sha256': '5f41c4597a20ecdda44f89d4e7f58d56f16b1f9318afb5bcc2ce64cb51951a08'}, 'batch.py': {'bytes': 35918, 'sha256': 'a7121c4c156552a5dec66744668f6ad83728a9a54880a7e64d81ce241194980f'}, 'blocks.py': {'bytes': 20774, 'sha256': '684db90b3eadf2dc09371741fb46e9baea90101a16734a9c9697594bd8c91379'}, 'bruker.py': {'bytes': 6159, 'sha256': '111079327c2c0ec83a944dc28e21735b84878b8b1d11d88738efd5858b1a3b3c'}, 'cli.py': {'bytes': 40405, 'sha256': 'ca90c2063bcb30713275e291795e1982e6c1b9d515d6030df2f9ecff3834826b'}, 'demo.py': {'bytes': 2808, 'sha256': '76c0b9949fa2d77657959a9351558d986d3ceb49db65aa9d091f6d5b030b6902'}, 'errors.py': {'bytes': 354, 'sha256': 'eba6b3c23ef9bd13df876994fe4e9746929bbdc7bfbf42993ad915b43b8943d4'}, 'figures.py': {'bytes': 14999, 'sha256': '199fda8dd431397123d6529b0c77998767e375ebeb1d20ca3ceff1621be71b8c'}, 'gui.py': {'bytes': 198430, 'sha256': 'e3660cdecd3100a2341e3ce42a85951582c3afdf602f11e9fb592750318faa4b'}, 'io/__init__.py': {'bytes': 48546, 'sha256': 'c7736c531103b5cc4a7267a30ea3e140efdb6cb2ac172cfd45e0ccfdd9d70d4f'}, 'io/bruker2d.py': {'bytes': 10598, 'sha256': 'ceabfa5af3836b05a3ffaf8f323d7f9c353373aafddf4e7efe6073c78ee9d398'}, 'io/headers.py': {'bytes': 9150, 'sha256': '398dd65f2c7591d6eb452d55835147706bc99097a0870ed664c6aa173e7944b8'}, 'io/jcamp.py': {'bytes': 6895, 'sha256': '236f0b7e99597f058e481b632c130ba5ba3e6fe39d201c5c0111d782b8759e05'}, 'io/varian.py': {'bytes': 11342, 'sha256': 'fd638450811ec8991e20f408e4777ecb3c705435d02207aefc0e02afbd59b14a'}, 'model.py': {'bytes': 15082, 'sha256': 'e9020f06b0b2ff99740c38e3efd7f8c029cc86f1d68a2b1124d6fc55157cd512'}, 'operations.py': {'bytes': 27494, 'sha256': '9eff0dbc222b7f5672b36f3846036558fd82ad6a30cdbf54a01e64f9435e4d4e'}, 'pipe_script.py': {'bytes': 13068, 'sha256': 'd79c50e5b54c98a8269058bc31ad7cb952c025f92ca693b6489bca707cafc686'}, 'planning.py': {'bytes': 3151, 'sha256': '989375d3b2a7eda95fcc1149ec72b47ab762b93f0407676cd60130bda0e09f09'}, 'regions.py': {'bytes': 7039, 'sha256': '3aa18c61c03ca9869abef3345414c34e43bbd8414165726a896300055507f6f5'}, 'session.py': {'bytes': 49654, 'sha256': '40525bcfa3590c933fcfe384af70441982f1c2806e4b43f30c05f0a1c623b565'}, 'support.json': {'bytes': 3927, 'sha256': '06daf2d486a87122c434e1f2d402a32b12c3a75d35e5d7936411dfbb24034a6f'}, 'support.py': {'bytes': 698, 'sha256': '2ed249cf0d31ac7c14962eb65345e733e769dc928d06238707f9c6f1b3d67b84'}, 'workflow_bundle.py': {'bytes': 4376, 'sha256': '67e131ec075f04d9d9d03f8a6ecf3d0f2fcda9a1d313bf1fefa7e756a8dece1b'}}\npins=[]\nwith zipfile.ZipFile(wheel) as z:\n    names=[n for n in z.namelist()if n.startswith('nmrnext/')and not n.endswith('/')]\n    assert len(names)==len(set(names))==31 and set(names)=={'nmrnext/'+n for n in EXPECTED_PINS}\n    for name,pin in EXPECTED_PINS.items():\n        p=package/name; data=z.read('nmrnext/'+name)\n        assert not p.is_symlink() and p.resolve()==p and p.stat().st_size==pin['bytes']\n        assert p.read_bytes()==data and digest(p)==pin['sha256']\n        pins.append({'path':str(p),**pin})\nassert digest(Path(nmrnext._native.__file__))=='40a92be7c4d9d2f86d6607863dd1a5d135082177d9e4b48b758318fe1f09ea6e'\nimport import_origin_support\nimport_origin_support.register_installed_origin(wheel,'40e2879706a92a41a4369280f09c03fbfecd202ea23a6d05efcfdf2b60cb09d5',pins)\n# Parent uses installed code. Unmodified CLI children may explicitly force source.\nos.chdir(tests); (tests/'.tmp').mkdir(exist_ok=True)\nargv=['-q','-ra','-x','--maxfail=1','--import-mode=importlib','-o','pythonpath=','-o','cache_dir='+str(temp/'cp313-pytest-cache'),'--basetemp='+str(temp/'cp313-pytest'),'--junitxml='+str(out/'full-suite.xml'),'tests']\nbefore={'python':sys.version,'prefix':str(prefix),'package_source':'9c09e89ae1d2928097640f8c55451c6916ed5b53','test_source':'7fb6d37a8b0ffac9002a2855f59c2f5ca2fed50c','argv':argv,'pins':pins,'module_origins':{m.__name__:m.__file__ for m in (pytest,nmrnext,nmrnext.model,nmrnext._native,numpy,scipy,h5py,matplotlib,pyqtgraph,PySide6)},'source_forced_CLI_children_NOT_installed_native_coverage':True,'cache_data_not_fetched':True}\n(out/'before-suite.json').write_text(json.dumps(before,indent=2)+'\\n')\nstatus=pytest.main(argv)\norigins={name:str(Path(m.__file__).resolve())for name,m in sys.modules.items()if(name=='nmrnext'or name.startswith('nmrnext.'))and getattr(m,'__file__',None)}\norigin_ok=all(Path(p).is_relative_to(package)for p in origins.values())\npins_ok=all(Path(r['path']).stat().st_size==r['bytes'] and digest(Path(r['path']))==r['sha256'] for r in pins)\nreport=ET.parse(out/'full-suite.xml').getroot()\ncases=list(report.iter('testcase')); skips=[{'classname':c.get('classname'),'name':c.get('name'),'reason':c.find('skipped').get('message')}for c in cases if c.find('skipped') is not None]\ncounts={'testcases':len(cases),'skipped':len(skips),'failures':len(list(report.iter('failure'))),'errors':len(list(report.iter('error'))),'junit_tests_including_subtests':sum(int(s.get('tests','0'))for s in report.iter('testsuite'))}\n# Unchanged H7fb test files equal the accepted CP312 overlay. No adaptive skips.\nexpected={'testcases':1296,'skipped':16,'failures':0,'errors':0,'junit_tests_including_subtests':1397}\nresult={'pytest_status':int(status),'counts':counts,'expected_counts_from_accepted_CP312_same_tests':expected,'skips':skips,'module_origins':origins,'installed_origins_exact':origin_ok,'all31_files_unchanged':pins_ok,'full_suite_complete':status==0 and counts==expected and origin_ok and pins_ok,'scope':'CP313 retained wheel parent installed; explicit source-forced children excluded from installed-native claim; no acquired-data/performance/V1 acceptance claim'}\n(out/'suite-result.json').write_text(json.dumps(result,indent=2)+'\\n')\nassert origin_ok and pins_ok\nif status: raise SystemExit(status)\nassert counts==expected,counts\nPY\n"
+        },
+        {
+          "name": "Bound metadata collection even after failure",
+          "if": "always()",
+          "id": "bound",
+          "run": "python -I -B - <<'PY'\nimport hashlib,json,os,pathlib\np=pathlib.Path(os.environ['RUNNER_TEMP'])/'cp313-metadata'\nallowed={'artifact.json','source-and-assets.json','pip-freeze.txt','before-suite.json','full-suite.xml','suite-result.json'}\nassert p.is_dir()\nobserved={f.name for f in p.iterdir()}; assert observed<=allowed\nrows=[]\nfor f in sorted(p.iterdir()):\n    assert f.is_file() and not f.is_symlink() and f.stat().st_size<=2**20\n    rows.append({'name':f.name,'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})\nassert sum(r['bytes']for r in rows)<=4*2**20\n(p/'metadata-manifest.json').write_text(json.dumps({'files':rows,'missing':sorted(allowed-observed),'metadata_only':True},indent=2)+'\\n')\nPY\n"
+        },
+        {
+          "name": "Retain only bounded result metadata",
+          "if": "always() && steps.bound.outcome == 'success'",
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "with": {
+            "name": "exact-cp313-installed-metadata",
+            "if-no-files-found": "error",
+            "retention-days": 14,
+            "path": "${{ runner.temp }}/cp313-metadata/"
+          }
+        }
+      ]
+    }
+  }
+}
