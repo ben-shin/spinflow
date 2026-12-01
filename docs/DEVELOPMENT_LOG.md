@@ -205,3 +205,34 @@ and checked against the existing parser. The targeted Windows selection passed
 44 tests in 37.63 s, zero skips. Scientific code, models and numerical gates
 were unchanged by these repairs; actual supported-ABI installed kit/X11 and
 live Ubuntu external comparisons remain separate CI gates.
+
+The [first exact-commit delivery CI run](https://github.com/ben-shin/spinflow/actions/runs/46615741370)
+is retained as a failed observation: two jobs passed and three failed. Both
+headless ABI suites passed 1,369 tests and 103 subtests (11 unavailable-public-data
+skips, three GUI-name deselections), and both installed wheel/sdist smokes passed.
+The Qt source suite passed 1,555 tests and 117 subtests with nine data skips;
+one new offscreen source probe incorrectly hit the installed driver's Linux
+X11 admission guard. That source-only probe now explicitly isolates only the
+X11 admission check; the distributed driver's real xcb requirement is unchanged.
+The CP312 artifact uploaded, but the runtime artifact-list lookup could not
+match its finalized ID. Delivery now reads that exact ID through GitHub REST,
+checks parent commit/run/name/size/digest, and preserves the raw body with normal
+cross-host credential isolation. The original CP313 transfer and fresh offline
+install succeeded, including the 48-member pre-import audit.
+
+CP313 then exposed four near-zero cells in the worker's combined rounded-trig
+oracle/FFT comparison: maximum discrepancy 7.612e-11 against its 2e-11 absolute
+threshold. This original comparison remains explicitly evaluated and reported
+as a diagnostic, including any FAIL and mismatch count. Independent diagnosis
+found the rounded analytic oracle itself 6.827e-11 from the exact ideal delta.
+The repair separates unchanged raw physics checks (3e-12 absolute/relative),
+strict transform parity on exactly the same actual samples (2e-11), and the
+already frozen full ideal-spectrum gate (2e-11 relative and 16,384×2e-11 absolute).
+No scientific algorithm or gate changed. A Windows source probe measured raw
+error 1.893e-14, same-input transform error 3.573e-13, signed peak
+16,384.00000000003 and true zero-background maximum 3.189e-11; its original
+joint diagnostic still failed four cells at 7.473e-11. These values describe
+that source probe, not a replacement claim of installed Linux success.
+The original live Ubuntu independent QuTiP comparisons passed all 51 coherent
+and 82 open-model checks. Supported-ABI installed kit/X11 delivery is rerun
+on the reviewed harness repair; the first failed run is not rewritten as green.

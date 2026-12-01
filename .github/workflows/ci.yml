@@ -12,6 +12,9 @@ jobs:
   headless:
     name: Ubuntu 24.04 / Python ${{ matrix.python-version }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -100,12 +103,10 @@ jobs:
           path: ${{ runner.temp }}/spinforge-user-test-${{ matrix.python-tag }}.zip
       - name: Download the exact user artifact for acceptance
         if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
-        uses: actions/download-artifact@v8
-        with:
-          artifact-ids: ${{ steps.user-kit.outputs.artifact-id }}
-          path: ${{ runner.temp }}/spinforge-downloaded
-          skip-decompress: true
-          digest-mismatch: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .venv/bin/python -B tools/fetch_spinforge_ci_artifact.py --artifact-id "${{ steps.user-kit.outputs.artifact-id }}" --run-id "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" --receipt "$RUNNER_TEMP/spinforge-user-test-${{ matrix.python-tag }}.build.json" --output "$RUNNER_TEMP/spinforge-downloaded"
       - name: Verify downloaded ZIP and run the actual installed user launcher
         if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
         env:
@@ -151,6 +152,7 @@ jobs:
           retention-days: 7
           path: |
             ${{ runner.temp }}/spinforge-user-test-${{ matrix.python-tag }}.build.json
+            ${{ runner.temp }}/spinforge-downloaded/download-proof.json
             ${{ runner.temp }}/spinforge-user-reports/**/*.json
             ${{ runner.temp }}/spinforge-user-reports/**/*.md
             ${{ runner.temp }}/spinforge-user-reports/**/*.csv

@@ -104,6 +104,16 @@ feedback form. It walks through real edit/predict/reveal controls, comparison
 against a supplied synthetic spectrum, optional bounded Explore controls and
 the 2D display. The same [exercise is readable here](spinforge-kit-exercise.md).
 
+The States report keeps the original rounded-trigonometry/full-FFT comparison
+as an explicit diagnostic, with its original threshold, discrepancy and any
+FAIL. Near-zero bins can expose accumulated rounding already present in that
+analytic input. Separate mandatory checks retain the raw signed physics gates,
+strict transform parity using the identical actual samples, and the previously
+frozen full ideal-spectrum gate, signed peak and zero-background measurement.
+The [development record](DEVELOPMENT_LOG.md#spinforge-user-test-candidate--2026-12-01)
+retains the first failed delivery and explains those distinct checks; a
+diagnostic mismatch is not relabelled as an allclose pass.
+
 This is a bounded educational candidate. Named small-spin analytical cases,
 [independent coherent](spinforge-external-validation.md) and
 [open-model QuTiP controls](spinforge-external-validation-open.md), public-data
