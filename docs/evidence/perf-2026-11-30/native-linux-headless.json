@@ -1,0 +1,232 @@
+{
+  "candidate": {
+    "archive_sha256": "01c73da53fa2c2fa3f6b1114a5873280be38997c81fe9a02073f0ae80dba6595",
+    "base_commit": "515bb90203fb4a0056a279e5af865c90417ca477",
+    "canonical_git_license_correction": {
+      "canonical_sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+      "git_blob": "e466b0dfda14f3a7c8ece512937eb99c8b7b6d68",
+      "original_sha256": "5494773a5dcf654c0c3c844fbb11cfc4f898ea0ea44cf467f29e5c99097da6e7",
+      "path": "third_party/pybind11/LICENSE",
+      "test_predicate_changed": false
+    },
+    "license_byte_details": {
+      "git_blob_CRLF": 0,
+      "git_blob_LF": 29,
+      "git_blob_bytes": 1684,
+      "windows_CRLF": 29,
+      "windows_archive_bytes": 1713
+    },
+    "original_manifest_sha256": "e0979bdae87b27ab000a1366325e28f57e303fbf9c898723a79b50856ce1f98e",
+    "runtime_and_test_bytes_unchanged": true,
+    "source_file_count": 390
+  },
+  "causality_limit": "Combined environment correction, not a controlled one-variable A/B/A experiment. Standard wheel rebuild changed native binary bytes despite identical C++ inputs. No general DrvFS safety or performance conclusion; initial failures retained.",
+  "environment": {
+    "Qt_installed": false,
+    "affinity_count": 16,
+    "cpu": {
+      "model name": "AMD Ryzen 7 9800X3D 8-Core Processor",
+      "vendor_id": "AuthenticAMD"
+    },
+    "distribution": {
+      "ID": "ubuntu",
+      "PRETTY_NAME": "Ubuntu 26.04.1 LTS",
+      "VERSION_ID": "26.04"
+    },
+    "environment_scope": "isolated workspace venv, standard PyPI wheels; no sudo or system package modifications",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logical_cpu_count": 16,
+    "machine": "x86_64",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "versions": {
+      "Pygments": "2.21.0",
+      "cmake": "4.4.4",
+      "h5py": "3.16.0",
+      "iniconfig": "2.3.1",
+      "ninja": "1.13.2",
+      "nmrglue": "0.12",
+      "numpy": "2.5.4",
+      "packaging": "26.4",
+      "pathspec": "1.1.1",
+      "pip": "26.2.2",
+      "pluggy": "1.7.0",
+      "pybind11": "3.1.0",
+      "pytest": "9.2.0",
+      "scikit_build_core": "1.1.1",
+      "scipy": "1.18.1",
+      "spinflow": "0.4.0b2"
+    },
+    "wsl": "WSL2 as indicated by kernel; host wsl.exe version recorded separately",
+    "wsl_version": "3.0.5.0"
+  },
+  "failure_reconciliation": [
+    {
+      "correction": "normal candidate installation into isolated native Linux venv",
+      "initial": "isolated CLI child could not import nmrnext",
+      "unchanged_tests": "PASS"
+    },
+    {
+      "correction": "interpreter/package/source moved from DrvFS to native Linux filesystem",
+      "initial": "Bruker CLI subprocess exceeded unchanged 3s timeout",
+      "unchanged_tests": "PASS"
+    },
+    {
+      "correction": "test scratch moved to native Linux filesystem",
+      "initial": "two replacement-marker lifecycle cases failed on DrvFS",
+      "unchanged_tests": "PASS; original DrvFS failure remains an environment-specific limitation, not disproven"
+    },
+    {
+      "correction": "exact original base Git LF blob in isolated source only",
+      "initial": "pybind11 LICENSE hash mismatch from29CRLF bytes",
+      "unchanged_tests": "PASS"
+    }
+  ],
+  "final_native_filesystem_run": {
+    "counts": {
+      "deselected": 3,
+      "failed": 0,
+      "passed": 1206,
+      "subtests_passed": 87
+    },
+    "diagnostic_elapsed_seconds": 42.642409850959666,
+    "exitcode": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1293
+    },
+    "source_and_native_unchanged": true,
+    "status": "PASS"
+  },
+  "focused_environment_recheck": {
+    "counts": {
+      "failed": 0,
+      "passed": 9,
+      "subtests_passed": 2
+    },
+    "diagnostic_elapsed_seconds": 4.133117873920128,
+    "exitcode": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 11
+    },
+    "source_and_native_unchanged": true,
+    "status": "PASS"
+  },
+  "initial_drvfs_run": {
+    "counts": {
+      "deselected": 3,
+      "failed": 10,
+      "passed": 1198,
+      "subtests_passed": 85
+    },
+    "diagnostic_elapsed_seconds": 316.5306433059741,
+    "exitcode": 1,
+    "junit": {
+      "errors": 0,
+      "failures": 10,
+      "skipped": 0,
+      "tests": 1293
+    },
+    "source_and_native_unchanged": true,
+    "status": "FAIL"
+  },
+  "local_evidence_sha256": {
+    "LICENSE.git-515": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+    "correct_environment.py": "67a507177c26d1375e274b873781f57cc6d71db4c1dd3f6fcc1c7fac0686cb95",
+    "headless-r1-preflight.json": "00e79285fc670f9f0994feb8fe9159803510d4ad083ebd394d417ff13d0bd77b",
+    "headless-r1-result.json": "e408220092672635c8960a7817334d32742bce62298aa42eefc91e91ea028be4",
+    "headless-r1.log": "b2bfa7c8c15cd0cd3a6bc5fc5f7bf96fa583b2cd7b119ac737ba91b892604f2f",
+    "headless-r1.xml": "a9765fafc025be6b7c5af9d94ee8cb6b3fa194bf2538abbacf2e0d190a194ba9",
+    "license-diagnosis.json": "10c01b0957f6eccc9f177034127f1e37a6ae46581fb57f05299c3c2f24d5ec9f",
+    "native-fs-context.json": "85b81105dc8c090962e4c8bffe43d04da67f7b2f55b9e8e8ee8736a6e6209245",
+    "native-fs-focused-result.json": "2608fdba55573252f27caa1478bed512e0a7bb90cd63a91e539acaf78b1e638f",
+    "native-fs-focused.log": "fa380dedd4cca762988b096910087bb9fc4b6b02824e2ed23283bc7b2137cd9d",
+    "native-fs-focused.xml": "8fe9a16da55450c45b4351ec9e33a1aa2d2a99cdda7f28791b4363860fdd7373",
+    "native-fs-headless-result.json": "07ad30864988154c2667bf8cbce1263450b67ac76652a93c02111754ab315728",
+    "native-fs-headless.log": "de62a4920e142f20614dc9c152604ab1fb40e91df9e35cace277ef9546d79500",
+    "native-fs-headless.xml": "37a4fbaca542eb200f961546e55f746ca03c919cd9eab8dcae77b5ce92f964cf",
+    "native-fs-preflight.json": "73a0ba551930b039bbff8b3108331f283a7b76a97316b165006d5959b6b4c237",
+    "package_receipt.py": "c7bc00fc0465ce71db275cf9967159831dfd91b44eaeb5e4c5a36ef21866cdff",
+    "run_headless.py": "a9c9402af4fedc7aacb3e6ebe71000494d56e4c89c2f2c14f17da62d0e72122b",
+    "run_native_fs.py": "c0be66b91878f77f9261d39406f02ae73fed0dcda449b1dfcecfc21087353d4b"
+  },
+  "native": {
+    "build_mode": "standard isolated scikit-build wheel, single build job; private exact Ubuntu dev headers",
+    "bytes": 512184,
+    "headers_package": "libpython3.14-dev=3.14.4-1ubuntu0.2",
+    "headers_package_sha256": "6f2e99c80311934d0a031bb12fe2faca684b05e5b6bb225fe9a07a5c05fdb3da",
+    "name": "_native.cpython-314-x86_64-linux-gnu.so",
+    "native_inputs_equal_base": {
+      "CMakeLists.txt": "94a7c03a363ff29f3a428f04a7218a5166643dccb45aec2afc6b3426a7d198c6",
+      "cpp/native.cpp": "0bfadca736413e008fafbac495eaea934a10631c0607ff34d7927d60abb61ae0",
+      "cpp/vendor/pocketfft/pocketfft_hdronly.h": "518a95c552aeaee352aa30122137cd9e135d23c91e2863d9272aaa758744c86d",
+      "pyproject.toml": "7e3ef5906459612a7cb28b52da43a6d97f4fdecd5f2cbc786eb0173c46612026"
+    },
+    "prior_manual_cmake_native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b",
+    "same_binary_claim": false,
+    "sha256": "c637b7d2cc982842cffe562bc1e018520cd39638eee26178fe4d4d2fc1ea5732",
+    "version": "0.4.0b2",
+    "wheel_bytes": 413499,
+    "wheel_name": "spinflow-0.4.0b2-cp314-cp314-linux_x86_64.whl",
+    "wheel_sha256": "d9687e966dbb811cc05f570e27a5c7f60aa07f2ff8749301b831b2808cb846ff"
+  },
+  "origin_guards": {
+    "all390_source_postpins_match_except_explicit_original_git_license": true,
+    "isolated_installed_import_origin_verified": true,
+    "source_and_installed_native_equal": true,
+    "source_import_origin_verified": true,
+    "wheel_installed_source_python_members_equal": {
+      "nmrnext/__init__.py": "c9bb7becfe00f3dd4ea9da507011da883d830b0e10757653234103a2118e0a3d",
+      "nmrnext/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "nmrnext/_block_engine.py": "4e4d09fb1333c6eb7e1810b281756a29ac7a23d8c873819ae60768948f49fd11",
+      "nmrnext/_execution_cache.py": "ff84e745ae4bcba766f049af480e129faa3ae1f207b20e9aa2122d70c79fa432",
+      "nmrnext/_identity.py": "7936f086515588ae8df786f11b963a3516c8ca04ddcc9e6d7b2475aab688af26",
+      "nmrnext/_viewport.py": "59d6d91355226b610ea5054d6fd1283cf95c12d649c89aaf916ffe51caea02a1",
+      "nmrnext/analysis.py": "5d3386060c0d889b99d02818fa3ee264e3c9bb9e55df5c857862106ed08df791",
+      "nmrnext/assignments.py": "601633f19fd08264b62b7afd3d35f82df2eb5fc8b3c0c14e39d519e035a8d445",
+      "nmrnext/batch.py": "5b8bde49c6300765f4aed2cea6e69103a473988612b16b5a315a692748b3d62b",
+      "nmrnext/blocks.py": "684db90b3eadf2dc09371741fb46e9baea90101a16734a9c9697594bd8c91379",
+      "nmrnext/bruker.py": "111079327c2c0ec83a944dc28e21735b84878b8b1d11d88738efd5858b1a3b3c",
+      "nmrnext/cli.py": "ecac3ad54ddb48af090990057ba12c4126f00f5ed3f84ccf12eaf7db9aa54885",
+      "nmrnext/demo.py": "76c0b9949fa2d77657959a9351558d986d3ceb49db65aa9d091f6d5b030b6902",
+      "nmrnext/errors.py": "eba6b3c23ef9bd13df876994fe4e9746929bbdc7bfbf42993ad915b43b8943d4",
+      "nmrnext/figures.py": "199fda8dd431397123d6529b0c77998767e375ebeb1d20ca3ceff1621be71b8c",
+      "nmrnext/gui.py": "4bccc33bb28456f70358d90196331b5d0beff685cdbe0fab811b1cf389b70f6f",
+      "nmrnext/io/__init__.py": "c7736c531103b5cc4a7267a30ea3e140efdb6cb2ac172cfd45e0ccfdd9d70d4f",
+      "nmrnext/io/bruker2d.py": "ceabfa5af3836b05a3ffaf8f323d7f9c353373aafddf4e7efe6073c78ee9d398",
+      "nmrnext/io/headers.py": "398dd65f2c7591d6eb452d55835147706bc99097a0870ed664c6aa173e7944b8",
+      "nmrnext/io/jcamp.py": "236f0b7e99597f058e481b632c130ba5ba3e6fe39d201c5c0111d782b8759e05",
+      "nmrnext/io/varian.py": "fd638450811ec8991e20f408e4777ecb3c705435d02207aefc0e02afbd59b14a",
+      "nmrnext/model.py": "e9020f06b0b2ff99740c38e3efd7f8c029cc86f1d68a2b1124d6fc55157cd512",
+      "nmrnext/operations.py": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3",
+      "nmrnext/pipe_script.py": "d79c50e5b54c98a8269058bc31ad7cb952c025f92ca693b6489bca707cafc686",
+      "nmrnext/planning.py": "989375d3b2a7eda95fcc1149ec72b47ab762b93f0407676cd60130bda0e09f09",
+      "nmrnext/regions.py": "3aa18c61c03ca9869abef3345414c34e43bbd8414165726a896300055507f6f5",
+      "nmrnext/session.py": "40525bcfa3590c933fcfe384af70441982f1c2806e4b43f30c05f0a1c623b565",
+      "nmrnext/support.py": "2ed249cf0d31ac7c14962eb65345e733e769dc928d06238707f9c6f1b3d67b84",
+      "nmrnext/workflow_bundle.py": "67e131ec075f04d9d9d03f8a6ecf3d0f2fcda9a1d313bf1fefa7e756a8dece1b"
+    }
+  },
+  "schema": "spinflow.native-linux-headless-perf-r1.v1",
+  "scope": {
+    "Qt": "not installed; GUI/plot scope excluded exactly as CI; separate Windows offscreen evidence applies",
+    "command": "python -B -m pytest -q -ra --ignore=tests/gui --ignore=tests/plot --ignore=tests/cli/test_plot_cli.py -k \"not test_gui_\"",
+    "parent_import": "verified source src plus tests; exact candidate also normally installed for isolated subprocess tests",
+    "public_cached_fixtures": "existing approved BMRB bmse000001 Bruker1D/2D and Varian coverage caches, original hash guards, no download",
+    "scientific_limit": "does not alter legacy S19 50/56 strict magnitude gate FAIL or other release qualification",
+    "scratch_and_environment": "native Linux temporary filesystem",
+    "suite": "existing full CI headless scope",
+    "version_binding": "isolated immutable R1 snapshot with canonical base Git license; final committed CI remains authoritative"
+  },
+  "status": "PASS_CORRECTED_ENVIRONMENT_WITH_ORIGINAL_FAILURE_RETAINED",
+  "unchanged_invariants": [
+    "No production or test logic edits",
+    "No timeout, tolerance, precision or scope relaxation",
+    "No system package install or ABI override",
+    "No timing-performance claim from suite elapsed time"
+  ]
+}

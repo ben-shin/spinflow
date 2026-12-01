@@ -1,0 +1,15 @@
+# Native Linux validation of the combined R1 candidate
+
+The unchanged CI headless suite passed on Ubuntu 26.04.1 / WSL2, CPython 3.14.4: **1,206 passed, 87 subtests passed, 3 deselected, zero failures or skips**. JUnit recorded 1,293 successful outcomes. The three GUI-name deselections and GUI/plot directory exclusions match the existing headless CI command. Qt was absent; this is not Linux GUI qualification.
+
+The tested immutable R1 archive is `01c73da53fa2c2fa3f6b1114a5873280be38997c81fe9a02073f0ae80dba6595`; its 390-file manifest is `e0979bdae87b27ab000a1366325e28f57e303fbf9c898723a79b50856ce1f98e`. Runtime and test bytes remained unchanged. One packaging byte correction restored `third_party/pybind11/LICENSE` from the original base Git blob: the Windows archive had 1,713 bytes / 29 CRLF; the unchanged Git file has 1,684 bytes / 29 LF and SHA256 `83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb`. The test's original exact-hash predicate was preserved; no tracked file was edited.
+
+A normal source wheel was built and installed in an isolated native Linux temporary directory, using unchanged C++ inputs from base `515bb90203fb4a0056a279e5af865c90417ca477`. The CP314 extension SHA256 is `c637b7d2cc982842cffe562bc1e018520cd39638eee26178fe4d4d2fc1ea5732`. The standard wheel build produces different bytes from the earlier manual CMake build; no identical-binary claim is made. All 29 Python package files match between source, wheel and installation. Source and isolated installed origins were verified, and both use the same new native binary. All source/native post-run guards passed.
+
+Existing approved public Bruker 1D/2D and Varian caches were enabled with the original tests' hash checks. No new acquisition data was downloaded, no scientific tolerance changed, and no legacy qualification gate was relabelled. The historical S19 50/56 strict magnitude gate remains FAIL.
+
+The initial DrvFS/source-only run is retained: 10 failure outcomes, 1,198 passed and 85 subtests passed. It lacked an installed distribution for isolated CLI children, exceeded an unchanged three-second subprocess startup limit, failed two replacement-marker lifecycle cases on DrvFS, and encountered the CRLF licence mismatch. After ordinary installation, native Linux filesystem placement and restoration of the original Git licence bytes, all nine parent failure cases and their two subtests passed; the complete unchanged headless scope then passed in 42.27 seconds. No assertion, timeout or scope was relaxed.
+
+This is a combined environment correction, **not a controlled one-variable A/B/A experiment**. The original DrvFS lifecycle failure remains recorded as an environment-specific limitation. The suite elapsed times are diagnostic, not performance benchmark evidence. Final CI on the exact committed canonical checkout remains authoritative.
+
+The adjacent JSON contains exact versions, hashes, suite counts, source/member guards and digests of the retained local logs. It contains no acquired arrays, private absolute paths, executable binaries or host identity.
