@@ -89,10 +89,15 @@ class _OpenPropagators:
         return propagator
 
     def apply(self, propagator, densities):
-        vector = np.concatenate([density.reshape(-1, order='F') for density in densities])
+        # Each site is column-major, with whole sites concatenated in A/B
+        # order. Swapping only the matrix axes gives that same packed order.
+        # After the first propagation this is already a contiguous view, so
+        # acquisition keeps the packed state without copying it each dwell.
+        vector = densities.swapaxes(1, 2).reshape(-1)
         evolved = propagator @ vector
-        return np.stack([part.reshape((self.dimension, self.dimension), order='F')
-                         for part in np.split(evolved, self.site_count)])
+        # Match the former per-site F strides exactly; the fresh matvec result
+        # owns the storage, independently of both input state and propagator.
+        return evolved.reshape(self.site_count, self.dimension, self.dimension).swapaxes(1, 2)
 
 
 def _populations(exchange, times):

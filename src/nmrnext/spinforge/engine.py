@@ -141,6 +141,37 @@ def _cancel(cancel):
     if answer:
         raise NMRNextError('SIMULATION_CANCELLED', 'Simulation was cancelled; no complete result')
 
+class _CoherentContext:
+    """Bounded setup shared only by rows of one admitted States experiment.
+
+    States changes event durations and cycle RF phases, not the spin system,
+    initial density, acquisition, or detection. No cache survives a public call.
+    """
+
+    def __init__(self, normalized):
+        spin_ids = tuple((spin['id'] for spin in normalized['spins']))
+        operators = spin_operators(spin_ids)
+        dimension = 2 ** len(spin_ids)
+        initial_density = sum((term['coefficient'] * product_operator(spin_ids, term['operators']) for term in normalized['initial']), np.zeros((dimension, dimension), dtype=np.complex128))
+        base = _hamiltonian(normalized, operators)
+        acquisition = normalized['acquisition']
+        acquisition_h = _hamiltonian(normalized, operators, acquisition['decouple'])
+        selected = operators[acquisition['spin']]
+        detect = selected['x'] + 1j * selected['y']
+        normalization = float(np.trace(selected['x'] @ selected['x']).real)
+        self.spin_ids = spin_ids
+        self.operators = operators
+        self.dimension = dimension
+        self.initial_density = initial_density
+        self.base = base
+        self.acquisition = acquisition
+        self.acquisition_h = acquisition_h
+        self.selected = selected
+        self.detect = detect
+        self.normalization = normalization
+        self.propagators = _Propagators()
+
+
 def simulate(project, *, progress=None, cancel=None, max_memory_bytes=MAX_MEMORY_BYTES, max_work=MAX_WORK):
     """Propagate a finite project after admission; callbacks receive no arrays.
 
@@ -153,16 +184,83 @@ def simulate(project, *, progress=None, cancel=None, max_memory_bytes=MAX_MEMORY
     if 'dynamics' in normalized:
         from .open_dynamics import _simulate_open
         return _simulate_open(normalized, plan, progress=progress, cancel=cancel)
-    spin_ids = tuple((spin['id'] for spin in normalized['spins']))
-    operators = spin_operators(spin_ids)
-    dimension = 2 ** len(spin_ids)
-    initial_density = sum((term['coefficient'] * product_operator(spin_ids, term['operators']) for term in normalized['initial']), np.zeros((dimension, dimension), dtype=np.complex128))
-    base = _hamiltonian(normalized, operators)
-    acquisition = normalized['acquisition']
-    acquisition_h = _hamiltonian(normalized, operators, acquisition['decouple'])
-    selected = operators[acquisition['spin']]
-    detect = selected['x'] + 1j * selected['y']
-    normalization = float(np.trace(selected['x'] @ selected['x']).real)
+    return _simulate_coherent(normalized, plan, progress=progress, cancel=cancel)
+
+
+def _evolve_coherent_sequence(normalized, context, cycle, position, history, *,
+                              cycle_index=0, position_index=0, completed=0,
+                              total=0, progress=None, cancel=None):
+    """Ordinary event propagation, shared by retained and temporary histories."""
+    initial_density = context.initial_density
+    operators, base, propagators = context.operators, context.base, context.propagators
+    density = initial_density.copy()
+    history[0] = density
+    for index, event in enumerate(normalized['events']):
+        _cancel(cancel)
+        kind = event['kind']
+        phases = cycle['phase_offsets_deg'].get(event['id'], {})
+        if kind == 'pulse':
+            segments = [(_rf(event['rotations'], operators, phases, ideal=True), 1.0)]
+        elif kind == 'gradient':
+            hamiltonian = base.copy()
+            for spin in normalized['spins']:
+                hamiltonian -= GAMMA_RAD_S_T[spin['isotope']] * event['strength_T_per_m'] * position * operators[spin['id']]['z']
+            segments = [(hamiltonian, event['duration_s'])]
+        elif kind == 'shaped':
+            segments = ((base + _rf(segment['channels'], operators, phases), segment['duration_s']) for segment in event['segments'])
+        elif kind == 'irradiation':
+            segments = [(base + _rf(event['channels'], operators, phases), event['duration_s'])]
+        else:
+            segments = [(base, event['duration_s'])]
+        for hamiltonian, duration in segments:
+            _cancel(cancel)
+            propagator = propagators.get(hamiltonian, duration)
+            density = propagator @ density @ propagator.conj().T
+        history[index + 1] = density
+        completed += 1
+        _callback(progress, {'stage': 'sequence', 'completed': completed, 'total': total, 'event_id': event['id'], 'cycle': cycle_index, 'position': position_index})
+    return density, completed
+
+
+def _acquire_coherent_batch(context, densities, receiver_weights):
+    """At most eight independent scans, with unchanged per-dwell recurrence.
+
+    Matrix products and traces use NumPy's ordinary batched matrix operations.
+    Receiver arithmetic remains scalar: vectorized complex multiplication can
+    round differently. Callers with progress/cancellation use the scalar path.
+    The largest temporary FID is 8*4096*16 = 512 KiB, within the existing
+    4 MiB working-array allowance in each admitted row plan.
+    """
+    count = len(densities)
+    if not 1 <= count <= 8:
+        raise NMRNextError('SPINFORGE_RESOURCE_LIMIT', 'Coherent acquisition batch exceeds eight scans')
+    points = context.acquisition['points']
+    propagator = context.propagators.get(context.acquisition_h, context.acquisition['dwell_s'])
+    adjoint = propagator.conj().T
+    fids = np.zeros((count, points), dtype=np.complex128)
+    for point in range(points):
+        traces = (densities @ context.detect).trace(axis1=-2, axis2=-1)
+        for scan in range(count):
+            fids[scan, point] += receiver_weights[scan] * traces[scan] / context.normalization
+        if point + 1 < points:
+            densities = propagator @ densities @ adjoint
+    return fids
+
+
+def _simulate_coherent(normalized, plan, *, progress=None, cancel=None, context=None):
+    """Private executor for detached, fully admitted coherent project rows."""
+    if context is None:
+        context = _CoherentContext(normalized)
+    spin_ids = context.spin_ids
+    operators = context.operators
+    dimension = context.dimension
+    initial_density = context.initial_density
+    base = context.base
+    acquisition = context.acquisition
+    acquisition_h = context.acquisition_h
+    selected = context.selected
+    detect = context.detect
+    normalization = context.normalization
     positions = normalized['ensemble']['positions_m']
     weights = normalized['ensemble']['weights']
     cycles = normalized['phase_cycle']
@@ -172,45 +270,25 @@ def simulate(project, *, progress=None, cancel=None, max_memory_bytes=MAX_MEMORY
     for event in normalized['events']:
         elapsed = sum((s['duration_s'] for s in event['segments'])) if event['kind'] == 'shaped' else event.get('duration_s', 0.0)
         times.append(times[-1] + elapsed)
-    propagators = _Propagators()
+    propagators = context.propagators
     acquire_u = propagators.get(acquisition_h, acquisition['dwell_s'])
+    acquire_adjoint = acquire_u.conj().T
     total = len(cycles) * len(positions) * (len(normalized['events']) + acquisition['points'])
     completed = 0
     for cycle_index, cycle in enumerate(cycles):
         for position_index, position in enumerate(positions):
-            density = initial_density.copy()
-            history[cycle_index, position_index, 0] = density
-            for index, event in enumerate(normalized['events']):
-                _cancel(cancel)
-                kind = event['kind']
-                phases = cycle['phase_offsets_deg'].get(event['id'], {})
-                if kind == 'pulse':
-                    segments = [(_rf(event['rotations'], operators, phases, ideal=True), 1.0)]
-                elif kind == 'gradient':
-                    hamiltonian = base.copy()
-                    for spin in normalized['spins']:
-                        hamiltonian -= GAMMA_RAD_S_T[spin['isotope']] * event['strength_T_per_m'] * position * operators[spin['id']]['z']
-                    segments = [(hamiltonian, event['duration_s'])]
-                elif kind == 'shaped':
-                    segments = ((base + _rf(segment['channels'], operators, phases), segment['duration_s']) for segment in event['segments'])
-                elif kind == 'irradiation':
-                    segments = [(base + _rf(event['channels'], operators, phases), event['duration_s'])]
-                else:
-                    segments = [(base, event['duration_s'])]
-                for hamiltonian, duration in segments:
-                    _cancel(cancel)
-                    propagator = propagators.get(hamiltonian, duration)
-                    density = propagator @ density @ propagator.conj().T
-                history[cycle_index, position_index, index + 1] = density
-                completed += 1
-                _callback(progress, {'stage': 'sequence', 'completed': completed, 'total': total, 'event_id': event['id'], 'cycle': cycle_index, 'position': position_index})
+            density, completed = _evolve_coherent_sequence(
+                normalized, context, cycle, position, history[cycle_index, position_index],
+                cycle_index=cycle_index, position_index=position_index,
+                completed=completed, total=total, progress=progress, cancel=cancel)
             phase = np.exp(-1j * math.radians(acquisition['receiver_phase_deg'] + cycle['receiver_phase_deg']))
+            receiver_weight = weights[position_index] * phase
             for point in range(acquisition['points']):
                 if point % 32 == 0:
                     _cancel(cancel)
-                cycle_fids[cycle_index, point] += weights[position_index] * phase * np.trace(density @ detect) / normalization
+                cycle_fids[cycle_index, point] += receiver_weight * (density @ detect).trace() / normalization
                 if point + 1 < acquisition['points']:
-                    density = acquire_u @ density @ acquire_u.conj().T
+                    density = acquire_u @ density @ acquire_adjoint
                 completed += 1
                 if point % 32 == 31 or point + 1 == acquisition['points']:
                     _callback(progress, {'stage': 'acquisition', 'completed': completed, 'total': total, 'event_id': 'acquisition', 'cycle': cycle_index, 'position': position_index})

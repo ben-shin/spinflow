@@ -1,0 +1,3096 @@
+{
+  "affinity": [
+    0
+  ],
+  "baseline_commit": "0ab989058c08363c23ae700b80cdb65377764178",
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "blas": [
+      {
+        "library": "libscipy_openblas64_-f48b354e.so",
+        "package": "numpy",
+        "query": "scipy_openblas_get_num_threads64_",
+        "threads": 1
+      },
+      {
+        "library": "libscipy_openblas-5f890258.so",
+        "package": "scipy",
+        "query": "scipy_openblas_get_num_threads",
+        "threads": 1
+      }
+    ],
+    "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b",
+    "ready": true,
+    "versions": {
+      "h5py": "3.16.0",
+      "numpy": "2.5.4",
+      "python": "3.14.4",
+      "scipy": "1.18.1"
+    }
+  },
+  "environment_limits": "WSL Ubuntu26/CP314 extra platform; source/output on native Linux tempFS, existing dependency venv on mounted workspace; warm/uncontrolled OS/code caches; no environment changes duringAB; no general desktop/GUI latency claim",
+  "formal_raw_sha256": "6ef20477252acf1f68582641bd2c0c157518b34984eaa783c50928f4c83cbfe0",
+  "historical_validation": "Baseline0ab9890 retains unrelated4-of-5CI mixedQt sourceprobe issue; performance task doesnotrepair it; ordinary topicCI/installed kits separate",
+  "kind": "spinforge_perf3_linux_results",
+  "measured_candidate_tree": "e4005615da3bb9b42234fa4172966b05d75b4233",
+  "native_lineage": {
+    "build_file_differences": {
+      "CMakeLists.txt": {
+        "baseline_canonical_sha256": "e280567edd79aea9b924bf7d51373a6cfc5c69049bc83bc22556944910ce5e9b",
+        "older_build_raw_sha256": "94a7c03a363ff29f3a428f04a7218a5166643dccb45aec2afc6b3426a7d198c6"
+      },
+      "pyproject.toml": {
+        "baseline_canonical_sha256": "3ad3e0bc74050ffff9927b0a9aa7894cbfca8329b1c62ce07ac20ce114d337fd",
+        "older_build_raw_sha256": "7e3ef5906459612a7cb28b52da43a6d97f4fdecd5f2cbc786eb0173c46612026"
+      }
+    },
+    "build_lineage": "Existing Nov30 private-header nativebuild sourcebase515bb902; numericC++ inputs matchbaseline0ab; no newnativeoptimization claim",
+    "bytes": 557272,
+    "native_file": "_native.cpython-314-x86_64-linux-gnu.so",
+    "native_version": "0.4.0b2",
+    "numerical_inputs_verified": {
+      "cpp/native.cpp": "0bfadca736413e008fafbac495eaea934a10631c0607ff34d7927d60abb61ae0",
+      "cpp/vendor/pocketfft/pocketfft_hdronly.h": "518a95c552aeaee352aa30122137cd9e135d23c91e2863d9272aaa758744c86d"
+    },
+    "policy": "Same exact fingerprintednative module botharms; currentC++ andpocketfft identical, olderCMake/pyproject rawpinsdiffer (lineendings/packageconfiguration), source/wheel finalCI separately freshbuilds",
+    "sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+  },
+  "pair_order": [
+    "AB",
+    "BA",
+    "AB",
+    "BA",
+    "AB",
+    "BA",
+    "AB"
+  ],
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "postexec_memory": {
+    "driver_sha256": "e1d1bb582c06371eab1548e2027576c6218928e0aaeb6d55f7bb7bc511862a84",
+    "kind": "spinforge_perf3_postexec_memory_supplement",
+    "protocol_sha256": "0cef5620c9a2bb30db1f9bee26c3937b2fce628b7113ab855d557b02dd2badbd",
+    "records": {
+      "fresh_cli_simulate": {
+        "A": [
+          {
+            "VmHWM_kib": 118844,
+            "VmRSS_kib": 118472,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 118844
+          },
+          {
+            "VmHWM_kib": 118972,
+            "VmRSS_kib": 118504,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 118972
+          },
+          {
+            "VmHWM_kib": 118824,
+            "VmRSS_kib": 118424,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 118824
+          }
+        ],
+        "B": [
+          {
+            "VmHWM_kib": 73176,
+            "VmRSS_kib": 72192,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 73176
+          },
+          {
+            "VmHWM_kib": 73288,
+            "VmRSS_kib": 72332,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 73288
+          },
+          {
+            "VmHWM_kib": 73164,
+            "VmRSS_kib": 72276,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 73164
+          }
+        ],
+        "agreement": [
+          {
+            "array_bytes_identical": true,
+            "arrays_exact": true,
+            "max_abs_error": 0.0,
+            "metadata_provenance": "exact",
+            "native_file_exact": true
+          },
+          {
+            "array_bytes_identical": true,
+            "arrays_exact": true,
+            "max_abs_error": 0.0,
+            "metadata_provenance": "exact",
+            "native_file_exact": true
+          },
+          {
+            "array_bytes_identical": true,
+            "arrays_exact": true,
+            "max_abs_error": 0.0,
+            "metadata_provenance": "exact",
+            "native_file_exact": true
+          }
+        ]
+      },
+      "fresh_cli_validate": {
+        "A": [
+          {
+            "VmHWM_kib": 111892,
+            "VmRSS_kib": 111892,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 111732
+          },
+          {
+            "VmHWM_kib": 111868,
+            "VmRSS_kib": 111868,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 111712
+          },
+          {
+            "VmHWM_kib": 111820,
+            "VmRSS_kib": 111820,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": true,
+              "numpy": true,
+              "scipy": true
+            },
+            "ru_maxrss_kib": 111684
+          }
+        ],
+        "B": [
+          {
+            "VmHWM_kib": 18716,
+            "VmRSS_kib": 18716,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          },
+          {
+            "VmHWM_kib": 18708,
+            "VmRSS_kib": 18708,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          },
+          {
+            "VmHWM_kib": 18628,
+            "VmRSS_kib": 18628,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          }
+        ],
+        "agreement": [
+          {
+            "stdout": "exact"
+          },
+          {
+            "stdout": "exact"
+          },
+          {
+            "stdout": "exact"
+          }
+        ]
+      },
+      "fresh_python_noop": {
+        "A": [
+          {
+            "VmHWM_kib": 11716,
+            "VmRSS_kib": 11716,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          },
+          {
+            "VmHWM_kib": 11636,
+            "VmRSS_kib": 11636,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          },
+          {
+            "VmHWM_kib": 11652,
+            "VmRSS_kib": 11652,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          }
+        ],
+        "B": [
+          {
+            "VmHWM_kib": 11688,
+            "VmRSS_kib": 11688,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          },
+          {
+            "VmHWM_kib": 11696,
+            "VmRSS_kib": 11696,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          },
+          {
+            "VmHWM_kib": 11664,
+            "VmRSS_kib": 11664,
+            "exit": 0,
+            "loaded": {
+              "PySide6": false,
+              "h5py": false,
+              "numpy": false,
+              "scipy": false
+            },
+            "ru_maxrss_kib": 24732
+          }
+        ],
+        "agreement": [
+          {
+            "stdout": "exact"
+          },
+          {
+            "stdout": "exact"
+          },
+          {
+            "stdout": "exact"
+          }
+        ]
+      },
+      "warm_pipeline": {
+        "A": [
+          {
+            "after_checks": {
+              "VmHWM_kib": 122332,
+              "VmRSS_kib": 120656,
+              "ru_maxrss_kib": 122332
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 119180,
+              "VmRSS_kib": 118660,
+              "ru_maxrss_kib": 119180
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 121964,
+              "VmRSS_kib": 120332,
+              "ru_maxrss_kib": 121964
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 118732,
+              "VmRSS_kib": 118324,
+              "ru_maxrss_kib": 118732
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 122244,
+              "VmRSS_kib": 120604,
+              "ru_maxrss_kib": 122244
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 119084,
+              "VmRSS_kib": 118588,
+              "ru_maxrss_kib": 119084
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          }
+        ],
+        "B": [
+          {
+            "after_checks": {
+              "VmHWM_kib": 77316,
+              "VmRSS_kib": 75612,
+              "ru_maxrss_kib": 77316
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 74064,
+              "VmRSS_kib": 73620,
+              "ru_maxrss_kib": 74064
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 77588,
+              "VmRSS_kib": 75864,
+              "ru_maxrss_kib": 77588
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 74224,
+              "VmRSS_kib": 73844,
+              "ru_maxrss_kib": 74224
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 77672,
+              "VmRSS_kib": 75976,
+              "ru_maxrss_kib": 77672
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 74284,
+              "VmRSS_kib": 73928,
+              "ru_maxrss_kib": 74284
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          }
+        ],
+        "agreement": [
+          {
+            "arrays": {
+              "raw_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              },
+              "spectrum_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              }
+            },
+            "callbacks": "exact",
+            "complete_metadata_provenance": "exact",
+            "native_file_exact": true
+          },
+          {
+            "arrays": {
+              "raw_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              },
+              "spectrum_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              }
+            },
+            "callbacks": "exact",
+            "complete_metadata_provenance": "exact",
+            "native_file_exact": true
+          },
+          {
+            "arrays": {
+              "raw_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              },
+              "spectrum_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              }
+            },
+            "callbacks": "exact",
+            "complete_metadata_provenance": "exact",
+            "native_file_exact": true
+          }
+        ]
+      },
+      "warm_simulate": {
+        "A": [
+          {
+            "after_checks": {
+              "VmHWM_kib": 122508,
+              "VmRSS_kib": 120648,
+              "ru_maxrss_kib": 122508
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 115240,
+              "VmRSS_kib": 115240,
+              "ru_maxrss_kib": 115132
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 122572,
+              "VmRSS_kib": 120672,
+              "ru_maxrss_kib": 122572
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 115192,
+              "VmRSS_kib": 115192,
+              "ru_maxrss_kib": 114976
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 122304,
+              "VmRSS_kib": 120484,
+              "ru_maxrss_kib": 122304
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 115044,
+              "VmRSS_kib": 115044,
+              "ru_maxrss_kib": 114848
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          }
+        ],
+        "B": [
+          {
+            "after_checks": {
+              "VmHWM_kib": 77440,
+              "VmRSS_kib": 75608,
+              "ru_maxrss_kib": 77440
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 69812,
+              "VmRSS_kib": 69472,
+              "ru_maxrss_kib": 69812
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 77668,
+              "VmRSS_kib": 75828,
+              "ru_maxrss_kib": 77668
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 70072,
+              "VmRSS_kib": 69764,
+              "ru_maxrss_kib": 70072
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          },
+          {
+            "after_checks": {
+              "VmHWM_kib": 77712,
+              "VmRSS_kib": 75880,
+              "ru_maxrss_kib": 77712
+            },
+            "after_task_before_checks": {
+              "VmHWM_kib": 70016,
+              "VmRSS_kib": 69732,
+              "ru_maxrss_kib": 70016
+            },
+            "blas": [
+              {
+                "library": "libscipy_openblas64_-f48b354e.so",
+                "package": "numpy",
+                "query": "scipy_openblas_get_num_threads64_",
+                "threads": 1
+              },
+              {
+                "library": "libscipy_openblas-5f890258.so",
+                "package": "scipy",
+                "query": "scipy_openblas_get_num_threads",
+                "threads": 1
+              }
+            ],
+            "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b"
+          }
+        ],
+        "agreement": [
+          {
+            "arrays": {
+              "raw_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              },
+              "spectrum_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              }
+            },
+            "callbacks": "exact",
+            "complete_metadata_provenance": "exact",
+            "native_file_exact": true
+          },
+          {
+            "arrays": {
+              "raw_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              },
+              "spectrum_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              }
+            },
+            "callbacks": "exact",
+            "complete_metadata_provenance": "exact",
+            "native_file_exact": true
+          },
+          {
+            "arrays": {
+              "raw_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              },
+              "spectrum_data": {
+                "byte_identical": true,
+                "exact": true,
+                "max_abs_error": 0.0
+              }
+            },
+            "callbacks": "exact",
+            "complete_metadata_provenance": "exact",
+            "native_file_exact": true
+          }
+        ]
+      }
+    },
+    "scope": "three fresh processes/arm, post-exec /proc VmHWM; no retiming or replacement of original ru_maxrss observations"
+  },
+  "protocol_sha256": "5c0742e0fd60dd12b88f75a4d53a8e21f3e7b42d7bf6d48305a4d2ac075b52a1",
+  "results": {
+    "fresh_cli_help/inept-1024": {
+      "after": {
+        "median_ms": 61.435668,
+        "milliseconds": [
+          61.58403,
+          60.316892,
+          61.435668,
+          60.637663,
+          62.418505,
+          62.44245,
+          58.434526
+        ],
+        "range_ms": [
+          58.434526,
+          62.44245
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 274.084642,
+        "milliseconds": [
+          239.416679,
+          266.473251,
+          272.999618,
+          278.729151,
+          279.342997,
+          282.132484,
+          274.084642
+        ],
+        "range_ms": [
+          239.416679,
+          282.132484
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          88.38499999999999,
+          89.742,
+          86.201,
+          85.23599999999999,
+          87.14099999999999,
+          90.114,
+          86.269
+        ],
+        "B": [
+          41.714,
+          40.366,
+          39.928,
+          39.626999999999995,
+          40.934,
+          40.381,
+          39.532
+        ]
+      },
+      "median_speedup": 4.461327611836173,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          42300,
+          42300,
+          42300,
+          42300,
+          42300,
+          42300,
+          42300
+        ],
+        "B": [
+          42300,
+          42300,
+          42300,
+          42300,
+          42300,
+          42300,
+          42300
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        3.887642283234793,
+        4.417887629223336,
+        4.443666470754416,
+        4.596634124900229,
+        4.4753234157082105,
+        4.518280176386416,
+        4.690457179373714
+      ]
+    },
+    "fresh_cli_simulate/cpmg-exchange-1024": {
+      "after": {
+        "median_ms": 962.373282,
+        "milliseconds": [
+          962.373282,
+          976.662588,
+          963.355442,
+          883.003608,
+          932.054922,
+          904.582365,
+          1001.204791
+        ],
+        "range_ms": [
+          883.003608,
+          1001.204791
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 2177.236258,
+        "milliseconds": [
+          2193.489147,
+          2171.705917,
+          2144.759293,
+          2203.91939,
+          2186.007494,
+          2177.236258,
+          2140.072
+        ],
+        "range_ms": [
+          2140.072,
+          2203.91939
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          643.2750000000001,
+          637.933,
+          617.27,
+          627.831,
+          632.2749999999999,
+          636.541,
+          623.53
+        ],
+        "B": [
+          251.519,
+          250.52199999999996,
+          247.294,
+          241.246,
+          252.133,
+          251.54699999999997,
+          247.426
+        ]
+      },
+      "median_speedup": 2.2623614960249903,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          117140,
+          117088,
+          117068,
+          117108,
+          117264,
+          117304,
+          117272
+        ],
+        "B": [
+          71708,
+          71644,
+          71660,
+          71908,
+          71860,
+          71680,
+          71624
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.279249837902295,
+        2.2235989621013315,
+        2.226342634809136,
+        2.49593475047273,
+        2.3453633926520907,
+        2.4068966434029475,
+        2.1374967631372432
+      ]
+    },
+    "fresh_cli_simulate/cpmg-t2-1024": {
+      "after": {
+        "median_ms": 984.679801,
+        "milliseconds": [
+          941.690946,
+          934.402551,
+          1003.577304,
+          1003.262518,
+          984.679801,
+          985.967123,
+          951.744246
+        ],
+        "range_ms": [
+          934.402551,
+          1003.577304
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 2155.030659,
+        "milliseconds": [
+          2239.825633,
+          2178.918413,
+          2150.694291,
+          2153.090014,
+          2155.030659,
+          2134.836598,
+          2191.389359
+        ],
+        "range_ms": [
+          2134.836598,
+          2239.825633
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          622.162,
+          637.426,
+          642.4309999999999,
+          620.55,
+          619.117,
+          652.138,
+          627.605
+        ],
+        "B": [
+          248.444,
+          249.79299999999998,
+          253.20999999999998,
+          249.48999999999998,
+          246.761,
+          252.483,
+          253.052
+        ]
+      },
+      "median_speedup": 2.1885598311364163,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          116852,
+          117264,
+          117264,
+          117100,
+          117080,
+          117404,
+          117052
+        ],
+        "B": [
+          71564,
+          71756,
+          71748,
+          71532,
+          71744,
+          71824,
+          71800
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.3785145673472363,
+        2.3318840586084826,
+        2.1430280282623846,
+        2.1460883620890936,
+        2.1885598311364163,
+        2.165220876234024,
+        2.3024981429727496
+      ]
+    },
+    "fresh_cli_simulate/inept-1024": {
+      "after": {
+        "median_ms": 968.233288,
+        "milliseconds": [
+          989.669665,
+          968.233288,
+          946.80634,
+          911.246463,
+          996.490063,
+          918.520419,
+          987.772296
+        ],
+        "range_ms": [
+          911.246463,
+          996.490063
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 2165.847691,
+        "milliseconds": [
+          2173.31343,
+          2238.281256,
+          2115.371753,
+          2137.569689,
+          2202.078086,
+          2084.946321,
+          2165.847691
+        ],
+        "range_ms": [
+          2084.946321,
+          2238.281256
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          611.174,
+          624.77,
+          623.568,
+          622.353,
+          610.6989999999998,
+          606.7929999999999,
+          631.29
+        ],
+        "B": [
+          244.04099999999997,
+          243.313,
+          247.415,
+          246.79299999999998,
+          244.584,
+          243.23299999999998,
+          248.08599999999998
+        ]
+      },
+      "median_speedup": 2.236906867221859,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          116316,
+          116708,
+          116428,
+          116512,
+          116332,
+          116416,
+          116784
+        ],
+        "B": [
+          71044,
+          71268,
+          71120,
+          71156,
+          71008,
+          71180,
+          70944
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.195998833610809,
+        2.3117169010202425,
+        2.234217984852108,
+        2.3457645936563707,
+        2.20983446575523,
+        2.2698965399918887,
+        2.192658874692716
+      ]
+    },
+    "fresh_cli_simulate/states-128x512": {
+      "after": {
+        "median_ms": 1223.743054,
+        "milliseconds": [
+          1217.280481,
+          1212.174209,
+          1223.743054,
+          1215.476717,
+          1248.040049,
+          1227.679139,
+          1228.238931
+        ],
+        "range_ms": [
+          1212.174209,
+          1248.040049
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 3327.428972,
+        "milliseconds": [
+          3334.710833,
+          3327.428972,
+          3296.96697,
+          3355.361221,
+          3233.329197,
+          3347.799225,
+          3214.74347
+        ],
+        "range_ms": [
+          3214.74347,
+          3355.361221
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          1746.619,
+          1795.1570000000002,
+          1766.728,
+          1793.9720000000002,
+          1772.3479999999997,
+          1749.056,
+          1780.5500000000002
+        ],
+        "B": [
+          492.7199999999999,
+          501.749,
+          499.204,
+          495.46099999999996,
+          501.606,
+          495.01800000000003,
+          504.151
+        ]
+      },
+      "median_speedup": 2.719058515693933,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          127200,
+          127240,
+          127296,
+          127176,
+          127548,
+          127188,
+          127164
+        ],
+        "B": [
+          81764,
+          81648,
+          81764,
+          81948,
+          81852,
+          81760,
+          81908
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.7394761396818947,
+        2.745008883454969,
+        2.6941660336484325,
+        2.760531052607567,
+        2.5907255136489615,
+        2.726933380758537,
+        2.617360017551829
+      ]
+    },
+    "fresh_cli_simulate/states-64x256": {
+      "after": {
+        "median_ms": 1049.455248,
+        "milliseconds": [
+          1069.851713,
+          974.647378,
+          1011.570511,
+          1052.028637,
+          1038.973525,
+          1049.455248,
+          1084.234232
+        ],
+        "range_ms": [
+          974.647378,
+          1084.234232
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 2550.91489,
+        "milliseconds": [
+          2566.721066,
+          2618.905737,
+          2598.204365,
+          2550.91489,
+          2546.132143,
+          2452.643828,
+          2536.491266
+        ],
+        "range_ms": [
+          2452.643828,
+          2618.905737
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          973.387,
+          993.5039999999999,
+          988.326,
+          959.4379999999999,
+          969.024,
+          969.0229999999999,
+          974.4889999999999
+        ],
+        "B": [
+          324.219,
+          331.762,
+          323.674,
+          319.637,
+          326.704,
+          324.7,
+          323.866
+        ]
+      },
+      "median_speedup": 2.430703829307069,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          119420,
+          119428,
+          119500,
+          119048,
+          119200,
+          119208,
+          119240
+        ],
+        "B": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.3991372213655557,
+        2.6870289666956864,
+        2.5684856732641546,
+        2.424758034414609,
+        2.450622736512944,
+        2.337063760149971,
+        2.3394310852196005
+      ]
+    },
+    "fresh_cli_validate/inept-1024": {
+      "after": {
+        "median_ms": 62.679985,
+        "milliseconds": [
+          62.411877,
+          62.662225,
+          63.289985,
+          62.422172,
+          62.679985,
+          63.539729,
+          63.388108
+        ],
+        "range_ms": [
+          62.411877,
+          63.539729
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 2185.475921,
+        "milliseconds": [
+          2217.300189,
+          2037.427076,
+          2098.157703,
+          2121.290201,
+          2185.475921,
+          2187.072528,
+          2224.439371
+        ],
+        "range_ms": [
+          2037.427076,
+          2224.439371
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          600.576,
+          615.533,
+          619.753,
+          618.5889999999999,
+          599.7699999999999,
+          610.9480000000001,
+          615.5189999999999
+        ],
+        "B": [
+          42.69,
+          41.42999999999999,
+          43.166999999999994,
+          42.434999999999995,
+          41.966,
+          41.065,
+          42.421
+        ]
+      },
+      "median_speedup": 34.867205552139175,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          113024,
+          113184,
+          112916,
+          113036,
+          112704,
+          112736,
+          113188
+        ],
+        "B": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        35.526894808819804,
+        32.514438738809545,
+        33.15149629123786,
+        33.98296042950892,
+        34.867205552139175,
+        34.420551714975055,
+        35.092376806703236
+      ]
+    },
+    "fresh_python_noop/inept-1024": {
+      "after": {
+        "median_ms": 19.253029,
+        "milliseconds": [
+          19.826901,
+          18.92655,
+          19.35271,
+          19.253029,
+          18.788989,
+          20.338818,
+          18.658141
+        ],
+        "range_ms": [
+          18.658141,
+          20.338818
+        ]
+      },
+      "agreement_checks": 8,
+      "all_native_files_byte_identical": true,
+      "arrays": {},
+      "before": {
+        "median_ms": 19.185703,
+        "milliseconds": [
+          18.924656,
+          19.639605,
+          19.185703,
+          19.012992,
+          19.61605,
+          19.538993,
+          19.170513
+        ],
+        "range_ms": [
+          18.924656,
+          19.639605
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          7.852999999999999,
+          7.842,
+          7.652,
+          7.854,
+          8.163,
+          8.222,
+          8.024999999999999
+        ],
+        "B": [
+          7.901,
+          7.8709999999999996,
+          7.778,
+          7.951999999999999,
+          7.644,
+          8.378,
+          8.28
+        ]
+      },
+      "median_speedup": 0.9965030956947085,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "B": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        0.9544938969534371,
+        1.037674853578703,
+        0.9913703558829746,
+        0.9875325072226298,
+        1.0440183875779585,
+        0.9606749517105665,
+        1.0274610423407133
+      ]
+    },
+    "warm_callbacks/states-64x256": {
+      "after": {
+        "median_ms": 222.37655,
+        "milliseconds": [
+          225.392912,
+          221.427346,
+          222.37655,
+          223.135021,
+          221.788723,
+          224.848603,
+          218.465119
+        ],
+        "range_ms": [
+          218.465119,
+          225.392912
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 348.871085,
+        "milliseconds": [
+          354.042529,
+          351.357105,
+          342.818195,
+          348.871085,
+          341.190786,
+          349.135517,
+          345.083152
+        ],
+        "range_ms": [
+          341.190786,
+          354.042529
+        ]
+      },
+      "callback_sequence": {
+        "callback_records": 10242,
+        "callbacks_sha256": "38b680ce626c13aa12579da7caf33661cc397ae37c67ae47fbad958fc38e2ef6",
+        "cancel_calls": 10114,
+        "progress_calls": 128
+      },
+      "cpu_ms": {
+        "A": [
+          354.008765,
+          351.347254,
+          342.82348,
+          348.864361,
+          341.139433,
+          349.123782,
+          345.054513
+        ],
+        "B": [
+          225.370285,
+          221.405288,
+          222.320838,
+          223.124445,
+          221.778097,
+          224.852396,
+          218.450587
+        ]
+      },
+      "median_speedup": 1.5688303690294683,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          124452,
+          124452,
+          124452,
+          124452,
+          124452,
+          124452,
+          124452
+        ],
+        "B": [
+          79840,
+          79900,
+          79900,
+          79900,
+          79900,
+          79920,
+          79920
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 10242,
+            "callbacks_sha256": "38b680ce626c13aa12579da7caf33661cc397ae37c67ae47fbad958fc38e2ef6",
+            "cancel_calls": 10114,
+            "milliseconds": 358.271799,
+            "native_file_sha256": "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+            "process_cpu_ms": 353.315064,
+            "progress_calls": 128,
+            "rss_after_task_kib": 118380,
+            "rss_final_kib": 124600
+          },
+          "B": {
+            "callback_records": 10242,
+            "callbacks_sha256": "38b680ce626c13aa12579da7caf33661cc397ae37c67ae47fbad958fc38e2ef6",
+            "cancel_calls": 10114,
+            "milliseconds": 234.879615,
+            "native_file_sha256": "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+            "process_cpu_ms": 229.91431,
+            "progress_calls": 128,
+            "rss_after_task_kib": 74756,
+            "rss_final_kib": 79680
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        1.5707793375507746,
+        1.5867828041438026,
+        1.5416112670153395,
+        1.5634976680778407,
+        1.538359486383805,
+        1.5527582219401204,
+        1.5795800884808526
+      ]
+    },
+    "warm_pipeline/cpmg-exchange-1024": {
+      "after": {
+        "median_ms": 6.711756,
+        "milliseconds": [
+          6.940322,
+          6.376465,
+          6.711756,
+          6.830983,
+          6.87671,
+          6.70886,
+          6.619812
+        ],
+        "range_ms": [
+          6.376465,
+          6.940322
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "event_times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "fid": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_populations": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "trajectory_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 12.430588,
+        "milliseconds": [
+          11.660435,
+          11.6367,
+          11.506452,
+          12.683258,
+          13.444012,
+          12.474321,
+          12.430588
+        ],
+        "range_ms": [
+          11.506452,
+          13.444012
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          11.642513,
+          11.627034,
+          11.508759,
+          12.666929,
+          13.446329,
+          12.464926,
+          12.432864
+        ],
+        "B": [
+          6.922479,
+          6.379823,
+          6.704554,
+          6.833519,
+          6.870088,
+          6.711057,
+          6.613091
+        ]
+      },
+      "median_speedup": 1.8520619641119254,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          119604,
+          119604,
+          119604,
+          119604,
+          119604,
+          119604,
+          119604
+        ],
+        "B": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 23.467784,
+            "native_file_sha256": "b6e422efc7b3afb12d92fbe95fc5dbab4eccfba4f8f28da522882944df1b7577",
+            "process_cpu_ms": 16.134211,
+            "progress_calls": 0,
+            "rss_after_task_kib": 118852,
+            "rss_final_kib": 119544
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 18.001067,
+            "native_file_sha256": "b6e422efc7b3afb12d92fbe95fc5dbab4eccfba4f8f28da522882944df1b7577",
+            "process_cpu_ms": 10.228419,
+            "progress_calls": 0,
+            "rss_after_task_kib": 74756,
+            "rss_final_kib": 74756
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        1.6801000011238671,
+        1.8249453262897233,
+        1.714372810930552,
+        1.856725159468264,
+        1.9550063911376225,
+        1.8593801331373736,
+        1.8777856531273096
+      ]
+    },
+    "warm_pipeline/cpmg-t2-1024": {
+      "after": {
+        "median_ms": 6.045172,
+        "milliseconds": [
+          6.460068,
+          5.990507,
+          6.022337,
+          6.013721,
+          6.13906,
+          6.045172,
+          6.060641
+        ],
+        "range_ms": [
+          5.990507,
+          6.460068
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "event_times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "fid": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_populations": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "trajectory_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 10.55692,
+        "milliseconds": [
+          10.55692,
+          10.62558,
+          10.342562,
+          10.425912,
+          10.617004,
+          10.312746,
+          10.594702
+        ],
+        "range_ms": [
+          10.312746,
+          10.62558
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          10.539297,
+          10.618168,
+          10.344879,
+          10.418839,
+          10.61938,
+          10.30329,
+          10.596887
+        ],
+        "B": [
+          6.44406,
+          5.992712,
+          6.024452,
+          6.015936,
+          6.132017,
+          6.047376,
+          6.052175
+        ]
+      },
+      "median_speedup": 1.7463390619820247,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          119364,
+          119364,
+          119364,
+          119364,
+          119364,
+          119364,
+          119364
+        ],
+        "B": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 22.741099,
+            "native_file_sha256": "a80a52f4d8b428a6a76027769d39cca72a68d57a400b17803ca51fe5a73b9eb3",
+            "process_cpu_ms": 15.452476,
+            "progress_calls": 0,
+            "rss_after_task_kib": 118800,
+            "rss_final_kib": 119748
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 17.442357,
+            "native_file_sha256": "a80a52f4d8b428a6a76027769d39cca72a68d57a400b17803ca51fe5a73b9eb3",
+            "process_cpu_ms": 10.224038,
+            "progress_calls": 0,
+            "rss_after_task_kib": 74756,
+            "rss_final_kib": 74756
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        1.634180940510224,
+        1.7737363465229237,
+        1.7173668627311953,
+        1.7336873459876172,
+        1.7294185103256852,
+        1.7059474899969762,
+        1.7481157521126889
+      ]
+    },
+    "warm_pipeline/inept-1024": {
+      "after": {
+        "median_ms": 4.824832,
+        "milliseconds": [
+          5.7865,
+          4.824832,
+          4.941595,
+          5.029682,
+          4.649259,
+          4.609465,
+          4.587092
+        ],
+        "range_ms": [
+          4.587092,
+          5.7865
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "event_times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "fid": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_populations": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "trajectory_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 5.452174,
+        "milliseconds": [
+          5.452174,
+          5.655711,
+          5.552977,
+          5.561052,
+          5.437652,
+          5.127238,
+          5.172363
+        ],
+        "range_ms": [
+          5.127238,
+          5.655711
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          5.434973,
+          5.646436,
+          5.555241,
+          5.563336,
+          5.439937,
+          5.129353,
+          5.174569
+        ],
+        "B": [
+          5.749351,
+          4.827088,
+          4.933841,
+          5.034783,
+          4.651375,
+          4.611749,
+          4.589247
+        ]
+      },
+      "median_speedup": 1.1300235946039159,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          118788,
+          118788,
+          118788,
+          118788,
+          118788,
+          118788,
+          118788
+        ],
+        "B": [
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756,
+          74756
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 13.16661,
+            "native_file_sha256": "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+            "process_cpu_ms": 8.571098,
+            "progress_calls": 0,
+            "rss_after_task_kib": 118072,
+            "rss_final_kib": 118728
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 12.438318,
+            "native_file_sha256": "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+            "process_cpu_ms": 7.898349,
+            "progress_calls": 0,
+            "rss_after_task_kib": 74756,
+            "rss_final_kib": 74756
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        0.9422231055041909,
+        1.1722088976362286,
+        1.1237215919151609,
+        1.1056468381102422,
+        1.1695739041425741,
+        1.1123282203032239,
+        1.1275908571269118
+      ]
+    },
+    "warm_pipeline/states-128x512": {
+      "after": {
+        "median_ms": 253.444803,
+        "milliseconds": [
+          253.444803,
+          252.286603,
+          256.029095,
+          251.935311,
+          257.951486,
+          252.41194,
+          259.346671
+        ],
+        "range_ms": [
+          251.935311,
+          259.346671
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 1134.754098,
+        "milliseconds": [
+          1133.981684,
+          1136.312239,
+          1133.349207,
+          1134.754098,
+          1124.29034,
+          1139.837015,
+          1156.4726
+        ],
+        "range_ms": [
+          1124.29034,
+          1156.4726
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          1133.907478,
+          1136.258611,
+          1133.271042,
+          1134.693529,
+          1124.220812,
+          1139.713178,
+          1156.347232
+        ],
+        "B": [
+          253.397841,
+          252.269556,
+          255.98653,
+          251.913534,
+          257.94478,
+          252.369687,
+          259.340797
+        ]
+      },
+      "median_speedup": 4.477322417220763,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          139688,
+          139688,
+          139688,
+          139688,
+          140348,
+          140352,
+          140352
+        ],
+        "B": [
+          94708,
+          94708,
+          94708,
+          94708,
+          95488,
+          95488,
+          95488
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 1136.632419,
+            "native_file_sha256": "5dc5089bd67da2aeca0b95b83aea48d3a625f72f63816693208b728fde99f4ff",
+            "process_cpu_ms": 1131.590464,
+            "progress_calls": 0,
+            "rss_after_task_kib": 128684,
+            "rss_final_kib": 139536
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 267.730733,
+            "native_file_sha256": "5dc5089bd67da2aeca0b95b83aea48d3a625f72f63816693208b728fde99f4ff",
+            "process_cpu_ms": 262.692665,
+            "progress_calls": 0,
+            "rss_after_task_kib": 83744,
+            "rss_final_kib": 94700
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        4.474274755596389,
+        4.504053031305828,
+        4.426642241578052,
+        4.504148678070777,
+        4.35853406946452,
+        4.515780889762981,
+        4.459176574508643
+      ]
+    },
+    "warm_pipeline/states-64x256": {
+      "after": {
+        "median_ms": 78.61277,
+        "milliseconds": [
+          80.084815,
+          77.980773,
+          78.61277,
+          78.416874,
+          80.754958,
+          79.631164,
+          78.461988
+        ],
+        "range_ms": [
+          77.980773,
+          80.754958
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 343.100935,
+        "milliseconds": [
+          342.498211,
+          347.208932,
+          341.777236,
+          341.952143,
+          344.576357,
+          346.007521,
+          343.100935
+        ],
+        "range_ms": [
+          341.777236,
+          347.208932
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          342.483234,
+          347.182044,
+          341.761007,
+          341.946103,
+          344.537697,
+          345.980512,
+          343.095848
+        ],
+        "B": [
+          80.068088,
+          77.974156,
+          78.594228,
+          78.419633,
+          80.733422,
+          79.634895,
+          78.435683
+        ]
+      },
+      "median_speedup": 4.3644427616531,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          123604,
+          124120,
+          124120,
+          124120,
+          124120,
+          124120,
+          124120
+        ],
+        "B": [
+          78704,
+          78980,
+          78980,
+          79044,
+          79044,
+          79044,
+          79044
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 355.975882,
+            "native_file_sha256": "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+            "process_cpu_ms": 350.709522,
+            "progress_calls": 0,
+            "rss_after_task_kib": 120696,
+            "rss_final_kib": 123172
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 87.095049,
+            "native_file_sha256": "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+            "process_cpu_ms": 82.449212,
+            "progress_calls": 0,
+            "rss_after_task_kib": 78704,
+            "rss_final_kib": 78716
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        4.2766935404670665,
+        4.452494103899175,
+        4.347604543129571,
+        4.360695926236487,
+        4.266937480173044,
+        4.345127003292329,
+        4.37283000017792
+      ]
+    },
+    "warm_simulate/cpmg-exchange-1024": {
+      "after": {
+        "median_ms": 4.646965,
+        "milliseconds": [
+          4.646965,
+          4.68613,
+          4.593273,
+          4.615746,
+          4.778946,
+          4.79226,
+          4.589407
+        ],
+        "range_ms": [
+          4.589407,
+          4.79226
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "event_times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "fid": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_populations": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "trajectory_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 9.967059,
+        "milliseconds": [
+          9.94642,
+          9.896235,
+          9.963288,
+          10.063393,
+          10.870965,
+          10.3573,
+          9.967059
+        ],
+        "range_ms": [
+          9.896235,
+          10.870965
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          9.928708,
+          9.880025,
+          9.958311,
+          10.056572,
+          10.873532,
+          10.348986,
+          9.970107
+        ],
+        "B": [
+          4.637679,
+          4.688956,
+          4.595638,
+          4.618232,
+          4.781481,
+          4.79633,
+          4.591942
+        ]
+      },
+      "median_speedup": 2.1448534688769985,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          119684,
+          119684,
+          119684,
+          119684,
+          119684,
+          119684,
+          119684
+        ],
+        "B": [
+          78704,
+          78704,
+          78704,
+          78704,
+          78704,
+          78704,
+          78704
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 19.969244,
+            "native_file_sha256": "b6e422efc7b3afb12d92fbe95fc5dbab4eccfba4f8f28da522882944df1b7577",
+            "process_cpu_ms": 12.64666,
+            "progress_calls": 0,
+            "rss_after_task_kib": 116764,
+            "rss_final_kib": 119360
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 15.248735,
+            "native_file_sha256": "b6e422efc7b3afb12d92fbe95fc5dbab4eccfba4f8f28da522882944df1b7577",
+            "process_cpu_ms": 7.371279,
+            "progress_calls": 0,
+            "rss_after_task_kib": 78704,
+            "rss_final_kib": 78704
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.140412075408358,
+        2.1118140128421534,
+        2.169104253111017,
+        2.180231104571179,
+        2.2747620500419967,
+        2.1612558584050117,
+        2.1717531262753558
+      ]
+    },
+    "warm_simulate/cpmg-t2-1024": {
+      "after": {
+        "median_ms": 4.486942,
+        "milliseconds": [
+          4.543508,
+          4.486942,
+          4.558903,
+          4.373808,
+          4.481661,
+          4.4863,
+          4.520604
+        ],
+        "range_ms": [
+          4.373808,
+          4.558903
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "event_times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "fid": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_populations": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "trajectory_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 8.62991,
+        "milliseconds": [
+          10.223766,
+          8.605443,
+          9.052467,
+          8.574634,
+          8.57718,
+          8.62991,
+          8.863373
+        ],
+        "range_ms": [
+          8.574634,
+          10.223766
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          10.201877,
+          8.597019,
+          9.055004,
+          8.56572,
+          8.579586,
+          8.621024,
+          8.86597
+        ],
+        "B": [
+          4.546185,
+          4.489277,
+          4.551379,
+          4.376232,
+          4.484037,
+          4.488726,
+          4.523061
+        ]
+      },
+      "median_speedup": 1.9233388797983126,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          119368,
+          119368,
+          119368,
+          119368,
+          119368,
+          119368,
+          119368
+        ],
+        "B": [
+          78704,
+          78704,
+          78704,
+          78704,
+          78704,
+          78704,
+          78704
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 19.056612,
+            "native_file_sha256": "a80a52f4d8b428a6a76027769d39cca72a68d57a400b17803ca51fe5a73b9eb3",
+            "process_cpu_ms": 11.444705,
+            "progress_calls": 0,
+            "rss_after_task_kib": 116712,
+            "rss_final_kib": 119392
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 14.656876,
+            "native_file_sha256": "a80a52f4d8b428a6a76027769d39cca72a68d57a400b17803ca51fe5a73b9eb3",
+            "process_cpu_ms": 7.281604,
+            "progress_calls": 0,
+            "rss_after_task_kib": 78704,
+            "rss_final_kib": 78704
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        2.250192142283011,
+        1.917885945483583,
+        1.9856678240357384,
+        1.9604504815940706,
+        1.913839534047756,
+        1.9236141140806458,
+        1.9606612302249877
+      ]
+    },
+    "warm_simulate/inept-1024": {
+      "after": {
+        "median_ms": 3.482675,
+        "milliseconds": [
+          3.534202,
+          3.509334,
+          3.479438,
+          3.449692,
+          3.485028,
+          3.482675,
+          3.462657
+        ],
+        "range_ms": [
+          3.449692,
+          3.534202
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "event_times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "fid": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_event_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "site_populations": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "times_s": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "trajectory_states": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 4.007511,
+        "milliseconds": [
+          4.007511,
+          4.021478,
+          3.961684,
+          4.096099,
+          3.982524,
+          3.982594,
+          4.018953
+        ],
+        "range_ms": [
+          3.961684,
+          4.096099
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          4.010527,
+          4.023813,
+          3.964189,
+          4.0802,
+          3.985009,
+          3.975982,
+          4.021278
+        ],
+        "B": [
+          3.536777,
+          3.51192,
+          3.481743,
+          3.452147,
+          3.476043,
+          3.485069,
+          3.465051
+        ]
+      },
+      "median_speedup": 1.1506991034190672,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          119132,
+          119260,
+          119260,
+          119260,
+          119260,
+          119260,
+          119260
+        ],
+        "B": [
+          78704,
+          78704,
+          78704,
+          78704,
+          78704,
+          78704,
+          78704
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 10.951831,
+            "native_file_sha256": "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+            "process_cpu_ms": 6.001518,
+            "progress_calls": 0,
+            "rss_after_task_kib": 116568,
+            "rss_final_kib": 119116
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 10.099741,
+            "native_file_sha256": "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+            "process_cpu_ms": 5.409646,
+            "progress_calls": 0,
+            "rss_after_task_kib": 78704,
+            "rss_final_kib": 78704
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        1.1339224526498486,
+        1.1459376622458848,
+        1.138598819694445,
+        1.1873810763395687,
+        1.1427523681301845,
+        1.1435445455002262,
+        1.1606558200826704
+      ]
+    },
+    "warm_simulate/states-128x512": {
+      "after": {
+        "median_ms": 246.202378,
+        "milliseconds": [
+          244.371146,
+          245.41339,
+          247.051566,
+          246.202378,
+          245.299795,
+          248.733245,
+          246.815814
+        ],
+        "range_ms": [
+          244.371146,
+          248.733245
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 1122.686069,
+        "milliseconds": [
+          1127.820418,
+          1114.558216,
+          1114.982687,
+          1123.848519,
+          1127.795689,
+          1122.686069,
+          1120.591137
+        ],
+        "range_ms": [
+          1114.558216,
+          1127.820418
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          1127.729169,
+          1114.504986,
+          1114.905895,
+          1123.776653,
+          1127.693608,
+          1122.592022,
+          1120.474798
+        ],
+        "B": [
+          244.364958,
+          245.335134,
+          247.036312,
+          246.193019,
+          245.293601,
+          248.723676,
+          246.810183
+        ]
+      },
+      "median_speedup": 4.560013100279641,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          139712,
+          139712,
+          139712,
+          139712,
+          139712,
+          139712,
+          139712
+        ],
+        "B": [
+          94660,
+          94660,
+          94660,
+          95444,
+          95444,
+          95444,
+          95468
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 1143.318152,
+            "native_file_sha256": "5dc5089bd67da2aeca0b95b83aea48d3a625f72f63816693208b728fde99f4ff",
+            "process_cpu_ms": 1138.364023,
+            "progress_calls": 0,
+            "rss_after_task_kib": 121248,
+            "rss_final_kib": 139912
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 250.019736,
+            "native_file_sha256": "5dc5089bd67da2aeca0b95b83aea48d3a625f72f63816693208b728fde99f4ff",
+            "process_cpu_ms": 244.874069,
+            "progress_calls": 0,
+            "rss_after_task_kib": 78704,
+            "rss_final_kib": 94504
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        4.6151947006051195,
+        4.541554215929294,
+        4.51315773889893,
+        4.564734622506367,
+        4.597621816194343,
+        4.513614852731085,
+        4.540191808779319
+      ]
+    },
+    "warm_simulate/states-64x256": {
+      "after": {
+        "median_ms": 76.285569,
+        "milliseconds": [
+          83.028124,
+          83.964092,
+          76.970096,
+          75.378757,
+          75.969629,
+          75.091503,
+          76.285569
+        ],
+        "range_ms": [
+          75.091503,
+          83.964092
+        ]
+      },
+      "agreement_checks": 9,
+      "all_native_files_byte_identical": true,
+      "arrays": {
+        "raw_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        },
+        "spectrum_data": {
+          "all_array_equal": true,
+          "all_bytes_identical": true,
+          "max_abs_error": 0.0
+        }
+      },
+      "before": {
+        "median_ms": 344.040706,
+        "milliseconds": [
+          373.595972,
+          362.050755,
+          341.37522,
+          344.040706,
+          347.4198,
+          342.197052,
+          341.033833
+        ],
+        "range_ms": [
+          341.033833,
+          373.595972
+        ]
+      },
+      "cpu_ms": {
+        "A": [
+          373.571981,
+          362.034704,
+          341.378962,
+          343.984776,
+          347.412953,
+          342.127786,
+          341.027365
+        ],
+        "B": [
+          83.004225,
+          83.937087,
+          76.959489,
+          75.381547,
+          75.952812,
+          75.095434,
+          76.279292
+        ]
+      },
+      "median_speedup": 4.509905484220744,
+      "metadata_provenance_callbacks": "exact",
+      "original_ru_maxrss": {
+        "A": [
+          123632,
+          123632,
+          123632,
+          123632,
+          123632,
+          123632,
+          123632
+        ],
+        "B": [
+          78780,
+          78780,
+          79216,
+          79216,
+          79276,
+          79276,
+          79276
+        ],
+        "fresh_single_task": {
+          "A": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 358.65059,
+            "native_file_sha256": "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+            "process_cpu_ms": 353.702098,
+            "progress_calls": 0,
+            "rss_after_task_kib": 117456,
+            "rss_final_kib": 123500
+          },
+          "B": {
+            "callback_records": 0,
+            "callbacks_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "cancel_calls": 0,
+            "milliseconds": 84.075725,
+            "native_file_sha256": "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+            "process_cpu_ms": 79.431482,
+            "progress_calls": 0,
+            "rss_after_task_kib": 78704,
+            "rss_final_kib": 78744
+          }
+        },
+        "scope": "Linux lifetimeincludingpreexecparentfloor, retained unchanged; use separatepostexecVmHWM supplement for applicationpeak"
+      },
+      "paired_speedups": [
+        4.499631618799432,
+        4.311971300779386,
+        4.43516687311914,
+        4.564159979448852,
+        4.573140669148193,
+        4.557067555299832,
+        4.4704894709509215
+      ]
+    }
+  },
+  "schema_version": "1",
+  "warmups_per_arm_case_lane": 1
+}

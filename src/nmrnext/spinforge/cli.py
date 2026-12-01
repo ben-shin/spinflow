@@ -3,11 +3,7 @@ from pathlib import Path
 import math
 
 from ..errors import NMRNextError
-from ..io import write_dataset
-from ..model import positive_int
-from .adapter import result_to_dataset, spectrum_dataset
 from . import example_project, load_project, save_project, simulate, resource_plan
-from .engine import inspect
 from .project import MAX_MEMORY_BYTES, read_project_json
 
 
@@ -18,6 +14,7 @@ def _index(value, length, label):
 
 def _preflight_options(args, project):
     if args.forge_command == 'simulate':
+        from ..model import positive_int
         positive_int(args.threads, 'threads')
         sigma, seed = args.noise_std, args.noise_seed
         if (sigma is None) != (seed is None) or (sigma is not None and
@@ -46,6 +43,7 @@ def _preflight_options(args, project):
 def run(args):
     if args.forge_command == 'compare':
         from .compare import compare_files
+        from ..io import write_dataset
         from ..cli import _json_bytes, _save_new_files
         targets = [Path(args.output)] + ([Path(args.residual)] if args.residual else [])
         for target in targets:
@@ -116,9 +114,13 @@ def run(args):
                                   args.scan or 0, event)
         if any(v is not None for v in (args.increment, args.quadrature, args.scan)):
             raise NMRNextError('INVALID_SPINFORGE_INSPECTION', 'Indirect selectors require a States project')
+        from .engine import inspect
         event = len(result.event_ids)-1 if args.event is None else args.event
         return inspect(result, event, cycle=args.cycle, position=args.position)
     if args.forge_command == 'simulate':
+        from .adapter import result_to_dataset, spectrum_dataset
+        from ..io import write_dataset
+        from ..model import positive_int
         positive_int(args.threads, 'threads')
         if args.noise_std is None:
             dataset = (spectrum_dataset(result, backend=args.backend, threads=args.threads, memory_bytes=memory)

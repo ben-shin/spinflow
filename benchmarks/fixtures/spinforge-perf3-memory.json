@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "kind": "spinforge_perf3_memory_only_addendum",
+  "parent_protocol_sha256": "5c0742e0fd60dd12b88f75a4d53a8e21f3e7b42d7bf6d48305a4d2ac075b52a1",
+  "reason": "Original Linux ru_maxrss observations include a pre-exec parent-RSS floor. Preserve them and independently measure post-exec VmHWM without retiming.",
+  "pair_order": ["AB", "BA", "AB"],
+  "cpu": 0,
+  "threads": 1,
+  "scopes": {
+    "warm_simulate": "states-64x256",
+    "warm_pipeline": "states-64x256",
+    "fresh_cli_validate": "inept-1024",
+    "fresh_cli_simulate": "states-64x256",
+    "fresh_python_noop": "inept-1024"
+  },
+  "metric": "Linux /proc/self/status VmHWM and VmRSS in kernel kB (KiB), plus unchanged raw ru_maxrss; warm snapshot before postchecks, final check peak disclosed separately",
+  "scope": "post-exec process high-water including interpreter/imports/setup/task; not incremental kernel memory, UI memory, or a hard RSS cap",
+  "environment": "same frozen interpreter, dependencies, source exports, common native module and primed external pycache as formal-v1",
+  "agreement": "same full arrays/metadata/provenance, strict transform and native roundtrip checks; actual CLI stdout/data checked; no gate changes",
+  "timing": "none recorded; formal-v1 wall/CPU distributions remain unchanged"
+}

@@ -56,7 +56,7 @@ jobs:
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/spinflow-sdist/bin/python" -I "$GITHUB_WORKSPACE/tools/ci_smoke.py"
       - name: Compare final coherent cases with an isolated live QuTiP oracle
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge' && matrix.python-tag == 'cp313'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3') && matrix.python-tag == 'cp313'
         run: |
           set -euo pipefail
           oracle="$GITHUB_WORKSPACE/tools/validation/spinforge_external"
@@ -73,7 +73,7 @@ jobs:
           .venv/bin/python "$oracle/compare_open.py" --protocol "$oracle/open_protocol-v1.json" --external "$output/qutip-open-run" --subject "$output/subject-open-run" --report "$output/comparison-open.json"
           .venv/bin/python "$oracle/verify_open_witness.py" --report "$output/comparison-open.json"
       - name: Retain compact live external validation
-        if: always() && github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge' && matrix.python-tag == 'cp313'
+        if: always() && github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3') && matrix.python-tag == 'cp313'
         uses: actions/upload-artifact@v7
         with:
           name: spinforge-external-cp313
@@ -81,19 +81,19 @@ jobs:
           retention-days: 7
           path: ${{ runner.temp }}/spinforge-external/comparison*.json
       - name: Install tester-kit X11 system prerequisites
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xauth openbox x11-utils libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0
       - name: Build exact offline user kit from this installed wheel
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         run: |
           set -euo pipefail
           wheels=(dist/*.whl)
           test "${#wheels[@]}" = 1
           .venv/bin/python -B tools/build_spinforge_test_kit.py --wheel "${wheels[0]}" --python "$RUNNER_TEMP/spinflow-wheel/bin/python" --output "$RUNNER_TEMP/spinforge-user-test-${{ matrix.python-tag }}"
       - name: Publish the exact user ZIP without another archive layer
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         id: user-kit
         uses: actions/upload-artifact@v7
         with:
@@ -102,13 +102,13 @@ jobs:
           retention-days: 7
           path: ${{ runner.temp }}/spinforge-user-test-${{ matrix.python-tag }}.zip
       - name: Download the exact user artifact for acceptance
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           .venv/bin/python -B tools/fetch_spinforge_ci_artifact.py --artifact-id "${{ steps.user-kit.outputs.artifact-id }}" --run-id "$GITHUB_RUN_ID" --commit "$GITHUB_SHA" --receipt "$RUNNER_TEMP/spinforge-user-test-${{ matrix.python-tag }}.build.json" --output "$RUNNER_TEMP/spinforge-downloaded"
       - name: Verify downloaded ZIP and run the actual installed user launcher
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         env:
           OMP_NUM_THREADS: 1
           OPENBLAS_NUM_THREADS: 1
@@ -119,7 +119,7 @@ jobs:
           .venv/bin/python -B tools/build_spinforge_test_kit.py --unpack "$RUNNER_TEMP/spinforge-downloaded/spinforge-user-test-$tag.zip" --expected-sha256 "$expected" --output "$RUNNER_TEMP/spinforge-downloaded-kit"
           python -I -B "$RUNNER_TEMP/spinforge-downloaded-kit/start-spinforge.py" --verify-only --prefix "$RUNNER_TEMP/spinforge-user-prefix" --output "$RUNNER_TEMP/spinforge-user-reports/cli"
       - name: Exercise genuine installed SpinForge user workflow on X11
-        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         timeout-minutes: 8
         env:
           QT_QPA_PLATFORM: xcb
@@ -144,7 +144,7 @@ jobs:
             kill -0 "$wm"
           '
       - name: Retain exact kit identity and automatic/manual-separated reports
-        if: always() && github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        if: always() && github.repository == 'ben-shin/spinflow' && (github.ref == 'refs/heads/codex/spinforge' || github.ref == 'refs/heads/codex/spinforge-perf3')
         uses: actions/upload-artifact@v7
         with:
           name: spinforge-user-checks-${{ matrix.python-tag }}

@@ -12,20 +12,15 @@ import sys
 import tempfile
 import time
 
-import numpy as np
-
 from . import __version__
-from .demo import generate_demo
 from .errors import NMRNextError
-from .model import finite, positive_int
-from .operations import run_operations, validate_backend
-from .planning import plan_operations
 
 
 def _memory(text):
     if text is None:
         return None
     if isinstance(text,int) and not isinstance(text,bool):
+        from .model import positive_int
         return positive_int(text,"memory")
     match=re.fullmatch(r"([0-9]+)(B|KiB|MiB|GiB)?",str(text))
     if not match or int(match[1]) == 0:
@@ -102,6 +97,7 @@ def _format(path,explicit=None):
 
 
 def _doctor():
+    from .operations import validate_backend
     deps={}
     for name in ("numpy","h5py","pybind11","scipy","nmrglue"):
         try: deps[name]=importlib.metadata.version(name)
@@ -116,7 +112,9 @@ def _doctor():
 
 
 def _compare(args):
+    import numpy as np
     from .io import read_dataset
+    from .model import finite
     budget=_memory(args.memory) or 256*1024**2
     rtol=finite(args.rtol,"rtol");atol=finite(args.atol,"atol")
     if rtol<0 or atol<0:
@@ -479,6 +477,7 @@ def _dispatch(args):
                          continue_on_error=args.continue_on_error), 0
     if args.command == "import-pipe-script":
         from .io import describe_dataset
+        from .model import positive_int
         from .pipe_script import parse_pipe_script, compile_pipe_script
         positive_int(args.threads, "threads")
         script_path = Path(args.script).resolve()
@@ -529,6 +528,7 @@ def _dispatch(args):
     from .io import capabilities,describe_dataset,export_preflight,inspect_dataset,read_dataset,write_dataset
     if args.command == "formats": return {"formats":capabilities()},0
     if args.command == "demo":
+        from .demo import generate_demo
         dataset=generate_demo(dimensions=args.dimensions,points=args.points,dtype=args.dtype)
         return write_dataset(dataset,args.output,format=args.format),0
     if args.command == "inspect":
@@ -555,6 +555,7 @@ def _dispatch(args):
             return process_to_file(source, target, recipe['operations'], backend=backend, threads=threads,
                                    memory_bytes=block_memory, input_format=recipe.get('input_format'),
                                    output_format=_format(target, recipe.get('output_format'))), 0
+        from .planning import plan_operations
         if args.command == "run" and target.exists():
             raise NMRNextError("OUTPUT_EXISTS",f"Output already exists: {target}; choose a new output path")
         header=describe_dataset(source,format=recipe.get("input_format"))
@@ -563,6 +564,7 @@ def _dispatch(args):
         if args.command == "plan": return plan,0
         dataset=read_dataset(source,format=recipe.get("input_format"),max_bytes=memory,expected_header=header)
         plan=plan_operations(dataset,recipe["operations"],backend=backend,threads=threads,memory_bytes=memory)
+        from .operations import run_operations
         started=time.perf_counter()
         result=run_operations(dataset,recipe["operations"],backend=backend,threads=threads,memory_bytes=memory)
         report=write_dataset(result,target,format=_format(target,recipe.get("output_format")),allow_losses=recipe.get("allow_losses",()))

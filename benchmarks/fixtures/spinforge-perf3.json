@@ -1,0 +1,1613 @@
+{
+  "agreement": {
+    "all_result_arrays": "FID, times, eventstates/times, trajectory and site histories/populations or everyStatesquad; everytrial fullarray comparison",
+    "callback_transcript": "exact",
+    "density_history_atol_rtol": 2e-12,
+    "file_hashes": "record eachfile SHA; crossarm byteidentity reported separately, cannot replace logical/fullarray checks",
+    "native_roundtrip": "array_equal and complete serializedmetadata/provenance exact within eacharm",
+    "no_alignment_refit_scaling_gate_change": true,
+    "processed_fft_atol": "product(shape)*2e-11, existing unnormalized idealFFT convention",
+    "processed_fft_rtol": 2e-11,
+    "raw_fid_atol_rtol": 3e-12,
+    "times_axes_project_provenance": "exact",
+    "transform_only": "eacharm vsNumPyFFT ofidentical actualraw, atol/rtol2e-11"
+  },
+  "baseline_commit": "0ab989058c08363c23ae700b80cdb65377764178",
+  "baseline_tree": "9425261e779b1eac2a12f5af94586863ad102041",
+  "cases": {
+    "cpmg-exchange-1024": {
+      "example": "cpmg-exchange",
+      "project": {
+        "acquisition": {
+          "decouple": [],
+          "dwell_s": 0.0005,
+          "points": 1024,
+          "receiver_phase_deg": -90.0,
+          "spin": "H"
+        },
+        "couplings": [],
+        "description": "CPMG: 90x then sixteen tau-180y-tau echoes, tau=2.5ms. Inspect each echo-b event. Local unital relaxation runs continuously; ideal RF is instantaneous. No fitted relaxation-dispersion claim.",
+        "dynamics": {
+          "exchange": {
+            "initial_populations": [
+              0.5,
+              0.5
+            ],
+            "k_ab_per_s": 40.0,
+            "k_ba_per_s": 40.0,
+            "offsets_b_hz": {
+              "H": -25.0
+            }
+          },
+          "model": "local_unital_lindblad_v1",
+          "relaxation": [
+            {
+              "spin": "H",
+              "t1_s": 0.7,
+              "t2_s": 0.1
+            }
+          ]
+        },
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "events": [
+          {
+            "id": "excite",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90.0,
+                "phase_deg": 0.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-01-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-01-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-01-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-02-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-02-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-02-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-03-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-03-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-03-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-04-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-04-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-04-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-05-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-05-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-05-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-06-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-06-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-06-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-07-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-07-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-07-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-08-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-08-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-08-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-09-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-09-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-09-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-10-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-10-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-10-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-11-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-11-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-11-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-12-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-12-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-12-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-13-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-13-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-13-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-14-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-14-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-14-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-15-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-15-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-15-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-16-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-16-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-16-b",
+            "kind": "delay"
+          }
+        ],
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "kind": "spinforge_project",
+        "name": "cpmg-exchange",
+        "phase_cycle": [
+          {
+            "phase_offsets_deg": {},
+            "receiver_phase_deg": 0.0,
+            "weight": 1.0
+          }
+        ],
+        "schema_version": "1",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 25.0
+          }
+        ]
+      },
+      "project_sha256": "35fea18cb5990faa2ebb59a673fab2f3c173d594c94c83875177de8c4e56c2a5",
+      "resource_plan": {
+        "cache_entries": 32,
+        "dimension": 2,
+        "estimated_memory_bytes": 4378752,
+        "estimated_work": 2162688,
+        "liouville_dimension": 8,
+        "max_memory_bytes": 134217728,
+        "max_work": 200000000,
+        "scope": "Dense Liouvillian/expm working arrays, bounded caches and total/site histories; not process RSS",
+        "sites": 2
+      }
+    },
+    "cpmg-t2-1024": {
+      "example": "cpmg-t2",
+      "project": {
+        "acquisition": {
+          "decouple": [],
+          "dwell_s": 0.0005,
+          "points": 1024,
+          "receiver_phase_deg": -90.0,
+          "spin": "H"
+        },
+        "couplings": [],
+        "description": "CPMG: 90x then sixteen tau-180y-tau echoes, tau=2.5ms. Inspect each echo-b event. Local unital relaxation runs continuously; ideal RF is instantaneous. No fitted relaxation-dispersion claim.",
+        "dynamics": {
+          "model": "local_unital_lindblad_v1",
+          "relaxation": [
+            {
+              "spin": "H",
+              "t1_s": 0.7,
+              "t2_s": 0.1
+            }
+          ]
+        },
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "events": [
+          {
+            "id": "excite",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90.0,
+                "phase_deg": 0.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-01-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-01-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-01-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-02-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-02-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-02-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-03-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-03-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-03-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-04-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-04-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-04-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-05-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-05-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-05-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-06-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-06-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-06-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-07-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-07-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-07-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-08-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-08-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-08-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-09-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-09-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-09-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-10-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-10-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-10-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-11-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-11-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-11-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-12-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-12-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-12-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-13-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-13-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-13-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-14-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-14-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-14-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-15-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-15-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-15-b",
+            "kind": "delay"
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-16-a",
+            "kind": "delay"
+          },
+          {
+            "id": "echo-16-180y",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.0025,
+            "id": "echo-16-b",
+            "kind": "delay"
+          }
+        ],
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "kind": "spinforge_project",
+        "name": "cpmg-t2",
+        "phase_cycle": [
+          {
+            "phase_offsets_deg": {},
+            "receiver_phase_deg": 0.0,
+            "weight": 1.0
+          }
+        ],
+        "schema_version": "1",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 125.0
+          }
+        ]
+      },
+      "project_sha256": "7dcbc863809d7ae0d15725cbb453567cf81fa35e8008a200b866c6e8ea617674",
+      "resource_plan": {
+        "cache_entries": 32,
+        "dimension": 2,
+        "estimated_memory_bytes": 4309312,
+        "estimated_work": 335872,
+        "liouville_dimension": 4,
+        "max_memory_bytes": 134217728,
+        "max_work": 200000000,
+        "scope": "Dense Liouvillian/expm working arrays, bounded caches and total/site histories; not process RSS",
+        "sites": 1
+      }
+    },
+    "inept-1024": {
+      "example": "inept-hn",
+      "project": {
+        "acquisition": {
+          "decouple": [
+            "H"
+          ],
+          "dwell_s": 0.0005,
+          "points": 1024,
+          "receiver_phase_deg": 180.0,
+          "spin": "N"
+        },
+        "couplings": [
+          {
+            "j_hz": -90.0,
+            "model": "weak",
+            "spins": [
+              "H",
+              "N"
+            ]
+          }
+        ],
+        "description": "Refocused INEPT with signed J and explicit ideal heteronuclear acquisition decoupling. Closed-system deviation density; no relaxation.",
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "events": [
+          {
+            "id": "excite-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90.0,
+                "phase_deg": 0.0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "transfer-a",
+            "kind": "delay"
+          },
+          {
+            "id": "refocus-a",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 0.0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "transfer-b",
+            "kind": "delay"
+          },
+          {
+            "id": "transfer-pulses",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90.0,
+                "phase_deg": 90.0,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 90.0,
+                "phase_deg": 0.0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "refocus-transfer-a",
+            "kind": "delay"
+          },
+          {
+            "id": "refocus-b",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 0.0,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 180.0,
+                "phase_deg": 0.0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "refocus-transfer-b",
+            "kind": "delay"
+          }
+        ],
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "kind": "spinforge_project",
+        "name": "inept-hn",
+        "phase_cycle": [
+          {
+            "phase_offsets_deg": {},
+            "receiver_phase_deg": 0.0,
+            "weight": 1.0
+          }
+        ],
+        "schema_version": "1",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 137.0
+          },
+          {
+            "id": "N",
+            "isotope": "15N",
+            "offset_hz": -125.0
+          }
+        ]
+      },
+      "project_sha256": "5e487b0b8737fe821dc94da8fac9f10ca5b5d93b4395e2cba87e5698666c266e",
+      "resource_plan": {
+        "cache_entries": 64,
+        "dimension": 4,
+        "estimated_memory_bytes": 4301824,
+        "estimated_work": 264192,
+        "max_memory_bytes": 134217728,
+        "max_work": 200000000,
+        "scope": "Dense working arrays and history accounting; not process RSS"
+      }
+    },
+    "states-128x512": {
+      "example": "hsqc-states",
+      "project": {
+        "acquisition": {
+          "decouple": [
+            "N"
+          ],
+          "dwell_s": 0.0005,
+          "points": 512,
+          "receiver_phase_deg": -90,
+          "spin": "H"
+        },
+        "couplings": [
+          {
+            "j_hz": 90.0,
+            "model": "weak",
+            "spins": [
+              "H",
+              "N"
+            ]
+          }
+        ],
+        "description": "Ideal two-spin weak-coupling H\u2192N\u2192H States sequence, no relaxation or gradients",
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "events": [
+          {
+            "id": "excite-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "transfer-a",
+            "kind": "delay"
+          },
+          {
+            "id": "refocus-a",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 90,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "transfer-b",
+            "kind": "delay"
+          },
+          {
+            "id": "to-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 90,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 90,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0,
+            "id": "evolve-a",
+            "kind": "delay"
+          },
+          {
+            "id": "evolve-refocus-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0,
+            "id": "evolve-b",
+            "kind": "delay"
+          },
+          {
+            "id": "readback-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "id": "select-first-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "id": "select-second-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "id": "read-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 90,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "reverse-a",
+            "kind": "delay"
+          },
+          {
+            "id": "reverse-refocus",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 90,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "reverse-b",
+            "kind": "delay"
+          }
+        ],
+        "indirect": {
+          "dwell_s": 0.002,
+          "encoding": "states",
+          "half_delay_event_ids": [
+            "evolve-a",
+            "evolve-b"
+          ],
+          "points": 128,
+          "readback_event_id": "readback-n",
+          "selection_event_ids": [
+            "select-first-n",
+            "select-second-n"
+          ],
+          "spin": "N"
+        },
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "kind": "spinforge_project",
+        "name": "ideal-hn-states-hsqc",
+        "phase_cycle": [
+          {
+            "phase_offsets_deg": {},
+            "receiver_phase_deg": 0.0,
+            "weight": 1.0
+          }
+        ],
+        "schema_version": "1",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 125.0
+          },
+          {
+            "id": "N",
+            "isotope": "15N",
+            "offset_hz": -125.0
+          }
+        ]
+      },
+      "project_sha256": "3cba8c4a557b7d0e46c9ab3ec6a8a262d5628af680f54031ec757d1e24164a7d",
+      "resource_plan": {
+        "component_shape": [
+          4,
+          128,
+          512
+        ],
+        "estimated_memory_bytes": 14925824,
+        "estimated_work": 69074944,
+        "indirect_points": 128,
+        "max_memory_bytes": 134217728,
+        "max_work": 200000000,
+        "physical_scans": 512,
+        "physical_scans_per_quadrature": 2,
+        "quadrature_readouts": 2,
+        "row_simulations": 256,
+        "scope": "Complete States dense work/history plus final quadratures; not process RSS"
+      }
+    },
+    "states-64x256": {
+      "example": "hsqc-states",
+      "project": {
+        "acquisition": {
+          "decouple": [
+            "N"
+          ],
+          "dwell_s": 0.0005,
+          "points": 256,
+          "receiver_phase_deg": -90,
+          "spin": "H"
+        },
+        "couplings": [
+          {
+            "j_hz": 90.0,
+            "model": "weak",
+            "spins": [
+              "H",
+              "N"
+            ]
+          }
+        ],
+        "description": "Ideal two-spin weak-coupling H\u2192N\u2192H States sequence, no relaxation or gradients",
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "events": [
+          {
+            "id": "excite-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "transfer-a",
+            "kind": "delay"
+          },
+          {
+            "id": "refocus-a",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 90,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "transfer-b",
+            "kind": "delay"
+          },
+          {
+            "id": "to-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 90,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 90,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0,
+            "id": "evolve-a",
+            "kind": "delay"
+          },
+          {
+            "id": "evolve-refocus-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0,
+            "id": "evolve-b",
+            "kind": "delay"
+          },
+          {
+            "id": "readback-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "id": "select-first-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "id": "select-second-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "id": "read-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 90,
+                "phase_deg": 90,
+                "spin": "H"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "reverse-a",
+            "kind": "delay"
+          },
+          {
+            "id": "reverse-refocus",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "angle_deg": 180,
+                "phase_deg": 90,
+                "spin": "H"
+              },
+              {
+                "angle_deg": 180,
+                "phase_deg": 0,
+                "spin": "N"
+              }
+            ]
+          },
+          {
+            "duration_s": 0.002777777777777778,
+            "id": "reverse-b",
+            "kind": "delay"
+          }
+        ],
+        "indirect": {
+          "dwell_s": 0.002,
+          "encoding": "states",
+          "half_delay_event_ids": [
+            "evolve-a",
+            "evolve-b"
+          ],
+          "points": 64,
+          "readback_event_id": "readback-n",
+          "selection_event_ids": [
+            "select-first-n",
+            "select-second-n"
+          ],
+          "spin": "N"
+        },
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "kind": "spinforge_project",
+        "name": "ideal-hn-states-hsqc",
+        "phase_cycle": [
+          {
+            "phase_offsets_deg": {},
+            "receiver_phase_deg": 0.0,
+            "weight": 1.0
+          }
+        ],
+        "schema_version": "1",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 125.0
+          },
+          {
+            "id": "N",
+            "isotope": "15N",
+            "offset_hz": -125.0
+          }
+        ]
+      },
+      "project_sha256": "3c106563ccec4fa5024901e63f7ef364f42b95c5bebd182d8710c5b0b2a7b0cc",
+      "resource_plan": {
+        "component_shape": [
+          4,
+          64,
+          256
+        ],
+        "estimated_memory_bytes": 10141696,
+        "estimated_work": 17760256,
+        "indirect_points": 64,
+        "max_memory_bytes": 134217728,
+        "max_work": 200000000,
+        "physical_scans": 256,
+        "physical_scans_per_quadrature": 2,
+        "quadrature_readouts": 2,
+        "row_simulations": 128,
+        "scope": "Complete States dense work/history plus final quadratures; not process RSS"
+      }
+    }
+  },
+  "cohort": {
+    "backend": "native",
+    "dtype": "complex128 simulation / float64 stored components",
+    "max_work": 200000000,
+    "measured_pairs": 7,
+    "memory_bytes": 134217728,
+    "pair_order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB"
+    ],
+    "platform": "same existing WSL Ubuntu26 CPython3.14 environment, CPU affinityone logicalCPU; descriptive host-specific comparison",
+    "threads": 1,
+    "warmups_per_arm_case_lane": 1
+  },
+  "environment": {
+    "actual_BLAS_threads": "query loadedNumPy/SciPyOpenBLAS in numericalworkers; require1",
+    "cache_policy": "one common external pycacheprefix, eacharm/case/command primed by excludedwarmup; source snapshots unchanged; OSfilecaches warm/uncontrolled",
+    "freeze_during_AB": true,
+    "hash_seed": "0",
+    "native_same_binary_for_both": true,
+    "source_snapshots": "exact sealed copies botharms on matching Linuxnativefilesystem under one owned tempdir",
+    "startup_scope": "freshprocess withprimedcode/filesystemcaches, notfreshinstall/coldfilesystem",
+    "thread_environment": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS",
+      "BLIS_NUM_THREADS"
+    ]
+  },
+  "kind": "spinforge_perf3_prospective_protocol",
+  "lanes": {
+    "fresh_cli_help": {
+      "cases": [
+        "inept-1024"
+      ],
+      "clock": "actual CLI --help freshprocess, includingnormalimports/stdout"
+    },
+    "fresh_cli_simulate": {
+      "cases": [
+        "cpmg-exchange-1024",
+        "cpmg-t2-1024",
+        "inept-1024",
+        "states-128x512",
+        "states-64x256"
+      ],
+      "clock": "parent before subprocesscreation throughprocessexit; actualforge simulate --spectrum --backendnative, JSONread/validation/imports/nativewriterhash/stdout included"
+    },
+    "fresh_cli_validate": {
+      "cases": [
+        "inept-1024"
+      ],
+      "clock": "actualforge validate frozen1DJSON, freshprocessincludingimports/inputread/stdout"
+    },
+    "fresh_python_noop": {
+      "cases": [
+        "inept-1024"
+      ],
+      "clock": "samePython -c pass startup through exit; no subtraction fromothermedians"
+    },
+    "warm_callbacks": {
+      "callback_agreement": "full ordered interleaving of progress JSON records and cancel calls, exact transcript+digest",
+      "cases": [
+        "states-64x256"
+      ],
+      "clock": "publicsimulate withprogress andcancelFalse callbacks; includesappendcallbackbody; notQt/renderlatency"
+    },
+    "warm_pipeline": {
+      "cases": [
+        "cpmg-exchange-1024",
+        "cpmg-t2-1024",
+        "inept-1024",
+        "states-128x512",
+        "states-64x256"
+      ],
+      "clock": "simulate\u2192native forward FFT\u2192native writerclose/mandatoryhash, imports/inputread excluded"
+    },
+    "warm_simulate": {
+      "cases": [
+        "cpmg-exchange-1024",
+        "cpmg-t2-1024",
+        "inept-1024",
+        "states-128x512",
+        "states-64x256"
+      ],
+      "clock": "public simulate(project) return; mandatory validation/preparation included, imports/inputread excluded"
+    }
+  },
+  "memory": {
+    "cli": "os.wait4 perchild lifetimeRSS, includeswholeCLI, no subtraction",
+    "no_systemwide_controls": true,
+    "units": "KiB Linux ru_maxrss; not hardcap/incremental allocation",
+    "warm": "fresh single-task worker high-water beforepostchecks; imports/fixtures included; additionally disclosefinal lifetimepeakwithverification"
+  },
+  "reporting": {
+    "all_raw_observations": true,
+    "callbacks_vs_GUI": "callbacklane isnotUIrenderorinteractivelatency",
+    "historical_scope": "published0ab9890 remains4/5 sourceCI dueunrelatedmixedQt sourceprobetest; notfixedhere; priorbaselinekits retained",
+    "no_outlier_deletion_silent_retries": true,
+    "speedup": "before_median/after_median percase/lane pluspairedratios/distributions",
+    "validation_afterfreeze": "relevantfulltests, acquiredcontrols, isolatedexternalQuTiPwhereapplicable, actualinstalledcode/kit gates on topicbranch; no release/tag/main"
+  },
+  "schema_version": "1"
+}

@@ -3,7 +3,6 @@ from dataclasses import dataclass
 import json
 
 from ..errors import NMRNextError
-from .explore import sweep
 from .project import MAX_MEMORY_BYTES, MAX_WORK
 
 
@@ -24,6 +23,7 @@ def optimize(project, paths, values, *, metric="real", sense="max", progress=Non
     """
     if metric not in ("real", "imag", "magnitude") or sense not in ("max", "min"):
         raise NMRNextError("INVALID_SPINFORGE_OPTIMIZATION", "Choose real/imag/magnitude and max/min")
+    from .explore import sweep
     report = sweep(project, paths, values, progress=progress, cancel=cancel,
                    max_work=max_work, max_memory_bytes=max_memory_bytes).to_dict()
     rows = report["rows"]

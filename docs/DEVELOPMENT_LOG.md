@@ -236,3 +236,29 @@ that source probe, not a replacement claim of installed Linux success.
 The original live Ubuntu independent QuTiP comparisons passed all 51 coherent
 and 82 open-model checks. Supported-ABI installed kit/X11 delivery is rerun
 on the reviewed harness repair; the first failed run is not rewritten as green.
+
+### 2026-12-01 — SpinForge performance development branch
+
+`codex/spinforge-perf3` starts at `0ab9890`, preserves its tester kits and the
+unrelated mixed-Qt source-test issue, and changes no scientific model or gate.
+Bounded coherent/States and open-model preparation reuse and lazy CLI imports
+were reviewed separately before the integrated measurements. The protocol was
+frozen before formal comparisons; a small A=A pilot was kept separate.
+
+Seven alternating Linux pairs per scope compared exact canonical exports on
+one CPU/BLAS thread. All arrays, metadata/provenance, callback transcripts and
+corresponding native output bytes matched across arms. States 64×256 warm
+simulation was 344.04 → 76.29 ms; callback simulation was 348.87 → 222.38 ms;
+fresh source CLI simulation/FFT/native save was 2550.91 → 1049.46 ms.
+These are not rendered GUI or installed-console timings. The recorded platform
+is WSL Ubuntu 26 / CP314, separate from supported-ABI hosted installation checks.
+
+The original raw rusage values are retained with their inherited pre-exec peak
+limitation. A separately frozen memory-only supplement measured three actual
+`/proc/self/status` high-water samples per arm for five scopes without retiming.
+The same existing native module served both arms: numerical C++/PocketFFT
+inputs matched, while an initial full build-pin assertion correctly refused
+older build-configuration hashes. That mismatch and lineage are retained.
+The [report](spinforge-performance.md) records distributions, memory scopes,
+reproduction commands and pending fresh-build/installed Ubuntu CI gates.
+Historical S19 acquired-data failures remain unchanged.

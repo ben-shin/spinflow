@@ -15,7 +15,8 @@ import numpy as np
 from ..errors import NMRNextError
 from ..model import Axis, Dataset
 from ..operations import run_operations
-from .engine import inspect, simulate
+from .engine import (inspect, simulate, _CoherentContext, _simulate_coherent,
+                     _evolve_coherent_sequence, _acquire_coherent_batch, _cancel as _core_cancel)
 from .project import (MAX_MEMORY_BYTES, MAX_PROJECT_BYTES, MAX_WORK,
                       _json_structure, read_project_json, resource_plan,
                       validate_project)
@@ -237,6 +238,35 @@ class StatesResult:
         return np.frombuffer(self._data, dtype=np.float64).reshape(self._shape)
 
 
+def _fill_batched_rows(project, context, data):
+    """No-callback path: four admitted C/S rows, eight physical scans at a time.
+
+    Ordinary pulse/delay evolution is shared with the public 1D engine. Only
+    unexposed temporary row results/JSON are omitted; inspect_states still
+    reconstructs each physical trajectory using the normal retained history.
+    """
+    total = 2*project['indirect']['points']
+    checkpoints = np.empty((len(project['events'])+1, context.dimension, context.dimension), dtype=np.complex128)
+    for first in range(0, total, 4):
+        rows, densities, receivers = [], [], []
+        for number in range(first, min(first+4, total)):
+            increment, slot = divmod(number, 2)
+            row = _row_project(project, increment, ('C', 'S')[slot])
+            rows.append(row)
+            for cycle in row['phase_cycle']:
+                density, _ = _evolve_coherent_sequence(row, context, cycle, 0., checkpoints)
+                densities.append(density)
+                phase = np.exp(-1j*math.radians(row['acquisition']['receiver_phase_deg']+cycle['receiver_phase_deg']))
+                receivers.append(row['ensemble']['weights'][0]*phase)
+        fids = _acquire_coherent_batch(context, np.stack(densities), receivers)
+        for local, row in enumerate(rows):
+            weights = np.asarray([cycle['weight'] for cycle in row['phase_cycle']])
+            fid = weights @ fids[2*local:2*local+2]
+            increment, slot = divmod(first+local, 2)
+            data[slot, increment] = fid.real
+            data[slot+2, increment] = fid.imag
+
+
 def simulate_states(project, *, progress=None, cancel=None,
                     max_memory_bytes=MAX_MEMORY_BYTES, max_work=MAX_WORK):
     """Run every C/S and A/B physical trajectory through the validated 1D engine."""
@@ -247,19 +277,29 @@ def simulate_states(project, *, progress=None, cancel=None,
     n1, n2 = indirect["points"], p["acquisition"]["points"]
     data = np.empty((4, n1, n2), dtype=np.float64)
     total = 2 * n1
-    for i in range(n1):
-        for quadrature, slot in (("C", 0), ("S", 1)):
-            _cancel(cancel)
-            row = _row_project(p, i, quadrature)
-            # Core owns all pulse, delay, selection and receiver physics.
-            result = simulate(row, cancel=cancel, max_memory_bytes=max_memory_bytes,
-                              max_work=max_work)
-            fid = result.fid
-            data[slot, i] = fid.real
-            data[slot + 2, i] = fid.imag
-            _checked_callback(progress, {"stage": "indirect", "completed": 2 * i + slot + 1,
-                                         "total": total, "increment": i,
-                                         "quadrature": quadrature})
+    # Endpoint admission proves all generated durations/phases valid. The
+    # detached rows share every state-independent spin/acquisition setting.
+    first_row = _row_project(p, 0, "C")
+    row_plan = resource_plan(first_row, max_memory_bytes=max_memory_bytes, max_work=max_work)
+    context = _CoherentContext(first_row)
+    if progress is None and cancel is None:
+        _fill_batched_rows(p, context, data)
+    else:
+        for i in range(n1):
+            for quadrature, slot in (("C", 0), ("S", 1)):
+                _cancel(cancel)
+                row = _row_project(p, i, quadrature)
+                # Core owns all pulse, delay, selection and receiver physics.
+                # Match the core public entry cancellation boundary, without
+                # revalidating the same finite schema twice for every admitted row.
+                _core_cancel(cancel)
+                result = _simulate_coherent(row, row_plan, cancel=cancel, context=context)
+                fid = result.fid
+                data[slot, i] = fid.real
+                data[slot + 2, i] = fid.imag
+                _checked_callback(progress, {"stage": "indirect", "completed": 2 * i + slot + 1,
+                                             "total": total, "increment": i,
+                                             "quadrature": quadrature})
     _cancel(cancel)
     if not np.isfinite(data).all():
         _invalid("2D simulation produced nonfinite samples", "SPINFORGE_NUMERICAL_FAILURE")
