@@ -378,6 +378,7 @@ class Workbench(QtWidgets.QMainWindow):
         self._worker = None
         self._on_success = None
         self._busy = False
+        self._spinforge = None
         self._suspend_preview_invalidation = False
         self._axis_settings = {}
         self.analysis_reports = {}
@@ -498,6 +499,10 @@ class Workbench(QtWidgets.QMainWindow):
         demo_row.addWidget(self.demo1_button)
         demo_row.addWidget(self.demo2_button)
         layout.addLayout(demo_row)
+        self.spinforge_button = QtWidgets.QPushButton("SpinForge…")
+        self.spinforge_button.setToolTip("Build and simulate an educational spin system and pulse sequence.")
+        self.spinforge_button.clicked.connect(self._open_spinforge)
+        layout.addWidget(self.spinforge_button)
         layout.addSpacing(16)
         layout.addWidget(self._heading("Acquisition / axes"))
         self.details = QtWidgets.QTextBrowser()
@@ -2513,9 +2518,22 @@ class Workbench(QtWidgets.QMainWindow):
             self._set_status("A file or processing job is still running. Wait for it to finish before closing.")
             event.ignore()
             return
+        if self._spinforge is not None and not self._spinforge.close():
+            self._set_status("Finish or close the SpinForge project before closing Workbench.")
+            event.ignore()
+            return
         self._viewport_timer.stop()
         self._viewport_pending = None
         super().closeEvent(event)
+
+    def _open_spinforge(self):
+        """Load optional simulation UI only on explicit request."""
+        if self._spinforge is None:
+            from .spinforge.gui import SpinForgeWindow
+            self._spinforge = SpinForgeWindow(self)
+        self._spinforge.show()
+        self._spinforge.raise_()
+        self._spinforge.activateWindow()
 
     def _read_with_budget(self, path, memory_bytes, *, format=None):
         from .io import describe_dataset

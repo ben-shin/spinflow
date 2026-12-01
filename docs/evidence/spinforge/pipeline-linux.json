@@ -1,0 +1,564 @@
+{
+  "schema_version": "1",
+  "kind": "spinforge_bounded_linux_pipeline_observation",
+  "date": "2026-12-01",
+  "source": {
+    "base_commit": "1971c4a1307ca2798d1aa1b9433776f20ac21057",
+    "tested_local_tree": "22c993eb1de13651d4ee751c2d5e7bc38fdfd073",
+    "canonical_git_blob_archive_sha256": "f5190338015eaf3749a75f5795938cc8dd85d59366b26a495bc95d610544cc4e",
+    "source_files_postguard": 425,
+    "all_source_postguards_passed": true,
+    "note": "Final publication adds evidence/Markdown only; each timed production source digest is retained below."
+  },
+  "package": {
+    "python": "3.14.4",
+    "scope": "extra local WSL Ubuntu native-Linux-filesystem qualification; primary Ubuntu24 CPython312/313 CI separate",
+    "fresh_isolated_prefix": true,
+    "no_system_install": true,
+    "Qt_Matplotlib_absent": true,
+    "production_python_members_source_wheel_installed_equal": 39,
+    "wheel_sha256": "a1abec9b1fef64fe034c9b6662f047a071b46003673536f9867a935720e7abf1",
+    "wheel_bytes": 456501,
+    "native_sha256": "c637b7d2cc982842cffe562bc1e018520cd39638eee26178fe4d4d2fc1ea5732",
+    "installed_recursive_package_and_actual_forge_CLI_smoke_exit": 0
+  },
+  "validation": {
+    "command": "python -m pytest -q --ignore=tests/gui --ignore=tests/plot --ignore=tests/cli/test_plot_cli.py -k \"not test_gui_\"",
+    "passed": 1297,
+    "subtests_passed": 103,
+    "deselected": 3,
+    "skipped": 0,
+    "failed": 0,
+    "seconds": 50.4,
+    "junit_outcomes": {
+      "tests": 1400,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "public_1D_2D_Varian_hash_checks_enabled": true,
+    "default_deadlines": true,
+    "initial_attempt": {
+      "passed": 1291,
+      "subtests_passed": 103,
+      "failed": 6,
+      "reason": "Bruker2D fixture environment root one directory too high; six FileNotFound outcomes retained",
+      "correction": "Only fixture-root environment changed; all25 expected files verified before repeating unchanged full suite",
+      "source_test_fixture_tolerance_deadline_changes": false
+    }
+  },
+  "workloads": {
+    "inept-hn": {
+      "kind": "spinforge_synthetic_pipeline_timing",
+      "project": {
+        "schema_version": "1",
+        "kind": "spinforge_project",
+        "name": "inept-hn",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 137.0
+          },
+          {
+            "id": "N",
+            "isotope": "15N",
+            "offset_hz": -125.0
+          }
+        ],
+        "couplings": [
+          {
+            "spins": [
+              "H",
+              "N"
+            ],
+            "j_hz": -90.0,
+            "model": "weak"
+          }
+        ],
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "events": [
+          {
+            "id": "excite-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 90.0,
+                "phase_deg": 0.0
+              }
+            ]
+          },
+          {
+            "id": "transfer-a",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          },
+          {
+            "id": "refocus-a",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 180.0,
+                "phase_deg": 90.0
+              },
+              {
+                "spin": "N",
+                "angle_deg": 180.0,
+                "phase_deg": 0.0
+              }
+            ]
+          },
+          {
+            "id": "transfer-b",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          },
+          {
+            "id": "transfer-pulses",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 90.0,
+                "phase_deg": 90.0
+              },
+              {
+                "spin": "N",
+                "angle_deg": 90.0,
+                "phase_deg": 0.0
+              }
+            ]
+          },
+          {
+            "id": "refocus-transfer-a",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          },
+          {
+            "id": "refocus-b",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 180.0,
+                "phase_deg": 0.0
+              },
+              {
+                "spin": "N",
+                "angle_deg": 180.0,
+                "phase_deg": 0.0
+              }
+            ]
+          },
+          {
+            "id": "refocus-transfer-b",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          }
+        ],
+        "acquisition": {
+          "spin": "N",
+          "points": 1024,
+          "dwell_s": 0.0005,
+          "receiver_phase_deg": 180.0,
+          "decouple": [
+            "H"
+          ]
+        },
+        "description": "Refocused INEPT with signed J and explicit ideal heteronuclear acquisition decoupling. Closed-system deviation density; no relaxation.",
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "phase_cycle": [
+          {
+            "weight": 1.0,
+            "receiver_phase_deg": 0.0,
+            "phase_offsets_deg": {}
+          }
+        ]
+      },
+      "backend": "native",
+      "threads": 1,
+      "warmups": 1,
+      "milliseconds": [
+        5.889587,
+        5.421564,
+        5.234307,
+        5.126506,
+        5.152946,
+        5.231316,
+        5.23351
+      ],
+      "median_ms": 5.23351,
+      "range_ms": [
+        5.126506,
+        5.889587
+      ],
+      "resource_plan": {
+        "dimension": 4,
+        "estimated_memory_bytes": 4301824,
+        "estimated_work": 264192,
+        "max_memory_bytes": 134217728,
+        "max_work": 200000000,
+        "cache_entries": 64,
+        "scope": "Dense working arrays and history accounting; not process RSS"
+      },
+      "rss": {
+        "raw_ru_maxrss": 103848,
+        "units": "KiB on Linux; bytes on macOS",
+        "scope": "whole-process lifetime including imports, setup and checks; not incremental or a cap"
+      },
+      "scientific_digest": "7573eba9d1eb571e9acaaf303447559721760fac278ee0228aad2e7340000f3f",
+      "output_file_sha256": [
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603",
+        "6aee4cc02f966b8ad075c7b5c7f04f7ea0bcb63132c2e94e520f2cf13adb7603"
+      ],
+      "source_sha256": {
+        "src/nmrnext/spinforge/__init__.py": "ab7a107e058aa01e312401160f52a3e288e47f3a406d34dcbe83fec3d7f1d60e",
+        "src/nmrnext/spinforge/adapter.py": "3d07334bb7594e6efb43f785d74450ec355aea84cdc30db8367092aba9f7df84",
+        "src/nmrnext/spinforge/cli.py": "c4665986a1cc61ec729d2a9133ddbf2d57a4ceb862ba0d6e735b1309bf73a727",
+        "src/nmrnext/spinforge/engine.py": "ebbd11a544b64ffd028619a5d696d785f9ffd5c86bf12db7f3b0290690d5bb9c",
+        "src/nmrnext/spinforge/explore.py": "84a1ccf0a8511455e0eefad5366d5fc9c5ba1b50c2a0ad2dff6aa8ed61865bc0",
+        "src/nmrnext/spinforge/library.py": "e8438f0f9a58e73aec22addcc2adce1121445ab058de3cd0a80aae111310dece",
+        "src/nmrnext/spinforge/operators.py": "dc9b776bc3e1d5a5f607147fd1af4120967e8c13d4edf2d64bf34a8a571e216e",
+        "src/nmrnext/spinforge/project.py": "90aab7dccc0180d0b6790282ed2452e8f6248420a6672de0737aa11c8491e14c",
+        "src/nmrnext/spinforge/states.py": "c10f9a7626967de2b8b19c624fbceac89bbce51591feb9a2765c439d5bbb52f0",
+        "src/nmrnext/model.py": "e9020f06b0b2ff99740c38e3efd7f8c029cc86f1d68a2b1124d6fc55157cd512",
+        "src/nmrnext/operations.py": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3",
+        "src/nmrnext/io/__init__.py": "c7736c531103b5cc4a7267a30ea3e140efdb6cb2ac172cfd45e0ccfdd9d70d4f"
+      },
+      "environment": {
+        "python": "3.14.4",
+        "platform": "Linux",
+        "machine": "x86_64",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "h5py": "3.16.0"
+      },
+      "scope": "same-process synthetic normal API pipeline, validation+simulation+bridge+FFT+native write/hash; no controlled speedup or interactive-latency claim",
+      "native_sha256": "c637b7d2cc982842cffe562bc1e018520cd39638eee26178fe4d4d2fc1ea5732"
+    },
+    "hsqc-states": {
+      "kind": "spinforge_synthetic_pipeline_timing",
+      "project": {
+        "schema_version": "1",
+        "kind": "spinforge_project",
+        "name": "ideal-hn-states-hsqc",
+        "description": "Ideal two-spin weak-coupling H\u2192N\u2192H States sequence, no relaxation or gradients",
+        "spins": [
+          {
+            "id": "H",
+            "isotope": "1H",
+            "offset_hz": 125.0
+          },
+          {
+            "id": "N",
+            "isotope": "15N",
+            "offset_hz": -125.0
+          }
+        ],
+        "couplings": [
+          {
+            "spins": [
+              "H",
+              "N"
+            ],
+            "j_hz": 90.0,
+            "model": "weak"
+          }
+        ],
+        "initial": [
+          {
+            "coefficient": 1.0,
+            "operators": {
+              "H": "z"
+            }
+          }
+        ],
+        "events": [
+          {
+            "id": "excite-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 90,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "transfer-a",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          },
+          {
+            "id": "refocus-a",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 180,
+                "phase_deg": 90
+              },
+              {
+                "spin": "N",
+                "angle_deg": 180,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "transfer-b",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          },
+          {
+            "id": "to-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 90,
+                "phase_deg": 90
+              },
+              {
+                "spin": "N",
+                "angle_deg": 90,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "evolve-a",
+            "kind": "delay",
+            "duration_s": 0
+          },
+          {
+            "id": "evolve-refocus-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 180,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "evolve-b",
+            "kind": "delay",
+            "duration_s": 0
+          },
+          {
+            "id": "readback-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "N",
+                "angle_deg": 90,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "select-first-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "N",
+                "angle_deg": 180,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "select-second-n",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "N",
+                "angle_deg": 180,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "read-h",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 90,
+                "phase_deg": 90
+              }
+            ]
+          },
+          {
+            "id": "reverse-a",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          },
+          {
+            "id": "reverse-refocus",
+            "kind": "pulse",
+            "rotations": [
+              {
+                "spin": "H",
+                "angle_deg": 180,
+                "phase_deg": 90
+              },
+              {
+                "spin": "N",
+                "angle_deg": 180,
+                "phase_deg": 0
+              }
+            ]
+          },
+          {
+            "id": "reverse-b",
+            "kind": "delay",
+            "duration_s": 0.002777777777777778
+          }
+        ],
+        "acquisition": {
+          "spin": "H",
+          "points": 256,
+          "dwell_s": 0.0005,
+          "receiver_phase_deg": -90,
+          "decouple": [
+            "N"
+          ]
+        },
+        "ensemble": {
+          "positions_m": [
+            0.0
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        "phase_cycle": [
+          {
+            "weight": 1.0,
+            "receiver_phase_deg": 0.0,
+            "phase_offsets_deg": {}
+          }
+        ],
+        "indirect": {
+          "encoding": "states",
+          "spin": "N",
+          "points": 64,
+          "dwell_s": 0.002,
+          "half_delay_event_ids": [
+            "evolve-a",
+            "evolve-b"
+          ],
+          "readback_event_id": "readback-n",
+          "selection_event_ids": [
+            "select-first-n",
+            "select-second-n"
+          ]
+        }
+      },
+      "backend": "native",
+      "threads": 1,
+      "warmups": 1,
+      "milliseconds": [
+        362.806295,
+        357.265906,
+        361.314682,
+        360.188524,
+        351.29312,
+        350.968007,
+        358.607035
+      ],
+      "median_ms": 358.607035,
+      "range_ms": [
+        350.968007,
+        362.806295
+      ],
+      "resource_plan": {
+        "estimated_work": 17760256,
+        "estimated_memory_bytes": 10141696,
+        "max_work": 200000000,
+        "max_memory_bytes": 134217728,
+        "indirect_points": 64,
+        "quadrature_readouts": 2,
+        "physical_scans_per_quadrature": 2,
+        "row_simulations": 128,
+        "physical_scans": 256,
+        "component_shape": [
+          4,
+          64,
+          256
+        ],
+        "scope": "Complete States dense work/history plus final quadratures; not process RSS"
+      },
+      "rss": {
+        "raw_ru_maxrss": 109680,
+        "units": "KiB on Linux; bytes on macOS",
+        "scope": "whole-process lifetime including imports, setup and checks; not incremental or a cap"
+      },
+      "scientific_digest": "3d4ffefd46676b168eebf0cc227ab8fdad91524f49bb6917701b4642ff90aaac",
+      "output_file_sha256": [
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586",
+        "04c8ce048153331c83ef3eaf559a80049efd8b97a5f4c05a78b0984774779586"
+      ],
+      "source_sha256": {
+        "src/nmrnext/spinforge/__init__.py": "ab7a107e058aa01e312401160f52a3e288e47f3a406d34dcbe83fec3d7f1d60e",
+        "src/nmrnext/spinforge/adapter.py": "3d07334bb7594e6efb43f785d74450ec355aea84cdc30db8367092aba9f7df84",
+        "src/nmrnext/spinforge/cli.py": "c4665986a1cc61ec729d2a9133ddbf2d57a4ceb862ba0d6e735b1309bf73a727",
+        "src/nmrnext/spinforge/engine.py": "ebbd11a544b64ffd028619a5d696d785f9ffd5c86bf12db7f3b0290690d5bb9c",
+        "src/nmrnext/spinforge/explore.py": "84a1ccf0a8511455e0eefad5366d5fc9c5ba1b50c2a0ad2dff6aa8ed61865bc0",
+        "src/nmrnext/spinforge/library.py": "e8438f0f9a58e73aec22addcc2adce1121445ab058de3cd0a80aae111310dece",
+        "src/nmrnext/spinforge/operators.py": "dc9b776bc3e1d5a5f607147fd1af4120967e8c13d4edf2d64bf34a8a571e216e",
+        "src/nmrnext/spinforge/project.py": "90aab7dccc0180d0b6790282ed2452e8f6248420a6672de0737aa11c8491e14c",
+        "src/nmrnext/spinforge/states.py": "c10f9a7626967de2b8b19c624fbceac89bbce51591feb9a2765c439d5bbb52f0",
+        "src/nmrnext/model.py": "e9020f06b0b2ff99740c38e3efd7f8c029cc86f1d68a2b1124d6fc55157cd512",
+        "src/nmrnext/operations.py": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3",
+        "src/nmrnext/io/__init__.py": "c7736c531103b5cc4a7267a30ea3e140efdb6cb2ac172cfd45e0ccfdd9d70d4f"
+      },
+      "environment": {
+        "python": "3.14.4",
+        "platform": "Linux",
+        "machine": "x86_64",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "h5py": "3.16.0"
+      },
+      "scope": "same-process synthetic normal API pipeline, validation+simulation+bridge+FFT+native write/hash; no controlled speedup or interactive-latency claim",
+      "native_sha256": "c637b7d2cc982842cffe562bc1e018520cd39638eee26178fe4d4d2fc1ea5732"
+    }
+  },
+  "limits": [
+    "Synthetic same-process distributions after one warmup per workload; seven recorded trials; no baseline, speedup, interactive-latency or physical-researcher claim.",
+    "Timer includes validation, simulation, native adapter, existing SpinFlow native FFT, native file close and output hash; imports, temporary setup, reopen/equality checks and cleanup excluded. No fsync durability benchmark.",
+    "RSS is process-lifetime peak including imports/setup/checks, not incremental simulation storage or a hard cap. Resource plans are explicit estimates, not measured RSS.",
+    "No independent real-data simulation or vendor-parity validation; historical acquired-data gates remain unchanged."
+  ]
+}

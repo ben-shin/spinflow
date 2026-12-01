@@ -72,6 +72,23 @@ def main() -> None:
         result = _cli("compare", str(processed), str(processed), "--json")
         assert result, "comparison returned no result"
 
+        # Exercise the recursively installed simulator package without Qt/plot.
+        from nmrnext.spinforge import example_project, simulate, result_to_dataset
+        import nmrnext.spinforge as forge
+        assert _inside(forge.__file__, prefix), forge.__file__
+        generated = result_to_dataset(simulate(example_project()))
+        assert generated.axes[0].nucleus == '15N'
+        np.testing.assert_allclose(generated.data[:, 0], [1., 0.], atol=3e-12, rtol=3e-12)
+        project, fid, spectrum = root/'inept.json', root/'inept.nmrh5', root/'inept-spectrum.nmrh5'
+        _cli('forge', 'example', str(project))
+        assert _cli('forge', 'validate', str(project))['valid'] is True
+        _cli('forge', 'simulate', str(project), str(fid))
+        _cli('forge', 'simulate', str(project), str(spectrum), '--spectrum', '--backend', 'native')
+        from nmrnext.io import read_dataset
+        actual = read_dataset(spectrum)
+        assert actual.coordinates('t')[np.argmax(np.hypot(*actual.data))] == -125.
+        assert not any(name.startswith(('PySide6', 'pyqtgraph', 'matplotlib')) for name in sys.modules)
+
     print("Installed native extension and CLI workflow passed")
 
 

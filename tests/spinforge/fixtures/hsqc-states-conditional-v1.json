@@ -1,0 +1,71 @@
+{
+  "version": "spinforge-hsqc-states-conditional-v1",
+  "status": "prospective unqualified; no2D engineoutputs evaluated",
+  "baseline": "spinforge-analytic-v1 sameHamiltonian/receiver/tolerances, weakcoupling only",
+  "physical_limits": "Ideal hardselective pulses, two-spin weaksecular heteronuclear Hamiltonian, no relaxation; explicit phasecycle forselection; ideal heteronuclear acquisitiondecoupling; no diffusion/gradientselection claim",
+  "parameters": {
+    "H_offset_hz": 125,
+    "N_offset_hz": -125,
+    "J_hz": 90,
+    "tau_s": "1/(4absJ)",
+    "initial": "Iz(H)",
+    "receiver_H_deg": -90,
+    "acquisition_decouple": [
+      "N"
+    ],
+    "n1": 64,
+    "dwell1_s": 0.002,
+    "n2": 256,
+    "dwell2_s": 0.0005
+  },
+  "sequence": [
+    "H90x; delaytau; H180y+N180x; delaytau; H90y+N90x =>signJ*2IzSy",
+    "delayt1/2; H180x; delayt1/2 =>-signJ*2IzSy*cos(omegaN*t1)+signJ*2IzSx*sin(omegaN*t1)",
+    "Creadback:N90x OR Sreadback:N90y",
+    "Twoequalweightselectionscans: identity OR N180x thenN180y. TheyretainSz andflipSx/Sy. Averageexplicitphysicaltrajectories; samefixedreceiver forboth.",
+    "Selectedstate=-signJ*2IzSz*f(t1), wheref=cos forC, sin forS",
+    "H90y; delaytau; H180y+N180x; delaytau =>-Iy*f(t1)",
+    "AcquireH withNdecoupled; receiver-90degrees =>positivef(t1)*exp(iomegaH*t2)"
+  ],
+  "state_derivations": {
+    "readback": "Rx90:Sy->Sz; Ry90:Sx->-Sz, giving same-negative longitudinalcos/sinweights",
+    "selection": "Ry(pi)Rx(pi) actsasRz(pi) on density; IzSz preserved, IzSx/IzSy reversed",
+    "reverseecho": "2IxSz -> signJ*Iy fordelaytau,H180y+N180x,delaytau; initialcoefficient-signJ gives-Iy independentlyofJsign"
+  },
+  "independent_expected_rows": {
+    "C": "cos(2*pi*fN*t1)*exp(+i*2*pi*fH*t2)",
+    "S": "sin(2*pi*fN*t1)*exp(+i*2*pi*fH*t2)"
+  },
+  "native_bridge": {
+    "axes_order": [
+      "indirectN",
+      "directH"
+    ],
+    "complex_axes_bit_order": [
+      "indirectN",
+      "directH"
+    ],
+    "components": [
+      "RR=ReC",
+      "IR=ReS",
+      "RI=ImC",
+      "II=ImS"
+    ],
+    "full_formula": [
+      "cosN*cosH",
+      "sinN*cosH",
+      "cosN*sinH",
+      "sinN*sinH"
+    ],
+    "dtype": "float64[4,64,256]",
+    "forwardFFT": "negativeexponent eachaxis+fftshift; no padding/window/firstpoint/phasefit",
+    "expected_peak_bin": [
+      16,
+      144
+    ],
+    "expected_RR_peak": 16384,
+    "expected_other_peak_quadratures": 0,
+    "other_bins": "zero withinunchanged FFTrelative tolerance2e-11; exactbins; signedphase"
+  },
+  "required_before_claim": "Independentreviewofthisderivation; enabled sequence-row matrix/FIDchecks; fullfourchannel nativepipelinechecks at declared sign/normalization; keepHSQC UNQUALIFIED until actually passing. NotanexperimentalHSQC sensitivityclaim."
+}

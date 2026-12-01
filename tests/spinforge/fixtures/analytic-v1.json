@@ -1,0 +1,100 @@
+{
+  "version": "spinforge-analytic-v1",
+  "frozen_before_engine_evaluation": true,
+  "operators": {
+    "spin_half": "Ix=[[0,1],[1,0]]/2; Iy=[[0,-i],[i,0]]/2; Iz=diag(1,-1)/2; tensororder declared spinlist leftmost first",
+    "hamiltonian": "H=2*pi*(sum_i offset_hz[i]*Iz_i + sum_ij J_hz[i,j]*Iz_i*Iz_j), rad/s, weak secular scalar coupling; offsets and J signed",
+    "evolution": "U=exp(-i*H*t); rho=U*rho0*Udag",
+    "pulse": "R=exp(-i*theta*Iphase); Iphase=cos(phi)Ix+sin(phi)Iy; calibrated theta signed independently ofgamma",
+    "receiver": "s=Tr[rho*(Ix+iIy)]/Tr[Ix*Ix], selected spin embedded in full Hilbertspace; multiply exp(-i*receiver_phase). No magnitude-only phase checks.",
+    "physical_gamma": "gamma(15N)<0 explicitly. If B1 physical fields supported Hrf=-gamma_rad_s_T*B1_T*Iphase hence theta=-gamma*B1*t. Explicit calibrated theta must not be silently inverted by nucleus name. Declared offsetHz is Hamiltonian coefficient; no unsigned nuclear-frequency/ppm inference.",
+    "fft": "positive complex exponential exp(+i2pi*f*t) has positive signed f peak under negative-exponent forwardDFT+fftshift. No reversal/phase fitting."
+  },
+  "expectations": {
+    "rotation": [
+      "Rx(pi/2):Iz\u2192-Iy",
+      "Ry(pi/2):Iz\u2192+Ix",
+      "Rx(pi):Iz\u2192-Iz",
+      "Rx(-pi/2):Iz\u2192+Iy",
+      "Rphi=pi/2(theta) equalsRy(theta)"
+    ],
+    "free": "rho0=Ix, s(t)=exp(+i2*pi*offsetHz*t); rho0=Iy gives i*exp(+i2*pi*offsetHz*t)",
+    "coupled": "rho0=Ix, H=2pi*(fH*Iz+fN*Sz+J*IzSz); sH(t)=exp(+i2pi*fH*t)*cos(pi*J*t). Two lines fH\u00b1J/2, equal halfamplitudes; signJ leaves inphaseFID unchanged.",
+    "antiphase": "rho0=2IxSz, sH(t)=i*exp(+i2pi*fH*t)*sin(pi*J*t); complex line amplitudes +1/2 atfH+J/2 and-1/2 atfH-J/2. J sign reverses antiphaseFID.",
+    "echo": "rho0=Ix; delayt/2,Rx(pi),delayt/2\u2192Ix for arbitrary offset, no relaxation; receiver+1.",
+    "inept": {
+      "initial": "Iz(H) only, arbitrary offsets, nonzero signedJ; tau=1/(4absJ)",
+      "events": [
+        "H90x",
+        "delaytau",
+        "H180y,N180x",
+        "delaytau",
+        "H90y,N90x",
+        "delaytau",
+        "H180x,N180x",
+        "delaytau"
+      ],
+      "checkpoints": [
+        "-Iy",
+        "sgnJ*2IxSz afterfirstecho",
+        "sgnJ*2IzSy aftertransferpulses",
+        "-Sx final forbothJsigns"
+      ],
+      "Nsignal_raw": -1,
+      "receiver_phase_degrees": 180,
+      "Nsignal_receiver_corrected": 1,
+      "subsequent_NFID": "sN(t)=-exp(+i2pi*fN*t)*cos(pi*J*t) withreceiver0; correctedphase180 reverses allcomplexsamples. No fittedflip."
+    },
+    "invariants": [
+      "Hermiticity",
+      "trace preserved (deviation trace0)",
+      "HilbertSchmidt norm Tr(rhodag*rho) preserved underunitary",
+      "eigenvalues preserved",
+      "unitarity UdagU=identity"
+    ],
+    "cartesian": "Use identity/Paulis or explicitly scaled productoperators with coefficients Tr(Bdag*rho)/Tr(Bdag*B), exact declared orthogonal basis; coefficients reconstruct fullrho. No dropping channels.",
+    "coherence": "For matrixelement |m><n|, q_i=m_i-n_i, mi=+1/2 for computational0. I+ hasq+1, I- q-1. ReceiverI+ selects q-1 density contribution. Sumallcoherenceblocks reconstructs rho; norm orthogonality."
+  },
+  "predeclared_checks": {
+    "rotation_angles_degrees": [
+      90,
+      -90,
+      180,
+      360
+    ],
+    "frequency_bins": {
+      "n": 256,
+      "dwell_seconds": 0.0005,
+      "positive_H_hz": 125,
+      "negative_N_hz": -125,
+      "doublet_carrier_hz": 125,
+      "J_hz": 62.5,
+      "expected_shifted_bins_H": 144,
+      "expected_shifted_bins_N": 112,
+      "expected_shifted_doublet_bins": [
+        140,
+        148
+      ]
+    },
+    "INEPT_hz": {
+      "fH": 137,
+      "fN": -125,
+      "J_values": [
+        90,
+        -90
+      ]
+    },
+    "sampling": "t_k=k*dwell, k=0..N-1; no implicit firstpointweight/window/padding/relaxation; nativefft receives samecomplexFID and fullgrid."
+  },
+  "numeric_tolerances": {
+    "matrix_absolute": 2e-12,
+    "matrix_relative": 2e-12,
+    "complex_FID_absolute": 3e-12,
+    "complex_FID_relative": 3e-12,
+    "invariant_absolute": 5e-12,
+    "FFT_relative_amplitude": 2e-11,
+    "peak_bin": "exact",
+    "phase": "compare signedcomplexsamples/amplitudes withthecomplex tolerances above; no fittedphase orarbitrary angle tolerance"
+  },
+  "limits": "Ideal closed spin1/2 weakcoupling, hard selective instantaneous pulses, no relaxation. Signed15N gamma does notbyitself determine userdeclaredoffsetHz. Gradients/phasecycles/HSQC notqualified bythisinitial freeze."
+}

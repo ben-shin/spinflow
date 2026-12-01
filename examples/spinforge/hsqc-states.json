@@ -1,0 +1,221 @@
+{
+  "schema_version": "1",
+  "kind": "spinforge_project",
+  "name": "ideal-hn-states-hsqc",
+  "description": "Ideal two-spin weak-coupling H\u2192N\u2192H States sequence, no relaxation or gradients",
+  "spins": [
+    {
+      "id": "H",
+      "isotope": "1H",
+      "offset_hz": 125.0
+    },
+    {
+      "id": "N",
+      "isotope": "15N",
+      "offset_hz": -125.0
+    }
+  ],
+  "couplings": [
+    {
+      "spins": [
+        "H",
+        "N"
+      ],
+      "j_hz": 90.0,
+      "model": "weak"
+    }
+  ],
+  "initial": [
+    {
+      "coefficient": 1.0,
+      "operators": {
+        "H": "z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "excite-h",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 90,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "transfer-a",
+      "kind": "delay",
+      "duration_s": 0.002777777777777778
+    },
+    {
+      "id": "refocus-a",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 180,
+          "phase_deg": 90
+        },
+        {
+          "spin": "N",
+          "angle_deg": 180,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "transfer-b",
+      "kind": "delay",
+      "duration_s": 0.002777777777777778
+    },
+    {
+      "id": "to-n",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 90,
+          "phase_deg": 90
+        },
+        {
+          "spin": "N",
+          "angle_deg": 90,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "evolve-a",
+      "kind": "delay",
+      "duration_s": 0
+    },
+    {
+      "id": "evolve-refocus-h",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 180,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "evolve-b",
+      "kind": "delay",
+      "duration_s": 0
+    },
+    {
+      "id": "readback-n",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "N",
+          "angle_deg": 90,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "select-first-n",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "N",
+          "angle_deg": 180,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "select-second-n",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "N",
+          "angle_deg": 180,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "read-h",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 90,
+          "phase_deg": 90
+        }
+      ]
+    },
+    {
+      "id": "reverse-a",
+      "kind": "delay",
+      "duration_s": 0.002777777777777778
+    },
+    {
+      "id": "reverse-refocus",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 180,
+          "phase_deg": 90
+        },
+        {
+          "spin": "N",
+          "angle_deg": 180,
+          "phase_deg": 0
+        }
+      ]
+    },
+    {
+      "id": "reverse-b",
+      "kind": "delay",
+      "duration_s": 0.002777777777777778
+    }
+  ],
+  "acquisition": {
+    "spin": "H",
+    "points": 256,
+    "dwell_s": 0.0005,
+    "receiver_phase_deg": -90,
+    "decouple": [
+      "N"
+    ]
+  },
+  "ensemble": {
+    "positions_m": [
+      0.0
+    ],
+    "weights": [
+      1.0
+    ]
+  },
+  "phase_cycle": [
+    {
+      "weight": 1.0,
+      "receiver_phase_deg": 0.0,
+      "phase_offsets_deg": {}
+    }
+  ],
+  "indirect": {
+    "encoding": "states",
+    "spin": "N",
+    "points": 64,
+    "dwell_s": 0.002,
+    "half_delay_event_ids": [
+      "evolve-a",
+      "evolve-b"
+    ],
+    "readback_event_id": "readback-n",
+    "selection_event_ids": [
+      "select-first-n",
+      "select-second-n"
+    ]
+  }
+}

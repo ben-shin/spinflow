@@ -1,0 +1,99 @@
+{
+  "version": "spinforge-analytic-supplement-v1",
+  "frozen_before_feature_evaluation": true,
+  "baseline_sha256": "321f2e5d8dfde98f1dea476bf0e5ea6461c0e29f2d5d814d1c877368026bdde8",
+  "tolerances": "Unchanged baseline matrix2e-12,FID3e-12,invariant5e-12; no fittedscale/phase/alignment",
+  "finite_rf": {
+    "model": "Hrf=2*pi*nutation_hz*Iphase plus offsets/couplings during every segment; calibrated signedHz notTesla",
+    "on_resonance_equal_area": {
+      "initial": "Iz",
+      "phase_deg": 0,
+      "segment_nutation_hz": [
+        100,
+        200,
+        -50,
+        250
+      ],
+      "segment_duration_s": 0.0005,
+      "theta_rad": "2*pi*sum(nu*duration)=pi/2",
+      "expected_final": "-Iy"
+    },
+    "detuned_rectangle": {
+      "initial": "Iz",
+      "offset_hz": 150,
+      "nutation_hz": 200,
+      "duration_s": 0.001,
+      "phase_deg": 0,
+      "Omega_hz": 250,
+      "theta_rad": "pi/2",
+      "expected_final": "0.48*Ix-0.8*Iy+0.36*Iz",
+      "derivation": "Rodrigues rotation of z about n=(nu,0,f)/Omega: x=nx*nz*(1-cos\u03b8),y=-nx*sin\u03b8,z=cos\u03b8+nz\u00b2*(1-cos\u03b8)"
+    },
+    "zero_rf": "nu=0 preservesIz at arbitraryoffset; finitepulse duration advances eventtime"
+  },
+  "isotropic": {
+    "hamiltonian": "2*pi*J*(IxSx+IySy+IzSz), zero/equaloffsets",
+    "source_algebra": "IxSx+IySy+IzSz=Pswap/2-Identity/4; U up to globalphase =cos(pi*J*t)I-i*sin(pi*J*t)Pswap",
+    "j_values_hz": [
+      100,
+      -100
+    ],
+    "swap_time_s": 0.005,
+    "expected_swap": "Iz -> Sz at t=1/(2absJ)",
+    "invariant": "Iz+Sz unchanged at all times for equal offsets",
+    "weak_contrast": "Weak IzSz cannot transfer initialIz toSz"
+  },
+  "gamma_rad_s_T": {
+    "1H": 267522128.0,
+    "13C": 67282840.0,
+    "15N": -27126180.4,
+    "19F": 251814800.0,
+    "31P": 108394000.0
+  },
+  "gamma_source": {
+    "citation": "Harris etal., NMR nomenclature: nuclear spin properties and conventions for chemical shifts (IUPAC Recommendations2001), Pure ApplChem73:1795-1818, Table1 p1798; DOI10.1351/pac200173111795; \u00a92001IUPAC",
+    "primary_document_url": "https://nmr.chem.ucsb.edu/protocols/IUPAC_2001.pdf",
+    "official_url": "https://publications.iupac.org/publications/pac/2001/pdf/7311x1795.pdf",
+    "edition_note": "Pinned tabulated rounded values; not an assertion these are latestCODATA constants"
+  },
+  "gradient": {
+    "model": "Hgrad=-sum(gamma_rad_s_T*gradient_T_m*z_m*Iz), rad/s",
+    "positions_m": [
+      -0.0002,
+      0.0001,
+      0.0003
+    ],
+    "weights": [
+      0.2,
+      0.3,
+      0.5
+    ],
+    "gradient_T_m": 0.007,
+    "duration_s": 0.0008,
+    "initial": "Ix",
+    "trajectory_expected": "Ix*cos(phi)+Iy*sin(phi),phi=-gamma*G*z*T",
+    "ensemble_expected": "sum(w*exp(-i*gamma*G*z*T))",
+    "persistent_positions": "Equal-and-opposite consecutive gradients produce identity for EACH persistent z and ensemble, not independent resampling; same-sign pair gives doubledphase",
+    "isotope_sign": "positiveHgamma=>negativegradientphase,negativeNgamma=>positivegradientphase",
+    "no_claim": "No diffusion/relaxation/spatialtransport model"
+  },
+  "phase_cycle": {
+    "initial": "Iz",
+    "events": "hard90 pulse, zerooffset",
+    "scanA": "pulsephase0=>-Iy,receiver0=>-i",
+    "scanB": "pulsephase180=>+Iy,receiver0=>+i",
+    "cancel": "equal weights0.5/0.5,receiver0both=>0complexFID; retain distinct trajectories",
+    "sum": "scanBreceiver180 flips+i to-i; weightedaverage gives-i",
+    "normalization": "weightsnormalized once; receiver phases applied per scan before averaging"
+  },
+  "decoupling": {
+    "initial": "Ix(H)",
+    "offset_H_hz": 125,
+    "offset_N_hz": -125,
+    "J_hz": 62.5,
+    "no_decoupling": "exp(i2*pi*125*t)*cos(pi*62.5*t)",
+    "ideal_N_decoupling": "exp(i2*pi*125*t)",
+    "scope": "Acquisition-only removal of coupling terms involving decoupledspin; no retroactive sequence change"
+  },
+  "qualification": "Only enabled tests actually executed successfully support qualification; declarations alone do not constitute PASS. HSQC remains separate."
+}

@@ -2,6 +2,12 @@
 
 SpinFlow is experimental. Start with the offline synthetic example, then try the optional desktop or public-data examples. Synthetic outputs demonstrate the workflow; they do not validate real NMR measurements.
 
+For the `codex/spinforge` development branch, the [SpinForge walkthrough](../spinforge.md)
+starts from an editable H–N INEPT project and follows its complex FID through
+native save/reopen and ordinary FFT processing. It also covers the bounded
+States example, calibrated coordinates and parameter sweeps. The published
+beta installer below predates SpinForge.
+
 The [processing-session walkthrough](processing-session.md) describes ordered recipe editing, bounded region analysis, save/reopen and CLI replay in the 0.3 beta line. This b3 experimental release includes selected-region scientific figures, bounded adaptive viewport inspection and persistent acceptance-runner records. See [Stage 21](../stage21-results.md) and the retained [b2 qualification status](../v1-qualification-results.md). To assess an installed build on your Ubuntu machine, use the [Linux acceptance runner](linux-acceptance.md) and complete its blank human record. Those controls are absent from the older v0.2.0 prerelease.
 
 ## 1. Your first spectrum, offline

@@ -9,3 +9,4 @@
 *.md text eol=lf
 # Golden fixture hashes include exact bytes; preserve their original line endings.
 tests/fixtures/** -text
+tests/spinforge/fixtures/** -text

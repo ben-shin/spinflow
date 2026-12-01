@@ -1,0 +1,14 @@
+{
+  "schema_version": "1",
+  "input": "inept-fid.nmrh5",
+  "output": "processed-spectrum.nmrh5",
+  "backend": "numpy",
+  "threads": 1,
+  "memory_bytes": 67108864,
+  "operations": [
+    {
+      "op": "fft",
+      "axis": "t"
+    }
+  ]
+}

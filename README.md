@@ -10,6 +10,12 @@ The earlier published [v0.3.0b2 beta](https://github.com/ben-shin/spinflow/relea
 
 ## Install on Linux
 
+The `codex/spinforge` development branch adds [SpinForge](docs/spinforge.md), a
+bounded pulse-sequence teaching simulator with shared JSON projects, headless
+CLI/API, native complex FIDs and an optional Workbench editor. Its signed
+analytical tests and explicit limitations are separate from acquired-data
+qualification. It is not included in the published beta installer.
+
 To process a series of files, build the `codex/batch-workflows` source branch. The published 0.3.0b3 installer predates the Batch tab and CLI, and the 0.4.0b1 testing package is unpublished. Follow the [Linux setup and two-file walkthrough](docs/linux-user-testing.md) or the [batch workflow guide](docs/batch-workflows.md).
 
 For Ubuntu 24.04 x86-64 with CPython 3.12 or 3.13 and its `venv`/`ensurepip` support, use the published v0.3.0b3 versioned installer:

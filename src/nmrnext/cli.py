@@ -447,6 +447,10 @@ def _analysis_dispatch(args):
 
 
 def _dispatch(args):
+    if args.command == "forge":
+        from .spinforge.cli import run
+        args.forge_memory_bytes = _memory(getattr(args, "memory", None))
+        return run(args), 0
     if args.command == "batch-create":
         from .batch import create_batch_manifest
         recipe, _, target, memory, backend, threads = _load_recipe(args)
@@ -615,6 +619,29 @@ def _parser():
     sub.add_parser("doctor",help="Report runtime and backend availability")
     sub.add_parser("formats",help="Report exact read/write profiles")
     sub.add_parser("gui",help="Open the optional spectrum workbench")
+    forge=sub.add_parser("forge",help="Create, validate and simulate bounded SpinForge projects")
+    actions=forge.add_subparsers(dest="forge_command",required=True)
+    example=actions.add_parser("example",help="Exclusively save an editable teaching project")
+    example.add_argument("output");example.add_argument("--name",default="inept-hn")
+    validate=actions.add_parser("validate",help="Validate project and resource limits without simulation")
+    validate.add_argument("project");validate.add_argument("--memory",help="Optional lower simulation memory ceiling")
+    simulate=actions.add_parser("simulate",help="Simulate into a new native Dataset")
+    simulate.add_argument("project");simulate.add_argument("output")
+    simulate.add_argument("--spectrum",action="store_true",help="Apply SpinFlow's existing forward FFT")
+    simulate.add_argument("--backend",choices=["numpy","native"],default="numpy")
+    simulate.add_argument("--threads",type=int,default=1)
+    simulate.add_argument("--memory",help="Optional lower simulation memory ceiling")
+    state=actions.add_parser("inspect",help="Simulate and inspect a density state; default final event")
+    state.add_argument("project");state.add_argument("--event",type=int)
+    state.add_argument("--cycle",type=int);state.add_argument("--position",type=int)
+    state.add_argument("--memory",help="Optional lower simulation memory ceiling")
+    state.add_argument("--increment",type=int,help="States indirect increment (default zero)")
+    state.add_argument("--quadrature",choices=["C","S"],help="States physical readback (default C)")
+    state.add_argument("--scan",type=int,choices=[0,1],help="States physical selection scan (default zero)")
+    sweep=actions.add_parser("sweep",help="Evaluate bounded numeric paths/values from JSON files")
+    sweep.add_argument("project");sweep.add_argument("--paths",required=True)
+    sweep.add_argument("--values",required=True);sweep.add_argument("--output",required=True)
+    sweep.add_argument("--memory",help="Optional lower complete exploration memory ceiling")
     first=sub.add_parser("first-spectrum",help="Create an offline synthetic 1D walkthrough in a new directory")
     first.add_argument("output_dir")
     demo=sub.add_parser("demo",help="Generate clearly synthetic fully sampled data")
