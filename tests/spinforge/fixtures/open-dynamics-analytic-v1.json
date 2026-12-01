@@ -1,0 +1,76 @@
+{
+  "version": "open-dynamics-analytic-v1",
+  "frozen_before_open_evaluation": true,
+  "model": "1-2 spin high-temperature traceless deviations, zero-deviation equilibrium",
+  "equations": {
+    "hamiltonian": "d rho/dt=-i[H,rho] + sum(C rho Cdag - {Cdag C,rho}/2)",
+    "collapse": "Cplus=sqrt(1/(2 T1))*Iplus; Cminus=sqrt(1/(2 T1))*Iminus; Cz=sqrt(2*(1/T2-1/(2*T1)))*Iz",
+    "exchange": "rhoA_dot=LA rhoA-kAB rhoA+kBA rhoB; rhoB_dot=LB rhoB+kAB rhoA-kBA rhoB",
+    "initial": "rhoA=pA*rho0,rhoB=pB*rho0; pA+pB=1; both rates zero keeps occupancies fixed",
+    "equilibrium": "identity/D for normalized physical states, zero for deviations; no Boltzmann recovery"
+  },
+  "checks": [
+    {
+      "id": "t1",
+      "input": "initial Iz, zeroH,T1=.7,T2=.3",
+      "expected": "rho(t)=exp(-t/.7)*Iz"
+    },
+    {
+      "id": "t2_signed",
+      "input": "initial Ix,offset=-125Hz,T1=.7,T2=.3",
+      "expected": "FID=exp(-t/.3)*exp(-i*2*pi*125*t)"
+    },
+    {
+      "id": "finite_rf_simultaneous",
+      "input": "initial Iz,nu=80Hz,phase0,offset0,T1=.4,T2=.1",
+      "expected": "yz generator [[-10,-2*pi*80],[2*pi*80,-2.5]] applied to [0,1]; signed y negative"
+    },
+    {
+      "id": "product_decay",
+      "input": "2IxSz; noJ,nooffset; I T1=.7,T2=.2,S T1=.8,T2=.3",
+      "expected": "exp(-t*(1/.2+1/.8))*2IxSz"
+    },
+    {
+      "id": "exchange_no_frequency_difference",
+      "input": "initialIx,sharedf=125Hz,kAB=3,kBA=7,pA=1,pB=0",
+      "expected": "total exp(i2pif t); pA=.7+.3 exp(-10t),pB=.3*(1-exp(-10t)); site rho=p_site*rho_total"
+    },
+    {
+      "id": "exchange_symmetric",
+      "input": "initialIx,fA=+25Hz,fB=-25Hz,kAB=kBA=40,pA=pB=.5",
+      "expected": "FID=exp(-k*t)*(cos(Omega*t)+k/Omega*sin(Omega*t)),Omega=sqrt((2*pi*25)^2-k^2)"
+    },
+    {
+      "id": "exchange_zero",
+      "input": "initialIx,offsets+125/-125,kAB=kBA=0,pA=pB=.5",
+      "expected": "cos(2*pi*125*t)"
+    },
+    {
+      "id": "instantaneous_and_zero",
+      "expected": "zero duration leaves state exact; ideal90y mapsIz->Ix withoutrelaxation/exchange"
+    },
+    {
+      "id": "cpmg",
+      "input": "90x,repeat16 [tau=2.5ms,180y,tau],T1=.7,T2=.1,offset125",
+      "expected": "echo n: -Iy*exp(-2*n*tau/T2); after16echoes final FID receiver-90 = exp(-.08/.1)*exp(-t/.1)*exp(i2pi125t)"
+    },
+    {
+      "id": "positivity_trace",
+      "expected": "for physical rho=I/D+0.2*deviation, all eigenvalues>=-2e-12,totaltrace=1; site physicalstate=p_site I/D+0.2*site_deviation; no forced symmetrization"
+    },
+    {
+      "id": "closed_regression",
+      "expected": "existing eleven library outputs and fullprovenance byte-identical atsameversions"
+    }
+  ],
+  "tolerances": {
+    "analytic_density_atol": 3e-12,
+    "analytic_density_rtol": 3e-12,
+    "analytic_fid_atol": 4e-12,
+    "analytic_fid_rtol": 4e-12,
+    "positivity_min_eigenvalue": -2e-12,
+    "qutip_atol": 2e-10,
+    "qutip_rtol": 2e-10
+  },
+  "limits": "one or two spins; finite nonnegative exchange rates <=100000/s; T1,T2 in[1e-5,1e6]s; T2<=2T1; bounded32entryLiouvilliancache; scalaradmission beforedenseallocation; 2D dynamics refused"
+}

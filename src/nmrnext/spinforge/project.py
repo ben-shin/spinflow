@@ -55,7 +55,7 @@ def _validate_project(project, *, max_memory_bytes=MAX_MEMORY_BYTES, max_work=MA
     """
     _keys(project,
         {'schema_version', 'kind', 'name', 'spins', 'couplings', 'initial', 'events', 'acquisition'},
-        {'description', 'ensemble', 'phase_cycle', 'references'})
+        {'description', 'ensemble', 'phase_cycle', 'references', 'dynamics'})
     if project['schema_version'] != '1' or project['kind'] != 'spinforge_project':
         _fail('Expected spinforge_project schema 1')
     _text(project['name'], 'project name')
@@ -207,7 +207,10 @@ def _validate_project(project, *, max_memory_bytes=MAX_MEMORY_BYTES, max_work=MA
                 _number(value, 'cycle RF phase', 360000.0)
     if sum((abs(c['weight']) for c in cycles)) <= 0:
         _fail('Phase-cycle absolute weights must have positive total')
-    plan = _admission(len(spins), len(events), steps, acq['points'], len(ensemble['weights']), len(cycles))
+    dynamics = project.get('dynamics')
+    if 'dynamics' in project:
+        _validate_dynamics(dynamics, ids)
+    plan = _admission(len(spins), len(events), steps, acq['points'], len(ensemble['weights']), len(cycles), dynamics)
     if plan['estimated_memory_bytes'] > max_memory_bytes or plan['estimated_work'] > max_work:
         _fail('Dense simulation exceeds declared work/memory policy', 'SPINFORGE_RESOURCE_LIMIT')
     raw = json.dumps(project, allow_nan=False, separators=(',', ':'))
@@ -275,16 +278,63 @@ def validate_project(project, *, max_memory_bytes=MAX_MEMORY_BYTES, max_work=MAX
     except (TypeError, ValueError, OverflowError, RecursionError) as exc:
         raise NMRNextError('INVALID_SPINFORGE_PROJECT', 'Malformed finite project JSON') from exc
 
-def _admission(spins, events, steps, points, positions, cycles):
+def _validate_dynamics(dynamics, spin_ids):
+    """Scalar-only admission of the explicit infinite-temperature model."""
+    _keys(dynamics, {'model', 'relaxation'}, {'exchange'})
+    if dynamics['model'] != 'local_unital_lindblad_v1' or len(spin_ids) > 2:
+        _fail('Open dynamics supports local_unital_lindblad_v1 on one or two spins only')
+    _list(dynamics['relaxation'], 'local relaxation entries', len(spin_ids))
+    seen = set()
+    for entry in dynamics['relaxation']:
+        _keys(entry, {'spin', 't1_s', 't2_s'})
+        if entry['spin'] not in spin_ids or entry['spin'] in seen:
+            _fail('Relaxation entries require distinct existing spins')
+        seen.add(entry['spin'])
+        t1 = _number(entry['t1_s'], 'T1 seconds', 1e6, 1e-5)
+        t2 = _number(entry['t2_s'], 'T2 seconds', 1e6, 1e-5)
+        if t2 > 2*t1:
+            _fail('Complete positivity requires T2 <= 2*T1')
+    if 'exchange' not in dynamics:
+        return
+    exchange = dynamics['exchange']
+    _keys(exchange, {'k_ab_per_s', 'k_ba_per_s', 'offsets_b_hz', 'initial_populations'})
+    for field in ('k_ab_per_s', 'k_ba_per_s'):
+        _number(exchange[field], field, 1e5, 0.)
+    _keys(exchange['offsets_b_hz'], set(spin_ids))
+    for offset in exchange['offsets_b_hz'].values():
+        _number(offset, 'absolute site B offset Hz')
+    populations = exchange['initial_populations']
+    _list(populations, 'explicit A/B initial populations', 2, 2)
+    for population in populations:
+        _number(population, 'site population', 1., 0.)
+    if abs(math.fsum(populations)-1.) > 1e-12:
+        _fail('Initial A/B populations must sum to one')
+
+
+def _admission(spins, events, steps, points, positions, cycles, dynamics=None):
     dimension = 2 ** spins
     history = cycles * positions * (events + 1) * dimension ** 2 * 16
-    return {'dimension': dimension,
+    plan = {'dimension': dimension,
         'estimated_memory_bytes': 2 * history + 64 * dimension ** 2 * 32 + (events + 1) * dimension ** 2 * 32 + cycles * points * 64 + (4 << 20),
         'estimated_work': cycles * positions * (steps + points) * dimension ** 3 * 4,
         'max_memory_bytes': MAX_MEMORY_BYTES,
         'max_work': MAX_WORK,
         'cache_entries': 64,
         'scope': 'Dense working arrays and history accounting; not process RSS'}
+    if dynamics is not None:
+        sites = 2 if 'exchange' in dynamics else 1
+        liouville = sites*dimension**2
+        site_history = history*sites
+        plan.update(
+            liouville_dimension=liouville,
+            sites=sites,
+            cache_entries=32,
+            estimated_memory_bytes=plan['estimated_memory_bytes'] + 2*site_history
+                + 80*liouville**2*16 + (events+1)*sites*32,
+            estimated_work=cycles*positions*((steps+1)*liouville**3*64 + points*liouville**2*8),
+            scope='Dense Liouvillian/expm working arrays, bounded caches and total/site histories; not process RSS',
+        )
+    return plan
 
 def resource_plan(project, *, max_memory_bytes=MAX_MEMORY_BYTES, max_work=MAX_WORK):
     p = validate_project(project, max_memory_bytes=max_memory_bytes, max_work=max_work)
@@ -294,7 +344,8 @@ def resource_plan(project, *, max_memory_bytes=MAX_MEMORY_BYTES, max_work=MAX_WO
         steps,
         p['acquisition']['points'],
         len(p['ensemble']['weights']),
-        len(p['phase_cycle']))
+        len(p['phase_cycle']),
+        p.get('dynamics'))
     plan.update(max_memory_bytes=max_memory_bytes, max_work=max_work)
     return plan
 

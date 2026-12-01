@@ -1,0 +1,4 @@
+qutip==5.2.2 --hash=sha256:befdecba3c937fba4841a36383c828e9b64f2d5e1ed5aa3d7a3d6337f254c4c4
+numpy==2.2.6 --hash=sha256:1bc23a79bfabc5d056d106f9befb8d50c31ced2fbc70eedb8155aec74a45798f
+scipy==1.15.3 --hash=sha256:c9deabd6d547aee2c9a81dee6cc96c6d7e9a9b1953f74850c179f91fdc729cb7
+packaging==25.0 --hash=sha256:29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484

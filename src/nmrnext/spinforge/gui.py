@@ -299,6 +299,8 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
         self._inspection_cache = None
         self._revealed_selection = None
         self._path = None
+        self._comparison_dialog = None
+        self._explore_dialog = None
         self._build_ui()
         self._populate()
 
@@ -412,6 +414,12 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
         self.cancel_button = self._button("Cancel", self.cancel, run_row)
         self.send_button = self._button("Send shown data to Workbench", self.send_to_workbench, run_row)
         right_layout.addLayout(run_row)
+        self.compare_button = QtWidgets.QPushButton('Compare spectrum with acquired / stored reference…')
+        self.compare_button.clicked.connect(self._open_comparison)
+        right_layout.addWidget(self.compare_button)
+        self.explore_button = QtWidgets.QPushButton('Explore coherence / discrete parameters…')
+        self.explore_button.clicked.connect(self._open_explore)
+        right_layout.addWidget(self.explore_button)
         self.status = QtWidgets.QLabel("Ready. Edit the system or select an event to begin.")
         self.status.setWordWrap(True); self.status.setObjectName('notice')
         outer.addWidget(self.status)
@@ -469,6 +477,7 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
         layout.addLayout(row)
         self.initial_label = QtWidgets.QLabel(); self.initial_label.setWordWrap(True)
         layout.addWidget(self.initial_label)
+        self.relaxation_button = self._button('Edit local T1 / T2…', self._edit_relaxation, layout)
         initial = QtWidgets.QHBoxLayout()
         self.initial_spin = QtWidgets.QComboBox(); self.initial_axis = QtWidgets.QComboBox(); self.initial_axis.addItems(['z', 'x', 'y'])
         self.initial_coefficient = _number(1)
@@ -546,6 +555,8 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
         self._buttons()
 
     def _invalidate(self):
+        if self._comparison_dialog is not None:self._comparison_dialog.invalidate_simulation()
+        if self._explore_dialog is not None:self._explore_dialog.invalidate_project()
         self._revision += 1
         self.result = None; self._result_revision = None
         self._fid_dataset = None; self._spectrum_dataset = None
@@ -558,6 +569,8 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
         self._loading = True
         try:
             p = self.project
+            from .explore_gui import dynamics_summary
+            self.model_note.setText(dynamics_summary(p))
             self.heading.setText(QtGui.QFontMetrics(self.heading.font()).elidedText('SpinForge · '+p['name'],QtCore.Qt.TextElideMode.ElideRight,650))
             self.heading.setToolTip(p['name'])
             self.name_field.setText(p['name'])
@@ -611,6 +624,9 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
         self.simulate_button.setEnabled(not self.running and not self._draft_dirty)
         self.cancel_button.setEnabled(self.running)
         self.send_button.setEnabled(self.workbench is not None and self.result is not None and self._result_revision == self._revision and not self.running)
+        self.compare_button.setEnabled(self.result is not None and self._result_revision == self._revision and not self.running)
+        self.explore_button.setEnabled(not self.running and not self._draft_dirty)
+        self.relaxation_button.setEnabled(not self.running and not self._draft_dirty)
         for index in range(self.editor_tabs.count()):
             self.editor_tabs.setTabEnabled(index, not self._draft_dirty or index == (2 if self._draft_source == 'json' else 0))
 
@@ -962,6 +978,43 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
             self.status.setText("Sent actual simulated data to Workbench; normal processing and export are available there.")
         except Exception as exc:self._error(exc)
 
+    def _open_explore(self):
+        if self.running or not self._need_applied():return
+        try:
+            if self._explore_dialog is not None:
+                if self._explore_dialog.running:
+                    self._explore_dialog.cancel()
+                    self.status.setText('Wait for the previous exploration to finish cancelling.');return
+                self._explore_dialog.close();self._explore_dialog.deleteLater();self._explore_dialog=None
+            from .explore_gui import ExploreDialog
+            self._explore_dialog=ExploreDialog(self.project,self)
+            self._explore_dialog.show()
+        except Exception as exc:self._error(exc)
+
+    def _edit_relaxation(self):
+        if self.running or not self._need_applied():return
+        try:
+            from .explore_gui import RelaxationDialog
+            dialog=RelaxationDialog(self.project,self)
+            if dialog.exec()==QtWidgets.QDialog.DialogCode.Accepted:self.set_project(dialog.validated)
+            dialog.deleteLater()
+        except Exception as exc:self._error(exc)
+
+    def _open_comparison(self):
+        if self.result is None or self._result_revision != self._revision or self.running:return
+        try:
+            if self._comparison_dialog is not None:
+                if self._comparison_dialog.running:
+                    self._comparison_dialog.cancel()
+                    self.status.setText('Wait for the previous bounded comparison to finish before reopening.');return
+                self._comparison_dialog.close();self._comparison_dialog.deleteLater()
+            from .adapter import spectrum_dataset
+            from .compare_gui import ComparisonDialog
+            if self._spectrum_dataset is None:self._spectrum_dataset=spectrum_dataset(self.result)
+            self._comparison_dialog=ComparisonDialog(self._spectrum_dataset,self.workbench,self)
+            self._comparison_dialog.show()
+        except Exception as exc:self._error(exc)
+
     def _load_example(self):
         if not self._need_applied():return
         try:
@@ -999,6 +1052,12 @@ class SpinForgeWindow(QtWidgets.QMainWindow):
             except Exception as exc:self._error(exc)
 
     def closeEvent(self, event):
+        if self._explore_dialog is not None:
+            if not self._explore_dialog.close():
+                self.status.setText('Wait for the bounded exploration to finish closing.');event.ignore();return
+        if self._comparison_dialog is not None:
+            if not self._comparison_dialog.close():
+                self.status.setText('Wait for the bounded comparison to finish closing.');event.ignore();return
         if self.running:
             self._close_pending = True; self.cancel(); event.ignore(); return
         if self.dirty:

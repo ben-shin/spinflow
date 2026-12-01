@@ -1,0 +1,76 @@
+{
+  "stage": "external-validation-delivery-v1",
+  "protocol_sha256": "2577b0ca80ea517ff0c73613d58615c3de776c46615e6cf030a4c9cec6f15b9e",
+  "source_only_auxiliary_additions_after_first_pass": "Linuxmetadatahashlock andstructuralwitness verifier/documentation; no numericalrunner/protocol/gate changes",
+  "files": {
+    "tools/validation/spinforge_external/compare.py": {
+      "bytes": 6683,
+      "sha256": "362ee6d966758221b8a0675a07bee422eb6e1334a128100e69ec32a4c57ff9bd"
+    },
+    "tools/validation/spinforge_external/distributions-linux-cp313.json": {
+      "bytes": 2254,
+      "sha256": "89e457371fe34fd32450c85251cf1e163a96ccb98b8b70e0a30534980997fd12"
+    },
+    "tools/validation/spinforge_external/distributions-win-cp313.json": {
+      "bytes": 889,
+      "sha256": "2e5551df9b0e35a4fe21209d12b0f177e4cb4108b4e71d9f99c6f43734c318c0"
+    },
+    "tools/validation/spinforge_external/protocol-v1.json": {
+      "bytes": 3296,
+      "sha256": "2577b0ca80ea517ff0c73613d58615c3de776c46615e6cf030a4c9cec6f15b9e"
+    },
+    "tools/validation/spinforge_external/qutip_reference.py": {
+      "bytes": 5882,
+      "sha256": "7ce3d19513ea4ac0f59caa9e926938e712d4602121cf7ae6d8ed4150b1f07865"
+    },
+    "tools/validation/spinforge_external/README.md": {
+      "bytes": 483,
+      "sha256": "e2928489f2d6b5d6f2a34a00fdbe6d5733bf81b21a456b9743eac10dd7a7df9a"
+    },
+    "tools/validation/spinforge_external/requirements-linux-cp313.lock": {
+      "bytes": 376,
+      "sha256": "205eef269736433b10c583b566eca033aff93bad313454793f4877a618531315"
+    },
+    "tools/validation/spinforge_external/requirements-win-cp313.lock": {
+      "bytes": 376,
+      "sha256": "77eed31c09129877165faf7dc1099aa4fd0e4bdf4d32b8911d3bb6e15c7be44e"
+    },
+    "tools/validation/spinforge_external/spinforge_subject.py": {
+      "bytes": 5623,
+      "sha256": "6f1cfdbee3bb9ba581443da72403208ff40c85dce8dc7a64fc97e7fcb54f83ce"
+    },
+    "tools/validation/spinforge_external/verify_witness.py": {
+      "bytes": 2986,
+      "sha256": "761a1f2a4d7d0a90ae95268cfa9fad82aa91b6973cd21754fdbf3b8ccf9fd3e8"
+    },
+    "docs/spinforge-external-fixtures/comparison-windows-v1.json": {
+      "bytes": 12973,
+      "sha256": "4fac4bb7520f3e9af9354792a41793b6eb8b506c8b95e4c8d5cab44fc2f69b57"
+    },
+    "docs/spinforge-external-fixtures/freeze-before-run-v1.json": {
+      "bytes": 1651,
+      "sha256": "410dcbe7940a7af44cdd46cfc6135d84ec6cb8156473c4c2fd2dba68bb8a8ace"
+    },
+    "docs/spinforge-external-fixtures/qutip-manifest-windows-v1.json": {
+      "bytes": 557,
+      "sha256": "829bd07d0458126f971058c1390bf95f0830e511bc5486f5fe4e42e2484fa099"
+    },
+    "docs/spinforge-external-fixtures/spinforge-manifest-windows-v1.json": {
+      "bytes": 1806,
+      "sha256": "88af7fff455e20abcab4cabaf9f7b5d89ca34e04453d818df6e04d92f3d9d217"
+    },
+    "docs/spinforge-external-fixtures/summary-windows-v1.json": {
+      "bytes": 2721,
+      "sha256": "25d0321c3fef3fdb9dae28f5bb2550b0a17f2206e45d335391e3668a84d83e4a"
+    },
+    "docs/spinforge-external-fixtures/witness-controls-v1.json": {
+      "bytes": 431,
+      "sha256": "3d638947de298c63701da90c5b4332da31f465d26311eaa8ab15540f5c59f16c"
+    },
+    "docs/spinforge-external-validation.md": {
+      "bytes": 10668,
+      "sha256": "e197a49586461daff163ab608781955ef67695c98a2d4fe6f313c94115dae954"
+    }
+  },
+  "results": "51/51 numericalchecksPASS firstattempt,4witnesscontrolsPASS; LinuxexecutionUNVERIFIED"
+}

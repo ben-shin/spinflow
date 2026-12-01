@@ -77,6 +77,8 @@ def _validate_and_plan(project, *, max_memory_bytes=MAX_MEMORY_BYTES,
     The schema is the ordinary project plus an `indirect` descriptor. Core
     schema-1 projects without that descriptor keep their existing behavior.
     """
+    if type(project) is dict and 'dynamics' in project:
+        _invalid('States dynamics are not qualified; use the separate 1D dynamics model')
     for value, ceiling in ((max_memory_bytes, MAX_MEMORY_BYTES), (max_work, MAX_WORK)):
         if type(value) is not int or not 0 < value <= ceiling:
             _invalid("Resource ceilings must be positive bounded integers")

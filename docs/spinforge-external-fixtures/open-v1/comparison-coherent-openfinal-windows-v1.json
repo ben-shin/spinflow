@@ -1,0 +1,571 @@
+{
+  "protocol_sha256": "2577b0ca80ea517ff0c73613d58615c3de776c46615e6cf030a4c9cec6f15b9e",
+  "checks": [
+    {
+      "name": "h1_fid/QuTiP/analytic_FID",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 7.12243201975214e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "h1_fid/SpinForge/analytic_FID",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 1.5117389636867073e-14,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "h1_fid/FID_parity",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 7.166958121038234e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "h1_fid/native_fft_external",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.264933698629468e-11,
+      "atol": 5.12e-09,
+      "rtol": 2e-11
+    },
+    {
+      "name": "h1_fid/frequency2_Hz",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 1e-12,
+      "rtol": 0
+    },
+    {
+      "name": "h1_fid/exact_peak_bin",
+      "status": "PASS",
+      "shape": [
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 0,
+      "rtol": 0
+    },
+    {
+      "name": "h1_fid/signed_peak_amplitude",
+      "status": "PASS",
+      "shape": [],
+      "max_absolute_error": 1.6869460031976053e-12,
+      "atol": 5.12e-09,
+      "rtol": 2e-11
+    },
+    {
+      "name": "inept_plus/QuTiP/checkpoints",
+      "status": "PASS",
+      "shape": [
+        4
+      ],
+      "max_absolute_error": 9.658940314238862e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "inept_plus/SpinForge/checkpoints",
+      "status": "PASS",
+      "shape": [
+        4
+      ],
+      "max_absolute_error": 4.440892098500626e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "inept_plus/checkpoint_parity",
+      "status": "PASS",
+      "shape": [
+        4
+      ],
+      "max_absolute_error": 9.659030040898447e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "inept_plus/QuTiP/analytic_FID",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 4.669181095410827e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "inept_plus/SpinForge/analytic_FID",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.2838841983822578e-14,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "inept_plus/FID_parity",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 4.668861563271887e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "inept_plus/native_fft_external",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.8038938278840486e-11,
+      "atol": 5.12e-09,
+      "rtol": 2e-11
+    },
+    {
+      "name": "inept_plus/frequency2_Hz",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 1e-12,
+      "rtol": 0
+    },
+    {
+      "name": "inept_minus/QuTiP/checkpoints",
+      "status": "PASS",
+      "shape": [
+        4
+      ],
+      "max_absolute_error": 5.551115123125783e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "inept_minus/SpinForge/checkpoints",
+      "status": "PASS",
+      "shape": [
+        4
+      ],
+      "max_absolute_error": 4.443059973708341e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "inept_minus/checkpoint_parity",
+      "status": "PASS",
+      "shape": [
+        4
+      ],
+      "max_absolute_error": 5.7732264477989684e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "inept_minus/QuTiP/analytic_FID",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.9324418077147254e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "inept_minus/SpinForge/analytic_FID",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.344345289765328e-14,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "inept_minus/FID_parity",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.9330657221883615e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "inept_minus/native_fft_external",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 2.7161880644816658e-11,
+      "atol": 5.12e-09,
+      "rtol": 2e-11
+    },
+    {
+      "name": "inept_minus/frequency2_Hz",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 1e-12,
+      "rtol": 0
+    },
+    {
+      "name": "states_grid/QuTiP/analytic_raw",
+      "status": "PASS",
+      "shape": [
+        4,
+        64,
+        256
+      ],
+      "max_absolute_error": 7.415734692983733e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_grid/QuTiP/selected",
+      "status": "PASS",
+      "shape": [
+        2,
+        64
+      ],
+      "max_absolute_error": 3.559684538948689e-13,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "states_grid/SpinForge/analytic_raw",
+      "status": "PASS",
+      "shape": [
+        4,
+        64,
+        256
+      ],
+      "max_absolute_error": 1.892930256985892e-14,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_grid/SpinForge/selected",
+      "status": "PASS",
+      "shape": [
+        2,
+        64
+      ],
+      "max_absolute_error": 9.368593924050597e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "states_grid/parity/RR",
+      "status": "PASS",
+      "shape": [
+        64,
+        256
+      ],
+      "max_absolute_error": 7.521760991835436e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_grid/parity/IR",
+      "status": "PASS",
+      "shape": [
+        64,
+        256
+      ],
+      "max_absolute_error": 6.17284001691587e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_grid/parity/RI",
+      "status": "PASS",
+      "shape": [
+        64,
+        256
+      ],
+      "max_absolute_error": 6.236944949784494e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_grid/parity/II",
+      "status": "PASS",
+      "shape": [
+        64,
+        256
+      ],
+      "max_absolute_error": 7.150391390098321e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_grid/physical_scan_coefficients",
+      "status": "PASS",
+      "shape": [
+        2,
+        64,
+        2
+      ],
+      "max_absolute_error": 3.640067581179947e-13,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "states_grid/native_fft_external",
+      "status": "PASS",
+      "shape": [
+        4,
+        64,
+        256
+      ],
+      "max_absolute_error": 3.878085408359766e-09,
+      "atol": 3.2768e-07,
+      "rtol": 2e-11
+    },
+    {
+      "name": "states_grid/native_fft_analytic",
+      "status": "PASS",
+      "shape": [
+        4,
+        64,
+        256
+      ],
+      "max_absolute_error": 7.473347805566221e-11,
+      "atol": 3.2768e-07,
+      "rtol": 2e-11
+    },
+    {
+      "name": "states_grid/frequency1_Hz",
+      "status": "PASS",
+      "shape": [
+        64
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 1e-12,
+      "rtol": 0
+    },
+    {
+      "name": "states_grid/frequency2_Hz",
+      "status": "PASS",
+      "shape": [
+        256
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 1e-12,
+      "rtol": 0
+    },
+    {
+      "name": "states_grid/exact_peak_bin",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 0,
+      "rtol": 0
+    },
+    {
+      "name": "states_grid/signed_peak_amplitude",
+      "status": "PASS",
+      "shape": [],
+      "max_absolute_error": 2.9103830456733704e-11,
+      "atol": 3.2768e-07,
+      "rtol": 2e-11
+    },
+    {
+      "name": "states_offgrid_minus/QuTiP/analytic_raw",
+      "status": "PASS",
+      "shape": [
+        4,
+        7,
+        11
+      ],
+      "max_absolute_error": 2.9765079290200447e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_offgrid_minus/QuTiP/selected",
+      "status": "PASS",
+      "shape": [
+        2,
+        7
+      ],
+      "max_absolute_error": 2.302325003457838e-13,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "states_offgrid_minus/SpinForge/analytic_raw",
+      "status": "PASS",
+      "shape": [
+        4,
+        7,
+        11
+      ],
+      "max_absolute_error": 2.886579864025407e-15,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_offgrid_minus/SpinForge/selected",
+      "status": "PASS",
+      "shape": [
+        2,
+        7
+      ],
+      "max_absolute_error": 2.3324195688766118e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "states_offgrid_minus/parity/RR",
+      "status": "PASS",
+      "shape": [
+        7,
+        11
+      ],
+      "max_absolute_error": 1.5420997812043424e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_offgrid_minus/parity/IR",
+      "status": "PASS",
+      "shape": [
+        7,
+        11
+      ],
+      "max_absolute_error": 2.9898306053155466e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_offgrid_minus/parity/RI",
+      "status": "PASS",
+      "shape": [
+        7,
+        11
+      ],
+      "max_absolute_error": 1.787459069646502e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_offgrid_minus/parity/II",
+      "status": "PASS",
+      "shape": [
+        7,
+        11
+      ],
+      "max_absolute_error": 2.2754020889692583e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "states_offgrid_minus/physical_scan_coefficients",
+      "status": "PASS",
+      "shape": [
+        2,
+        7,
+        2
+      ],
+      "max_absolute_error": 2.2930271245385226e-13,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "states_offgrid_minus/native_fft_external",
+      "status": "PASS",
+      "shape": [
+        4,
+        7,
+        11
+      ],
+      "max_absolute_error": 3.5456082514429e-12,
+      "atol": 1.5399999999999999e-09,
+      "rtol": 2e-11
+    },
+    {
+      "name": "states_offgrid_minus/native_fft_analytic",
+      "status": "PASS",
+      "shape": [
+        4,
+        7,
+        11
+      ],
+      "max_absolute_error": 1.3500311979441904e-13,
+      "atol": 1.5399999999999999e-09,
+      "rtol": 2e-11
+    },
+    {
+      "name": "states_offgrid_minus/frequency1_Hz",
+      "status": "PASS",
+      "shape": [
+        7
+      ],
+      "max_absolute_error": 2.842170943040401e-14,
+      "atol": 1e-12,
+      "rtol": 0
+    },
+    {
+      "name": "states_offgrid_minus/frequency2_Hz",
+      "status": "PASS",
+      "shape": [
+        11
+      ],
+      "max_absolute_error": 1.1368683772161603e-13,
+      "atol": 1e-12,
+      "rtol": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "h1_fid",
+      "external_sha256": "56dd635b81a088bfc496e2c166ede55f52708b8dd146986da3b8978ce5d1fec4",
+      "subject_sha256": "e89d794ada1a4cc04e0a5e6f2ce802076797ecd31f9c4d68f2ac56154c7603a7"
+    },
+    {
+      "id": "inept_plus",
+      "external_sha256": "440b53bdf349cca9a96998ea5ebb651e0a2f4a1ef59b8bfab57aaf8cd10898b5",
+      "subject_sha256": "8d01b38ca41b0a4228910ef274de2e65977710657eb85a1244ab5bc44068d4e0"
+    },
+    {
+      "id": "inept_minus",
+      "external_sha256": "c06adc38f97fa47aa1d10ee41275a486c715d9ce0dad0b573d6245976f33faf5",
+      "subject_sha256": "8cca7c3e1b7675000a76ea17a24c3d485b4459d3ddc9c7a002f9880b8dc937ec"
+    },
+    {
+      "id": "states_grid",
+      "external_sha256": "d6f51635ad19bde2700aca7c7d853adfa310ae05531d781f9338a5a7d85075b4",
+      "subject_sha256": "b91c21d719c6447d6b362649d0840a2af7082be82630d2914ae3385350419064"
+    },
+    {
+      "id": "states_offgrid_minus",
+      "external_sha256": "dd15c62fd50ab247a4b76b082771b3b1853f7f9392aec272f29ad924418ee771",
+      "subject_sha256": "a46d497f01e13a8485e04e5badcffab05ac2a93fc7b96191bc151f8a30580ec9"
+    }
+  ],
+  "status": "PASS"
+}

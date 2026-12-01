@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "kind": "spinforge_project",
+  "name": "two-site-exchange",
+  "spins": [
+    {
+      "id": "H",
+      "isotope": "1H",
+      "offset_hz": 25.0
+    }
+  ],
+  "couplings": [],
+  "initial": [
+    {
+      "coefficient": 1.0,
+      "operators": {
+        "H": "z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "excite",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 90.0,
+          "phase_deg": 90.0
+        }
+      ]
+    }
+  ],
+  "acquisition": {
+    "spin": "H",
+    "points": 1024,
+    "dwell_s": 0.0005,
+    "receiver_phase_deg": 0.0,
+    "decouple": []
+  },
+  "dynamics": {
+    "model": "local_unital_lindblad_v1",
+    "relaxation": [
+      {
+        "spin": "H",
+        "t1_s": 0.7,
+        "t2_s": 0.1
+      }
+    ],
+    "exchange": {
+      "k_ab_per_s": 40.0,
+      "k_ba_per_s": 40.0,
+      "offsets_b_hz": {
+        "H": -25.0
+      },
+      "initial_populations": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "description": "Two-site chemical exchange FID with equal initial occupancies, explicit signed site offsets and local unital T1/T2. No rate fitting.",
+  "ensemble": {
+    "positions_m": [
+      0.0
+    ],
+    "weights": [
+      1.0
+    ]
+  },
+  "phase_cycle": [
+    {
+      "weight": 1.0,
+      "receiver_phase_deg": 0.0,
+      "phase_offsets_deg": {}
+    }
+  ]
+}

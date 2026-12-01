@@ -1,0 +1,22 @@
+[
+  {
+    "control": "valid frozen witness",
+    "expected_exit_class": "success",
+    "returncode": 0
+  },
+  {
+    "control": "missing-check",
+    "expected_exit_class": "failure",
+    "returncode": 1
+  },
+  {
+    "control": "loosened-gate",
+    "expected_exit_class": "failure",
+    "returncode": 1
+  },
+  {
+    "control": "changed-protocol",
+    "expected_exit_class": "failure",
+    "returncode": 1
+  }
+]

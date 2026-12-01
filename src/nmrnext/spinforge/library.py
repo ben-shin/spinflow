@@ -6,6 +6,7 @@ from .project import validate_project
 EXAMPLE_NAMES = (
     "inept-hn", "inept-hc", "single-spin", "spin-echo", "ax", "ab",
     "gradient-echo", "shaped-pulse", "phase-cycle", "hnc", "methyl",
+    "cpmg-t2", "cpmg-exchange", "two-site-exchange", "inept-unrefocused",
 )
 
 
@@ -29,6 +30,13 @@ def example_project(name="inept-hn"):
     """
     if not isinstance(name, str) or name not in EXAMPLE_NAMES:
         raise NMRNextError("UNKNOWN_SPINFORGE_EXAMPLE", "Select a declared SpinForge example")
+    if name == "inept-unrefocused":
+        project = example_project("inept-hn")
+        project['name'] = name
+        project['events'] = project['events'][:5]
+        project['acquisition'].update(receiver_phase_deg=0., decouple=[])
+        project['description'] = "INEPT stopped at signed 2Hz Ny antiphase transfer; no final refocusing block. The first detected point is zero, not an in-phase maximum."
+        return validate_project(project)
     project = {
         "schema_version": "1", "kind": "spinforge_project", "name": name,
         "spins": [{"id": "H", "isotope": "1H", "offset_hz": 125.}],
@@ -56,6 +64,29 @@ def example_project(name="inept-hn"):
         ]
         project["acquisition"].update(spin=target, receiver_phase_deg=180., decouple=["H"])
         project["description"] = "Refocused INEPT with signed J and explicit ideal heteronuclear acquisition decoupling. Closed-system deviation density; no relaxation."
+    elif name in ("cpmg-t2", "cpmg-exchange", "two-site-exchange"):
+        project['dynamics'] = {
+            'model': 'local_unital_lindblad_v1',
+            'relaxation': [{'spin': 'H', 't1_s': .7, 't2_s': .1}],
+        }
+        if name != "cpmg-t2":
+            project['spins'][0]['offset_hz'] = 25.
+            project['dynamics']['exchange'] = {
+                'k_ab_per_s': 40., 'k_ba_per_s': 40.,
+                'offsets_b_hz': {'H': -25.}, 'initial_populations': [.5, .5],
+            }
+        if name == "two-site-exchange":
+            project['description'] = "Two-site chemical exchange FID with equal initial occupancies, explicit signed site offsets and local unital T1/T2. No rate fitting."
+        else:
+            project['events'] = [_pulse('excite', ('H', 90., 0.))]
+            for echo in range(1, 17):
+                project['events'] += [
+                    _delay(f'echo-{echo:02d}-a', .0025),
+                    _pulse(f'echo-{echo:02d}-180y', ('H', 180., 90.)),
+                    _delay(f'echo-{echo:02d}-b', .0025),
+                ]
+            project['acquisition']['receiver_phase_deg'] = -90.
+            project['description'] = "CPMG: 90x then sixteen tau-180y-tau echoes, tau=2.5ms. Inspect each echo-b event. Local unital relaxation runs continuously; ideal RF is instantaneous. No fitted relaxation-dispersion claim."
     elif name == "spin-echo":
         project["events"] += [_delay("dephase", .003), _pulse("refocus", ("H", 180., 0.)), _delay("rephase", .003)]
     elif name in ("ax", "ab"):

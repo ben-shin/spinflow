@@ -1,0 +1,18 @@
+{
+  "engine": "QuTiP",
+  "version": "5.2.2",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "method": "positive physical spin-density and site Hilbert-label collapse jumps, density ODE",
+  "solver_options": {
+    "method": "vern9",
+    "atol": 1e-14,
+    "rtol": 1e-13,
+    "nsteps": 100000,
+    "normalize_output": false,
+    "store_states": true
+  },
+  "protocol_sha256": "0662e4ba7099efa3adb0df54d15990ffca1c0b12345b35f62e06e98edb208580",
+  "runner_sha256": "255f945dc9157dda62f863e3a81f07c2a7c29ff0d6704b2c1fa1d95b949e7a8e",
+  "elapsed_s": 0.0484721998218447
+}

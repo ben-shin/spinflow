@@ -1,5 +1,9 @@
 # SpinFlow
 
+For the experimental SpinForge candidate, the [Ubuntu desktop tester kit](docs/spinforge-user-test.md)
+provides one entry command, an offline wheelhouse, portable examples and separate
+automatic checks/manual feedback. Its manifest identifies the exact tested commit.
+
 SpinFlow is an experimental, open source NMR processing workbench. It provides a headless command line and an optional Qt spectrum viewer for synthetic 1D/2D workflows and bounded public Bruker and Varian/Agilent raw acquisition paths. The Python import package and command `nmrnext` retain their existing names; `spinflow` is also a command entry point. The [support registry](compatibility/support.json) identifies implemented source profiles and the proposed [finite processing support contract](docs/support-contract.md). The original project code is [MIT licensed](LICENSE), with separate [third-party notices](THIRD_PARTY_NOTICES).
 
 **Scientific status:** this is an early processing slice, not a validated replacement for NMRPipe or a laboratory processing system. One public Bruker 1D acquisition has an archived peak-position check; two public 2D acquisitions add bounded both-axis automatic phase and fixed peak/relative-volume checks. One previously studied public Varian protein case has a bounded comparison with NMRPipe 13 and actual NMRDraw/Sparky reopening; broader real workflows, general parity, concentration accuracy and other independent reopening remain unverified. See [scope](docs/scope.md), [validation](docs/public-validation.md), and the [roadmap](ROADMAP.md).

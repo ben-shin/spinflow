@@ -1,0 +1,27 @@
+[
+  {
+    "control": "complete frozen open witness",
+    "expected": "success",
+    "returncode": 0
+  },
+  {
+    "control": "missing-check",
+    "expected": "rejection",
+    "returncode": 1
+  },
+  {
+    "control": "changed-gate",
+    "expected": "rejection",
+    "returncode": 1
+  },
+  {
+    "control": "bad-positivity",
+    "expected": "rejection",
+    "returncode": 1
+  },
+  {
+    "control": "protocol-mismatch",
+    "expected": "rejection",
+    "returncode": 1
+  }
+]

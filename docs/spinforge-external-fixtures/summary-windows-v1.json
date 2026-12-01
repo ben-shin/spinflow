@@ -1,0 +1,68 @@
+{
+  "measured_platform": "Windows AMD64, CPython3.13.15",
+  "subject_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "external_versions": {
+    "qutip": "5.2.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "packaging": "25.0"
+  },
+  "precision": "complex128states/FIDs; float64fourquadratures; no casttofloat32",
+  "case_summary": [
+    {
+      "id": "h1_fid",
+      "status": "PASS",
+      "raw_parity_max_abs": 7.166958121038234e-13,
+      "checkpoint_or_selection_parity_max_abs": null,
+      "native_fft_external_max_abs": 2.264933698629468e-11
+    },
+    {
+      "id": "inept_plus",
+      "status": "PASS",
+      "raw_parity_max_abs": 4.668861563271887e-13,
+      "checkpoint_or_selection_parity_max_abs": 9.659030040898447e-15,
+      "native_fft_external_max_abs": 2.8038938278840486e-11
+    },
+    {
+      "id": "inept_minus",
+      "status": "PASS",
+      "raw_parity_max_abs": 2.9330657221883615e-13,
+      "checkpoint_or_selection_parity_max_abs": 5.7732264477989684e-15,
+      "native_fft_external_max_abs": 2.7161880644816658e-11
+    },
+    {
+      "id": "states_grid",
+      "status": "PASS",
+      "raw_parity_max_abs": 7.521760991835436e-13,
+      "checkpoint_or_selection_parity_max_abs": 3.640067581179947e-13,
+      "native_fft_external_max_abs": 3.878085408359766e-09
+    },
+    {
+      "id": "states_offgrid_minus",
+      "status": "PASS",
+      "raw_parity_max_abs": 2.9898306053155466e-13,
+      "checkpoint_or_selection_parity_max_abs": 2.2930271245385226e-13,
+      "native_fft_external_max_abs": 3.5456082514429e-12
+    }
+  ],
+  "runner_elapsed_seconds": {
+    "qutip": 5.335662200115621,
+    "SpinForge": 1.9444146999157965
+  },
+  "linux_status": "UNVERIFIED; exactLinuxCPython3.13x86_64 wheelhashes supplied fromofficialPyPIJSONmetadata; notdownloadedorexecuted",
+  "scope": "5fixedclosedspinhalfweakcouplinghardpulsecases; 51gates; 284physical2Dscans; notexperimentaldata/hardware/generalphysicalmodelcertification",
+  "dependency_events": [
+    "SandboxDNSfailure retained inprivatefreeze; approvedofficialPyPIdownloadsuccess",
+    "isolatedofflineinstall; nooptionaldependencyaddedtoproduct",
+    "QuTiPwarnedmatplotlibabsent; no graphicsused; processsuccess"
+  ],
+  "files": {
+    "comparison-windows-v1.json": "4fac4bb7520f3e9af9354792a41793b6eb8b506c8b95e4c8d5cab44fc2f69b57",
+    "freeze-before-run-v1.json": "410dcbe7940a7af44cdd46cfc6135d84ec6cb8156473c4c2fd2dba68bb8a8ace",
+    "qutip-manifest-windows-v1.json": "829bd07d0458126f971058c1390bf95f0830e511bc5486f5fe4e42e2484fa099",
+    "spinforge-manifest-windows-v1.json": "88af7fff455e20abcab4cabaf9f7b5d89ca34e04453d818df6e04d92f3d9d217"
+  }
+}

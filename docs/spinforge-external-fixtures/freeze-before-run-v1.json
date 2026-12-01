@@ -1,0 +1,49 @@
+{
+  "stage": "BEFORE ANY SIMULATOR EXECUTION OR OUTPUT COMPARISON",
+  "files": {
+    "compare.py": {
+      "bytes": 6683,
+      "sha256": "362ee6d966758221b8a0675a07bee422eb6e1334a128100e69ec32a4c57ff9bd"
+    },
+    "distributions-win-cp313.json": {
+      "bytes": 889,
+      "sha256": "2e5551df9b0e35a4fe21209d12b0f177e4cb4108b4e71d9f99c6f43734c318c0"
+    },
+    "protocol-v1.json": {
+      "bytes": 3296,
+      "sha256": "2577b0ca80ea517ff0c73613d58615c3de776c46615e6cf030a4c9cec6f15b9e"
+    },
+    "qutip_reference.py": {
+      "bytes": 5882,
+      "sha256": "7ce3d19513ea4ac0f59caa9e926938e712d4602121cf7ae6d8ed4150b1f07865"
+    },
+    "README.md": {
+      "bytes": 483,
+      "sha256": "e2928489f2d6b5d6f2a34a00fdbe6d5733bf81b21a456b9743eac10dd7a7df9a"
+    },
+    "requirements-win-cp313.lock": {
+      "bytes": 376,
+      "sha256": "77eed31c09129877165faf7dc1099aa4fd0e4bdf4d32b8911d3bb6e15c7be44e"
+    },
+    "spinforge_subject.py": {
+      "bytes": 5623,
+      "sha256": "6f1cfdbee3bb9ba581443da72403208ff40c85dce8dc7a64fc97e7fcb54f83ce"
+    }
+  },
+  "gates": "exactprotocol-v1.json,no fitting/no tolerances orcasechanges after comparison; failures retained",
+  "dependency_attempts": [
+    {
+      "id": 1,
+      "status": "network DNS failed in sandbox; no downloads/results",
+      "action": "pip download officialPyPI4pinnedwheels"
+    },
+    {
+      "id": 2,
+      "status": "same download authorized by automatic escalation; success; no sourcechanges"
+    },
+    {
+      "id": 3,
+      "status": "offline install intoisolatedvenv success; qutip5.2.2 imports; no dynamics run"
+    }
+  ]
+}

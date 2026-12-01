@@ -1,0 +1,23 @@
+{
+  "engine": "SpinForge",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "protocol_sha256": "2577b0ca80ea517ff0c73613d58615c3de776c46615e6cf030a4c9cec6f15b9e",
+  "runner_sha256": "6f1cfdbee3bb9ba581443da72403208ff40c85dce8dc7a64fc97e7fcb54f83ce",
+  "source_sha256": {
+    "src\\nmrnext\\spinforge\\adapter.py": "3d07334bb7594e6efb43f785d74450ec355aea84cdc30db8367092aba9f7df84",
+    "src\\nmrnext\\spinforge\\cli.py": "c4665986a1cc61ec729d2a9133ddbf2d57a4ceb862ba0d6e735b1309bf73a727",
+    "src\\nmrnext\\spinforge\\engine.py": "173bf775a6752863f620333c3e79b7acdefb59f5d6639cc7879d103f8b2d2ca0",
+    "src\\nmrnext\\spinforge\\explore.py": "84a1ccf0a8511455e0eefad5366d5fc9c5ba1b50c2a0ad2dff6aa8ed61865bc0",
+    "src\\nmrnext\\spinforge\\gui.py": "c7ec1cfcc16006b1be1e2bde6a8dd2c36c9f0a1719d77c3e020118ac9882f358",
+    "src\\nmrnext\\spinforge\\library.py": "e8438f0f9a58e73aec22addcc2adce1121445ab058de3cd0a80aae111310dece",
+    "src\\nmrnext\\spinforge\\operators.py": "3711ab28e740fc946e648c5b46606c5316e64ed0d3db763a43b2e0d5a3fff5e0",
+    "src\\nmrnext\\spinforge\\project.py": "59556452ea748aec448b11b11a6adc624bce0daed5ba8c107bf2477665aa41b4",
+    "src\\nmrnext\\spinforge\\states.py": "c10f9a7626967de2b8b19c624fbceac89bbce51591feb9a2765c439d5bbb52f0",
+    "src\\nmrnext\\spinforge\\__init__.py": "ab7a107e058aa01e312401160f52a3e288e47f3a406d34dcbe83fec3d7f1d60e",
+    "src\\nmrnext\\model.py": "e9020f06b0b2ff99740c38e3efd7f8c029cc86f1d68a2b1124d6fc55157cd512",
+    "src\\nmrnext\\operations.py": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3"
+  },
+  "native_extension_sha256": "f4e29479ed788ab5d548552ab717132e802b9e8ed1b691f08bfc8c5c27452c6f",
+  "elapsed_s": 1.9444146999157965
+}

@@ -1,5 +1,10 @@
 # Linux user-testing walkthrough
 
+For the separate SpinForge development candidate, use the
+[exact-commit offline desktop kit](spinforge-user-test.md): one launcher,
+portable projects/native files and automatic checks with blank manual feedback.
+The walkthrough below remains the ordinary SpinFlow source-install route.
+
 This walkthrough starts with an **experimental synthetic 1D/2D session** on an Ubuntu 24.04 desktop with Python 3.12 or 3.13. It is a way to find installation and workflow problems, not a validation of NMRPipe equivalence. The [published baseline](public-validation.md) passed Linux CI, and its GUI workflow passed automated interaction on a virtual Ubuntu X11 display. Stage 11's real-data and analysis controls also passed bounded installed-wheel checks under virtual Ubuntu X11. These results do not replace a human on-screen test on your own desktop.
 
 ## Install and launch

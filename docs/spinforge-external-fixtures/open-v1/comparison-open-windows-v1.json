@@ -1,0 +1,891 @@
+{
+  "status": "PASS",
+  "protocol_sha256": "0662e4ba7099efa3adb0df54d15990ffca1c0b12345b35f62e06e98edb208580",
+  "checks": [
+    {
+      "name": "open_t1_readout/parity/fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 2.176964830560318e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_t1_readout/parity/site_density",
+      "status": "PASS",
+      "shape": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 2.1815882433884326e-14,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/parity/populations",
+      "status": "PASS",
+      "shape": [
+        3,
+        1
+      ],
+      "max_absolute_error": 3.3306690738754696e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/parity/event_times",
+      "status": "PASS",
+      "shape": [
+        3
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 2.2016581962624394e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/site_trace",
+      "status": "PASS",
+      "shape": [
+        3,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/total_trace",
+      "status": "PASS",
+      "shape": [
+        3
+      ],
+      "max_absolute_error": 3.3306690738754696e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/Hermitian",
+      "status": "PASS",
+      "shape": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 6.938893903907228e-18,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/T1_before_readout",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 2.2148949341271873e-14,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/QuTiP/T1_after_readout",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 2.1975476993674192e-14,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 5.196152141378612e-15,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/site_trace",
+      "status": "PASS",
+      "shape": [
+        3,
+        1
+      ],
+      "max_absolute_error": 1.1102230246251565e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/total_trace",
+      "status": "PASS",
+      "shape": [
+        3
+      ],
+      "max_absolute_error": 1.1102230246251565e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/Hermitian",
+      "status": "PASS",
+      "shape": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/T1_before_readout",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 3.3306690738754696e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t1_readout/SpinForge/T1_after_readout",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 2.8449465006019636e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/parity/fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 4.666941335920826e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_t2_negative/parity/site_density",
+      "status": "PASS",
+      "shape": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/parity/populations",
+      "status": "PASS",
+      "shape": [
+        1,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/parity/event_times",
+      "status": "PASS",
+      "shape": [
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/QuTiP/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 4.646300145672494e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_t2_negative/QuTiP/site_trace",
+      "status": "PASS",
+      "shape": [
+        1,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/QuTiP/total_trace",
+      "status": "PASS",
+      "shape": [
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/QuTiP/Hermitian",
+      "status": "PASS",
+      "shape": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/QuTiP/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_t2_negative/SpinForge/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 7.84972627807653e-15,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_t2_negative/SpinForge/site_trace",
+      "status": "PASS",
+      "shape": [
+        1,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/SpinForge/total_trace",
+      "status": "PASS",
+      "shape": [
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/SpinForge/Hermitian",
+      "status": "PASS",
+      "shape": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_t2_negative/SpinForge/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_finite_rf/parity/fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 1.7180701306074297e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_finite_rf/parity/site_density",
+      "status": "PASS",
+      "shape": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 1.8041124150158794e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/parity/populations",
+      "status": "PASS",
+      "shape": [
+        2,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/parity/event_times",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/QuTiP/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 1.7175150190951172e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_finite_rf/QuTiP/site_trace",
+      "status": "PASS",
+      "shape": [
+        2,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/QuTiP/total_trace",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/QuTiP/Hermitian",
+      "status": "PASS",
+      "shape": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/QuTiP/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_finite_rf/QuTiP/simultaneous_RF_density",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 1.942890293094024e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/SpinForge/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 3.3306690738754696e-16,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_finite_rf/SpinForge/site_trace",
+      "status": "PASS",
+      "shape": [
+        2,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/SpinForge/total_trace",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/SpinForge/Hermitian",
+      "status": "PASS",
+      "shape": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 1.3877787807814457e-17,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_finite_rf/SpinForge/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_finite_rf/SpinForge/simultaneous_RF_density",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 2.7755575615628914e-17,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/parity/fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 1.9186077932300218e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/parity/site_density",
+      "status": "PASS",
+      "shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_absolute_error": 3.2451126685723115e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/parity/populations",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 2.220446049250313e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/parity/event_times",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 1.9111874471859579e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/site_trace",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/total_trace",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 2.220446049250313e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/Hermitian",
+      "status": "PASS",
+      "shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.07999999999999999,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/analytic_populations",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 2.220446049250313e-16,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/QuTiP/analytic_site_density",
+      "status": "PASS",
+      "shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_absolute_error": 3.2374626311321218e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 3.783320148584565e-15,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/site_trace",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/total_trace",
+      "status": "PASS",
+      "shape": [
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/Hermitian",
+      "status": "PASS",
+      "shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.07999999999999999,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/analytic_populations",
+      "status": "PASS",
+      "shape": [
+        2,
+        2
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_exchange_asymmetric/SpinForge/analytic_site_density",
+      "status": "PASS",
+      "shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_absolute_error": 5.051591013050332e-17,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/parity/fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 1.43812600995427e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_cpmg16/parity/site_density",
+      "status": "PASS",
+      "shape": [
+        50,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 1.490399463452152e-14,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/parity/populations",
+      "status": "PASS",
+      "shape": [
+        50,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/parity/event_times",
+      "status": "PASS",
+      "shape": [
+        50
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/QuTiP/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 1.4433139510609713e-13,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_cpmg16/QuTiP/site_trace",
+      "status": "PASS",
+      "shape": [
+        50,
+        1
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/QuTiP/total_trace",
+      "status": "PASS",
+      "shape": [
+        50
+      ],
+      "max_absolute_error": 0.0,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/QuTiP/Hermitian",
+      "status": "PASS",
+      "shape": [
+        50,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 2.8609792490763984e-17,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/QuTiP/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.39999999999999997,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_cpmg16/QuTiP/all_echo_density",
+      "status": "PASS",
+      "shape": [
+        16,
+        2,
+        2
+      ],
+      "max_absolute_error": 8.153851648327624e-15,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/SpinForge/analytic_fid",
+      "status": "PASS",
+      "shape": [
+        129
+      ],
+      "max_absolute_error": 2.5431951615723292e-15,
+      "atol": 3e-12,
+      "rtol": 3e-12
+    },
+    {
+      "name": "open_cpmg16/SpinForge/site_trace",
+      "status": "PASS",
+      "shape": [
+        50,
+        1
+      ],
+      "max_absolute_error": 1.6576716476601327e-33,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/SpinForge/total_trace",
+      "status": "PASS",
+      "shape": [
+        50
+      ],
+      "max_absolute_error": 1.6576716476601327e-33,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/SpinForge/Hermitian",
+      "status": "PASS",
+      "shape": [
+        50,
+        1,
+        2,
+        2
+      ],
+      "max_absolute_error": 2.796465915206555e-33,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    },
+    {
+      "name": "open_cpmg16/SpinForge/positivity",
+      "status": "PASS",
+      "minimum_eigenvalue": 0.4,
+      "allowed_minimum": -2e-12
+    },
+    {
+      "name": "open_cpmg16/SpinForge/all_echo_density",
+      "status": "PASS",
+      "shape": [
+        16,
+        2,
+        2
+      ],
+      "max_absolute_error": 5.661048867003676e-17,
+      "atol": 2e-12,
+      "rtol": 2e-12
+    }
+  ],
+  "cases": [
+    {
+      "id": "open_t1_readout",
+      "external_sha256": "e88e1b91ce355ecb44726dccabee68cb52999dc1b23f58db507c7b37a36cfb97",
+      "subject_sha256": "0cfbcb01720cb17d7288aed76b26c5c9e2a55de7ebc69cd5645a2d5aac435f69"
+    },
+    {
+      "id": "open_t2_negative",
+      "external_sha256": "4585ef563a160d6da1a666a705f179ecf87c7d62d561104befc60f9d421bf1d2",
+      "subject_sha256": "27894340cf7e096397427511b88e3c4d018de367629adf5cd4693429ec4200ae"
+    },
+    {
+      "id": "open_finite_rf",
+      "external_sha256": "8717ba2c650a513a268fe0bb8bb628118005ba3ebb105e4ebff4cf98e282c852",
+      "subject_sha256": "95236a4b548fbad4b81a5998fa4692e8eeb55b23ca0351494a8d109ab126eb78"
+    },
+    {
+      "id": "open_exchange_asymmetric",
+      "external_sha256": "d59373ba16367fcd41d700536751c29ca80b9778510f2335d2813f984ed7d4dc",
+      "subject_sha256": "c6a838d0481c3b0b8dbbe3eec93e6baaca338a2974b924692cb1f4b022c51d2a"
+    },
+    {
+      "id": "open_cpmg16",
+      "external_sha256": "f43134ae8526163e37bbe8506dafd64f476b5aec1b2de5c4621d57872b9338d5",
+      "subject_sha256": "59f9fc28c2e708204a5bdbde08368a073d44686ff5705dd115fd8608051630d3"
+    }
+  ]
+}

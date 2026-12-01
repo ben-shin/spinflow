@@ -15,7 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.12", "3.13"]
+        include:
+          - python-version: "3.12"
+            python-tag: cp312
+          - python-version: "3.13"
+            python-tag: cp313
     steps:
       - uses: actions/checkout@v7
         with:
@@ -48,6 +52,109 @@ jobs:
           "$RUNNER_TEMP/spinflow-sdist/bin/python" -m pip check
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/spinflow-sdist/bin/python" -I "$GITHUB_WORKSPACE/tools/ci_smoke.py"
+      - name: Compare final coherent cases with an isolated live QuTiP oracle
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge' && matrix.python-tag == 'cp313'
+        run: |
+          set -euo pipefail
+          oracle="$GITHUB_WORKSPACE/tools/validation/spinforge_external"
+          output="$RUNNER_TEMP/spinforge-external"
+          mkdir "$output"
+          python -m venv "$output/qutip-env"
+          "$output/qutip-env/bin/python" -I -m pip install --only-binary=:all: --require-hashes -r "$oracle/requirements-linux-cp313.lock"
+          "$output/qutip-env/bin/python" -I "$oracle/qutip_reference.py" --protocol "$oracle/protocol-v1.json" --output "$output/qutip-run"
+          .venv/bin/python "$oracle/spinforge_subject.py" --source . --protocol "$oracle/protocol-v1.json" --output "$output/subject-run"
+          .venv/bin/python "$oracle/compare.py" --protocol "$oracle/protocol-v1.json" --external "$output/qutip-run" --subject "$output/subject-run" --report "$output/comparison.json"
+          .venv/bin/python "$oracle/verify_witness.py" --report "$output/comparison.json"
+          "$output/qutip-env/bin/python" -I "$oracle/qutip_open_reference.py" --protocol "$oracle/open_protocol-v1.json" --output "$output/qutip-open-run"
+          .venv/bin/python "$oracle/spinforge_open_subject.py" --source . --protocol "$oracle/open_protocol-v1.json" --output "$output/subject-open-run"
+          .venv/bin/python "$oracle/compare_open.py" --protocol "$oracle/open_protocol-v1.json" --external "$output/qutip-open-run" --subject "$output/subject-open-run" --report "$output/comparison-open.json"
+          .venv/bin/python "$oracle/verify_open_witness.py" --report "$output/comparison-open.json"
+      - name: Retain compact live external validation
+        if: always() && github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge' && matrix.python-tag == 'cp313'
+        uses: actions/upload-artifact@v7
+        with:
+          name: spinforge-external-cp313
+          if-no-files-found: warn
+          retention-days: 7
+          path: ${{ runner.temp }}/spinforge-external/comparison*.json
+      - name: Install tester-kit X11 system prerequisites
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth openbox x11-utils libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0
+      - name: Build exact offline user kit from this installed wheel
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        run: |
+          set -euo pipefail
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" = 1
+          .venv/bin/python -B tools/build_spinforge_test_kit.py --wheel "${wheels[0]}" --python "$RUNNER_TEMP/spinflow-wheel/bin/python" --output "$RUNNER_TEMP/spinforge-user-test-${{ matrix.python-tag }}"
+      - name: Publish the exact user ZIP without another archive layer
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        id: user-kit
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+          path: ${{ runner.temp }}/spinforge-user-test-${{ matrix.python-tag }}.zip
+      - name: Download the exact user artifact for acceptance
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ steps.user-kit.outputs.artifact-id }}
+          path: ${{ runner.temp }}/spinforge-downloaded
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Verify downloaded ZIP and run the actual installed user launcher
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        env:
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          tag="${{ matrix.python-tag }}"
+          expected=$(.venv/bin/python -c 'import json,sys; print(json.load(open(sys.argv[1]))["archive_sha256"])' "$RUNNER_TEMP/spinforge-user-test-$tag.build.json")
+          .venv/bin/python -B tools/build_spinforge_test_kit.py --unpack "$RUNNER_TEMP/spinforge-downloaded/spinforge-user-test-$tag.zip" --expected-sha256 "$expected" --output "$RUNNER_TEMP/spinforge-downloaded-kit"
+          python -I -B "$RUNNER_TEMP/spinforge-downloaded-kit/start-spinforge.py" --verify-only --prefix "$RUNNER_TEMP/spinforge-user-prefix" --output "$RUNNER_TEMP/spinforge-user-reports/cli"
+      - name: Exercise genuine installed SpinForge user workflow on X11
+        if: github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        timeout-minutes: 8
+        env:
+          QT_QPA_PLATFORM: xcb
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+          MKL_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/spinforge-user-xdg"
+          mkdir -m 700 "$XDG_RUNTIME_DIR"
+          timeout -k 5 240 xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' bash -euc '
+            openbox --sm-disable >"$RUNNER_TEMP/spinforge-openbox.log" 2>&1 &
+            wm=$!
+            trap "kill $wm 2>/dev/null || true; wait $wm || true" EXIT
+            for i in {1..50}; do
+              if xprop -root _NET_SUPPORTING_WM_CHECK | grep -q "window id"; then break; fi
+              kill -0 "$wm"
+              sleep .1
+            done
+            xprop -root _NET_SUPPORTING_WM_CHECK | grep -q "window id"
+            python -I -B "$RUNNER_TEMP/spinforge-downloaded-kit/start-spinforge.py" --gui-check --prefix "$RUNNER_TEMP/spinforge-user-prefix" --output "$RUNNER_TEMP/spinforge-user-reports/gui"
+            kill -0 "$wm"
+          '
+      - name: Retain exact kit identity and automatic/manual-separated reports
+        if: always() && github.repository == 'ben-shin/spinflow' && github.ref == 'refs/heads/codex/spinforge'
+        uses: actions/upload-artifact@v7
+        with:
+          name: spinforge-user-checks-${{ matrix.python-tag }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/spinforge-user-test-${{ matrix.python-tag }}.build.json
+            ${{ runner.temp }}/spinforge-user-reports/**/*.json
+            ${{ runner.temp }}/spinforge-user-reports/**/*.md
+            ${{ runner.temp }}/spinforge-user-reports/**/*.csv
+            ${{ runner.temp }}/spinforge-user-reports/**/*.png
 
   plot-headless:
     name: Ubuntu 24.04 / Python 3.13 / plot without Qt

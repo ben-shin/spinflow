@@ -4,6 +4,10 @@ from . import engine, library, project as projects
 from .engine import SimulationResult, inspect
 from .project import read_project_json
 from .explore import sweep, simulate_mixture, SweepResult, MixtureResult
+from .compare import ComparisonResult, plan_comparison, compare_datasets, compare_files
+from .receiver import add_receiver_noise
+from .pathways import analyze_pathways
+from .optimize import optimize
 from .states import (StatesResult, simulate_states, validate_states_project,
                      states_dataset, states_spectrum, example_states_project,
                      inspect_states, states_resource_plan)
@@ -49,4 +53,6 @@ __all__ = ['SimulationResult', 'simulate', 'inspect', 'validate_project',
            'example_project', 'result_to_dataset', 'spectrum_dataset',
            'StatesResult', 'simulate_states', 'validate_states_project',
            'states_dataset', 'states_spectrum', 'example_states_project',
-           'inspect_states', 'states_resource_plan', 'sweep', 'simulate_mixture', 'SweepResult', 'MixtureResult']
+           'inspect_states', 'states_resource_plan', 'sweep', 'simulate_mixture', 'SweepResult', 'MixtureResult',
+           'ComparisonResult', 'plan_comparison', 'compare_datasets', 'compare_files',
+           'add_receiver_noise', 'analyze_pathways', 'optimize']

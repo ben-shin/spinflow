@@ -6,8 +6,11 @@ import subprocess
 import sys
 
 import numpy as np
+import pytest
 
 from nmrnext.io import read_dataset
+from nmrnext.io import write_dataset
+from nmrnext.model import Axis, Dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -118,3 +121,73 @@ def test_states_cli_validate_refuses_late_generated_delay_bound(tmp_path):
     refused = command('validate', project)
     assert refused.returncode == 2 and refused.stdout == ''
     assert json.loads(refused.stderr)['error']['code'] == 'INVALID_SPINFORGE_PROJECT'
+
+
+def test_signed_compare_cli_publishes_report_and_native_residual_exclusively(tmp_path):
+    axis=Axis('h',4,domain='frequency',unit='Hz',start=-2,step=1,nucleus='1H',
+              observation_mhz=500,reference_ppm=4.7)
+    values=np.asarray([[1.,-2.,3.,0.],[0.,.5,0.,-.25]])
+    simulated=Dataset(values,[axis],['h'])
+    reference=Dataset(values+np.asarray([[0.,1.,0.,0.],[0.,0.,-.5,0.]]),[axis],['h'])
+    first,second=tmp_path/'simulation.nmrh5',tmp_path/'reference.nmrh5'
+    write_dataset(simulated,first,format='native');write_dataset(reference,second,format='native')
+    report,residual=tmp_path/'comparison.json',tmp_path/'residual.nmrh5'
+    ran=command('compare',first,second,'--output',report,'--residual',residual)
+    assert ran.returncode==0,ran.stderr
+    assert isinstance(json.loads(report.read_text()),dict)
+    np.testing.assert_array_equal(read_dataset(residual).data,simulated.data-reference.data)
+    before=(report.read_bytes(),residual.read_bytes())
+    refused=command('compare',first,second,'--output',report,'--residual',residual)
+    assert refused.returncode==2
+    assert (report.read_bytes(),residual.read_bytes())==before
+
+
+def test_pathway_and_optimize_are_bounded_json_file_commands(tmp_path):
+    project = tmp_path/'single.json'
+    assert command('example', project, '--name', 'single-spin').returncode == 0
+    checkpoints = tmp_path/'checkpoints.json'
+    checkpoints.write_text('[{"after_event":"initial","orders":{"1H":0}}]')
+    selected = tmp_path/'pathway.json'
+    ran = command('pathway', project, checkpoints, '--output', selected)
+    assert ran.returncode == 0, ran.stderr
+    report = json.loads(selected.read_text())
+    assert len(report['selected_fid']) == 1024
+    assert command('pathway', project, checkpoints, '--output', selected).returncode == 2
+    paths, values = tmp_path/'paths.json', tmp_path/'values.json'
+    paths.write_text('[["events",0,"rotations",0,"angle_deg"]]')
+    values.write_text('[0,90,180]')
+    optimum = tmp_path/'optimum.json'
+    ran = command('optimize', project, paths, values, '--metric', 'magnitude', '--output', optimum)
+    assert ran.returncode == 0, ran.stderr
+    assert json.loads(optimum.read_text())['winner']['index'] == 1
+
+
+def test_explicit_receiver_noise_is_reproducible_and_precedes_fft(tmp_path):
+    project = tmp_path/'single.json'
+    assert command('example', project, '--name', 'single-spin').returncode == 0
+    paths = [tmp_path/name for name in ('raw.nmrh5','again.nmrh5','spectrum.nmrh5')]
+    for index, path in enumerate(paths):
+        flags = ['--spectrum', '--backend', 'native'] if index == 2 else []
+        ran = command('simulate', project, path, '--noise-std', .01, '--noise-seed', 42, *flags)
+        assert ran.returncode == 0, ran.stderr
+    raw, again, spectrum = [read_dataset(path) for path in paths]
+    np.testing.assert_array_equal(raw.data, again.data)
+    expected = np.fft.fftshift(np.fft.fft(raw.data[0]+1j*raw.data[1]))
+    np.testing.assert_allclose(spectrum.data[0]+1j*spectrum.data[1], expected, atol=1e-11, rtol=1e-11)
+    assert raw.metadata['spinforge_receiver_noise']['seed_uint64'] == 42
+
+
+@pytest.mark.parametrize('flags', [('--noise-std','nan','--noise-seed','1'),
+                                 ('--noise-std','-1','--noise-seed','1'),
+                                 ('--noise-std','.1'), ('--noise-seed','1'),
+                                 ('--noise-std','.1','--noise-seed','-1')])
+def test_invalid_receiver_noise_options_are_refused_before_simulation(monkeypatch, tmp_path, flags):
+    from nmrnext.cli import _parser
+    from nmrnext.spinforge import cli, example_project, save_project
+    project = tmp_path/'project.json'
+    save_project(example_project(), project)
+    args = _parser().parse_args(['forge','simulate',str(project),str(tmp_path/'out.nmrh5'),*flags])
+    monkeypatch.setattr(cli, 'simulate', lambda *a, **k: pytest.fail('Simulation must not start'))
+    with pytest.raises(Exception) as failure:
+        cli.run(args)
+    assert getattr(failure.value, 'code', None) == 'INVALID_SPINFORGE_NOISE'

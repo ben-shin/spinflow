@@ -10,3 +10,7 @@
 # Golden fixture hashes include exact bytes; preserve their original line endings.
 tests/fixtures/** -text
 tests/spinforge/fixtures/** -text
+# External numerical witnesses and hash-locked optional distributions retain
+# the exact producer bytes used to compute their published fingerprints.
+docs/spinforge-external-fixtures/** -text
+tools/validation/spinforge_external/** -text

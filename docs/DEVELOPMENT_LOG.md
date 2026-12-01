@@ -148,3 +148,60 @@ Independent robustness/usability review required one integrated R1. Generated St
 The repaired tree then built and installed in a fresh normal native-Linux-filesystem CPython 3.14 prefix under WSL. All **39 production Python members** match source, wheel and installation; all 425 canonical source files passed postguards. Actual installed `forge` example/validate/simulate/native-FFT/reopen and no-Qt/Matplotlib checks passed. The unchanged full headless command passed **1,297 tests and 103 subtests, three intended GUI-name deselections, zero skips or failures in 50.40 s**. Its first run retained six FileNotFound failures (1,291 passed) because the Bruker fixture-root environment was one directory too high; verifying all 25 files and correcting only that environment produced the passing repeat. No assertion, timeout, fixture or scientific criterion changed.
 
 The [compact pipeline receipt](evidence/spinforge/pipeline-linux.json) records exact source/package hashes, raw seven-trial distributions and scopes. Median synthetic full-pipeline times were 5.234 ms for 1,024-point INEPT and 358.607 ms for 64×256 States, including native output close/hash. Lifetime peak RSS was 103,848/109,680 KiB, including imports/setup/checks. These are descriptive single-host measurements without a baseline, speedup, hard-RSS, fsync-durability or GUI-latency claim. Exact-commit ordinary Ubuntu 24.04 CPython 3.12/3.13 CI and final feature-branch publication remain pending at this source cut; no release, main merge or support-profile promotion is implied.
+
+## SpinForge user-test candidate — 2026-12-01
+
+The next candidate starts from feature commit `88cc650`, whose ordinary Ubuntu
+CI passed both installed ABI lanes and the complete Qt suite. It adds a
+[single-entry Ubuntu tester kit](spinforge-user-test.md), signed exact-grid
+[comparison](spinforge-comparison.md), bounded
+[pathway/grid exercises](spinforge-pathways-optimization.md) and opt-in
+[local unital relaxation/two-site exchange and receiver noise](spinforge-open-dynamics.md).
+The default coherent path is retained; States explicitly refuses open dynamics.
+These are educational models, without acquired-data fitting, hardware or
+concentration claims. Existing S19 failures and physical researcher acceptance
+remain separate and open.
+
+The kit records commit/tree, wheel, production members and dependency hashes,
+and contains both portable projects and native FID/FFT files. CI is wired to
+upload its exact per-ABI ZIP, download that artifact, verify its digest, install
+the locked offline wheelhouse and invoke that downloaded launcher's CLI and
+actual installed X11 GUI modes. Reports are written outside the immutable kit;
+manual feedback remains blank. The ordinary source, Qt, native wheel/sdist and
+public-data jobs remain in place. New kit/live-oracle steps are scoped to the
+official feature branch; optional QuTiP remains in a separate CP313 environment.
+Successful installed kit execution and download identities are **pending at
+this source checkpoint**, rather than inferred from unit tests.
+
+Producer Windows source checks passed **144 tests and 16 subtests**, zero skips,
+in 2.85 s for science, signed comparison, shared bridges and tooling guards.
+A separate CLI/consumer selection passed 38 tests in 37.63 s. The expanded
+startup fault selection passed 19 tests in 0.49 s, including unsupported ABI/OS,
+tampered/incomplete assets, ZIP traversal and links, occupied/unrelated outputs,
+owned partial-install retry, missing interpreter and absent X11. Counts overlap
+and are not a combined-suite total. The new CLI selection first failed seven
+tests while parser hooks were absent; those tests passed after the hooks were
+implemented. No numerical gate was loosened.
+
+The external producer independently compared genuine QuTiP 5.2.2 in its own
+process/environment: retained Windows witnesses passed 51 coherent checks and
+82 open-model checks. The stdlib witness validators also passed on the assembled
+source. Those structural checks do not recompute arrays. Actual live Ubuntu
+coherent/open comparisons are separate prospective CI steps on the final tree.
+Raw numerical witness and dependency-lock bytes are preserved, including their
+original line endings. No public release, tag, merge or main-branch update is
+part of this development candidate.
+
+The first independent review required one integrated repair round. A stdlib
+pre-import audit now checks the complete installed production inventory and
+bytes, distribution/package origins and the native ABI before any product,
+doctor or GUI invocation, on fresh installs and marked-prefix reuse. Benign
+changed Python/native files, outside-prefix resolution, extra members and ABI
+mismatch are refused before product imports. This assumes a trustworthy
+interpreter/OS and is not a blanket tamper-proof claim. The kit now bundles a
+tangible offline GUI exercise linked from its README and copied beside blank
+human feedback; the noise command's positional output example was corrected
+and checked against the existing parser. The targeted Windows selection passed
+44 tests in 37.63 s, zero skips. Scientific code, models and numerical gates
+were unchanged by these repairs; actual supported-ABI installed kit/X11 and
+live Ubuntu external comparisons remain separate CI gates.

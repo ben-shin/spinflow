@@ -1,0 +1,113 @@
+{
+  "schema_version": "1",
+  "kind": "spinforge_project",
+  "name": "inept-unrefocused",
+  "spins": [
+    {
+      "id": "H",
+      "isotope": "1H",
+      "offset_hz": 137.0
+    },
+    {
+      "id": "N",
+      "isotope": "15N",
+      "offset_hz": -125.0
+    }
+  ],
+  "couplings": [
+    {
+      "spins": [
+        "H",
+        "N"
+      ],
+      "j_hz": -90.0,
+      "model": "weak"
+    }
+  ],
+  "initial": [
+    {
+      "coefficient": 1.0,
+      "operators": {
+        "H": "z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "excite-h",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 90.0,
+          "phase_deg": 0.0
+        }
+      ]
+    },
+    {
+      "id": "transfer-a",
+      "kind": "delay",
+      "duration_s": 0.002777777777777778
+    },
+    {
+      "id": "refocus-a",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 180.0,
+          "phase_deg": 90.0
+        },
+        {
+          "spin": "N",
+          "angle_deg": 180.0,
+          "phase_deg": 0.0
+        }
+      ]
+    },
+    {
+      "id": "transfer-b",
+      "kind": "delay",
+      "duration_s": 0.002777777777777778
+    },
+    {
+      "id": "transfer-pulses",
+      "kind": "pulse",
+      "rotations": [
+        {
+          "spin": "H",
+          "angle_deg": 90.0,
+          "phase_deg": 90.0
+        },
+        {
+          "spin": "N",
+          "angle_deg": 90.0,
+          "phase_deg": 0.0
+        }
+      ]
+    }
+  ],
+  "acquisition": {
+    "spin": "N",
+    "points": 1024,
+    "dwell_s": 0.0005,
+    "receiver_phase_deg": 0.0,
+    "decouple": []
+  },
+  "description": "INEPT stopped at signed 2Hz Ny antiphase transfer; no final refocusing block. The first detected point is zero, not an in-phase maximum.",
+  "ensemble": {
+    "positions_m": [
+      0.0
+    ],
+    "weights": [
+      1.0
+    ]
+  },
+  "phase_cycle": [
+    {
+      "weight": 1.0,
+      "receiver_phase_deg": 0.0,
+      "phase_offsets_deg": {}
+    }
+  ]
+}

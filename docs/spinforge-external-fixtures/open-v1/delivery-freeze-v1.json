@@ -1,0 +1,69 @@
+{
+  "stage": "open-external-delivery-v1",
+  "open_result": "82/82 PASS firstattempt,0 numericalrepairs",
+  "coherent_current_source": "51/51 PASS with originalexternaloutputs; old51witness/protocolimmutable",
+  "producer_controls": "5openwitnesscontrolsPASS pluscoherentwitnessPASS",
+  "files": {
+    "tools/validation/spinforge_external/open_protocol-v1.json": {
+      "bytes": 3270,
+      "sha256": "0662e4ba7099efa3adb0df54d15990ffca1c0b12345b35f62e06e98edb208580"
+    },
+    "tools/validation/spinforge_external/qutip_open_reference.py": {
+      "bytes": 4285,
+      "sha256": "255f945dc9157dda62f863e3a81f07c2a7c29ff0d6704b2c1fa1d95b949e7a8e"
+    },
+    "tools/validation/spinforge_external/spinforge_open_subject.py": {
+      "bytes": 3605,
+      "sha256": "cad50010894b1779cdeaf6bee9fb4cd2f51b3025b497df01e8c3e66bf571f2e5"
+    },
+    "tools/validation/spinforge_external/compare_open.py": {
+      "bytes": 7570,
+      "sha256": "7dd2a1a5a19b54e22559c56f04661e11d4c5ee4120187f806e398742d803ec95"
+    },
+    "tools/validation/spinforge_external/verify_open_witness.py": {
+      "bytes": 2525,
+      "sha256": "0042213996b69bb9b0d997f5401c1ae0953fc968d8ab35bf65ffa2338126eb89"
+    },
+    "docs/spinforge-external-fixtures/open-v1/comparison-coherent-openfinal-windows-v1.json": {
+      "bytes": 12973,
+      "sha256": "4fac4bb7520f3e9af9354792a41793b6eb8b506c8b95e4c8d5cab44fc2f69b57"
+    },
+    "docs/spinforge-external-fixtures/open-v1/comparison-open-windows-v1.json": {
+      "bytes": 19964,
+      "sha256": "d83b7a169ce9eac7016f9f0ae6fad4f79ac83967034bd7c3b88c3abd725edd54"
+    },
+    "docs/spinforge-external-fixtures/open-v1/freeze-before-run-v1.json": {
+      "bytes": 2423,
+      "sha256": "e34dce47674455b70566309cd9ca31bd72910cceafe6a730ec95d6ca2f025c50"
+    },
+    "docs/spinforge-external-fixtures/open-v1/producer-analytic-v1.json": {
+      "bytes": 3182,
+      "sha256": "8803af2a6929f4b18e39e59676140e678900110aff61aad33111938e519a50c5"
+    },
+    "docs/spinforge-external-fixtures/open-v1/qutip-manifest-windows-v1.json": {
+      "bytes": 579,
+      "sha256": "6084502cae0c4c3c17596f08cc205070b7fb2d3e3fb8d188a1cb1256ab4b4297"
+    },
+    "docs/spinforge-external-fixtures/open-v1/spinforge-coherent-openfinal-manifest-windows-v1.json": {
+      "bytes": 2490,
+      "sha256": "b1283ccdc8c45b4eae6d90b1ede0e77fd5c1ce86f922340eaa0e32c7317a7264"
+    },
+    "docs/spinforge-external-fixtures/open-v1/spinforge-open-manifest-windows-v1.json": {
+      "bytes": 2115,
+      "sha256": "5d2146fdf0c7fa8a91001b45ed4acf3b5b48d4ff20084782d8b5f5606097ddd1"
+    },
+    "docs/spinforge-external-fixtures/open-v1/summary-windows-v1.json": {
+      "bytes": 2953,
+      "sha256": "17afb5ac4008602fe861af69889e82728b2032da0a73d79bc73964f12f5ca9de"
+    },
+    "docs/spinforge-external-fixtures/open-v1/witness-controls-v1.json": {
+      "bytes": 497,
+      "sha256": "b7f7b82948e77a1fa7aba41f5519545116ed9fc9abe0d0e30a56bab89ed1cb97"
+    },
+    "docs/spinforge-external-validation-open.md": {
+      "bytes": 9327,
+      "sha256": "1c6f4e5887a25b223fd514bec34491f063d8e4cd69a211f925e736d8a3382874"
+    }
+  },
+  "platform_gap": "LinuxliveexecutionUNVERIFIED; existingLinuxhashlock andoptionalcommands supplied"
+}

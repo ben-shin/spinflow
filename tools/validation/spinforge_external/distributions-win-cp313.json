@@ -1,0 +1,26 @@
+[
+  {
+    "filename": "numpy-2.2.6-cp313-cp313-win_amd64.whl",
+    "bytes": 12610885,
+    "sha256": "b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c",
+    "source_index": "https://pypi.org/simple"
+  },
+  {
+    "filename": "packaging-25.0-py3-none-any.whl",
+    "bytes": 66469,
+    "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+    "source_index": "https://pypi.org/simple"
+  },
+  {
+    "filename": "qutip-5.2.2-cp313-cp313-win_amd64.whl",
+    "bytes": 10654375,
+    "sha256": "f243dfc3545851474ba2dc4b2bd1c0b68fda950157f6b376cc229c20758e8474",
+    "source_index": "https://pypi.org/simple"
+  },
+  {
+    "filename": "scipy-1.15.3-cp313-cp313-win_amd64.whl",
+    "bytes": 40988851,
+    "sha256": "b90ab29d0c37ec9bf55424c064312930ca5f4bde15ee8619ee44e69319aab163",
+    "source_index": "https://pypi.org/simple"
+  }
+]

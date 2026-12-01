@@ -119,8 +119,10 @@ increments, both readbacks and both physical scans, plus final array storage.
 Generated-row delay/duration limits are checked at both monotone endpoints and
 for both phase variants before physics or final-array allocation begins.
 CLI `--memory` can only lower the engine ceiling. Accounting is not a process
-RSS guarantee. There is no relaxation, exchange, RF hardware calibration,
-diffusion or experimental quantitative-accuracy claim. Two-dimensional output
+RSS guarantee. The default closed model has no relaxation or exchange; a
+separate opt-in [local unital relaxation/two-site exchange model](spinforge-open-dynamics.md)
+is qualified for the named small 1D cases. RF hardware calibration, diffusion
+and experimental quantitative accuracy remain outside the scope. Two-dimensional output
 requires a separately qualified encoding/sequence; a 1D FID is never relabelled
 as a 2D experiment. The separately qualified [ideal H/N States
 profile](spinforge-hsqc.md) provides four real quadrature channels and both-axis
@@ -172,15 +174,42 @@ or native Dataset adapter in this slice.
 | --- | --- | --- |
 | Spin dynamics | At most four spin-1/2 nuclei; weak J and bounded isotropic coupling; signed Cartesian and ladder operators | Higher-spin quadrupolar nuclei, large spin systems, experimental accuracy |
 | RF and gradients | Ideal calibrated rotations, finite rectangular/piecewise-constant RF, persistent finite weighted positions and physical gradient phases | Hardware RF calibration, pulse imperfections, diffusion |
-| Detection | Explicit receiver phase, phase-cycle weights, ideal heteronuclear acquisition decoupling | Real decoupling pulse trains, relaxation and exchange |
-| Inspection | Actual density matrices, product coefficients, coherence-order weights and selected trajectories | Resolved pathway selection or a complete coherence-tree solver |
-| Workflow | Strict JSON, immutable arrays, native complex files, existing processing, bounded sweep and independent-system mixture API | Hardware export, arbitrary multidimensional sequences, automated optimization |
+| Detection | Explicit receiver phase, phase-cycle weights, ideal heteronuclear acquisition decoupling; explicit seeded modeled receiver noise | Real decoupling pulse trains, instrument-noise inference |
+| Inspection | Actual density matrices, product coefficients, coherence-order weights, selected trajectories and bounded mathematical pathway projection | Complete physical coherence-tree solver |
+| Workflow | Strict JSON, immutable arrays, native complex files, existing processing, bounded sweep/grid objective and independent-system mixture API | Hardware export, arbitrary multidimensional sequences, fitting experimental data |
 | Evidence | Prospective signed analytical cases and the specific ideal States sequence | Vendor simulator parity, acquired-sample validation, physical researcher acceptance |
 
 The [validation protocol](spinforge-validation.md#primary-scientific-context)
 links the original INEPT and product-operator publications and pinned IUPAC
 isotope constants. Those primary references motivate the method; the declared
 SpinForge signs, receiver and teaching sequences have their own explicit tests.
+
+For a ready-to-run Ubuntu desktop candidate, start with the
+[offline user-test kit](spinforge-user-test.md). Further bounded exercises cover
+[signed comparison](spinforge-comparison.md),
+[pathways and grid optimization](spinforge-pathways-optimization.md), and
+[open dynamics and explicit receiver noise](spinforge-open-dynamics.md).
+The independent [coherent QuTiP comparison](spinforge-external-validation.md)
+and [open-model comparison](spinforge-external-validation-open.md) distinguish
+their retained Windows observations from the live Ubuntu CI checks.
+
+The headless teaching commands take JSON files, without evaluating expressions.
+For the single-spin project above, save `checkpoints.json` as
+`[{"after_event":"excite","orders":{"1H":-1}}]`, then choose fresh output names:
+
+```sh
+spinflow forge pathway single.json checkpoints.json --output pathway.json
+spinflow forge optimize single.json paths.json values.json --metric magnitude --sense max --output optimum.json
+spinflow forge simulate single.json noisy-spectrum.nmrh5 --noise-std 0.01 --noise-seed 123 --spectrum --backend native
+```
+
+Pathway selection is an algebraic coherence projection. The grid objective is
+the declared nominal first receiver sample, with the first grid point winning
+an exact tie; neither command fits experimental data or exports a physical
+pulse program. Noise requires both flags, uses the stated PCG64 seed and adds
+independent Gaussian components after scan/ensemble averaging and before FFT.
+Its standard deviation is per stored real component, not complex magnitude.
+Omitting both flags preserves the deterministic original simulation route.
 
 ## Reproduce a bounded pipeline measurement
 

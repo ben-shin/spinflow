@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "open_checks": 82,
+  "coherent_checks_current_source": 51,
+  "first_numerical_attempt": true,
+  "numeric_revisions": 0,
+  "cases": [
+    {
+      "id": "open_t1_readout",
+      "status": "PASS",
+      "FID_parity_max_abs": 2.176964830560318e-13,
+      "physical_site_density_parity_max_abs": 2.1815882433884326e-14,
+      "population_parity_max_abs": 3.3306690738754696e-16,
+      "minimum_physical_site_eigenvalue": 0.4
+    },
+    {
+      "id": "open_t2_negative",
+      "status": "PASS",
+      "FID_parity_max_abs": 4.666941335920826e-13,
+      "physical_site_density_parity_max_abs": 0.0,
+      "population_parity_max_abs": 0.0,
+      "minimum_physical_site_eigenvalue": 0.4
+    },
+    {
+      "id": "open_finite_rf",
+      "status": "PASS",
+      "FID_parity_max_abs": 1.7180701306074297e-13,
+      "physical_site_density_parity_max_abs": 1.8041124150158794e-16,
+      "population_parity_max_abs": 0.0,
+      "minimum_physical_site_eigenvalue": 0.4
+    },
+    {
+      "id": "open_exchange_asymmetric",
+      "status": "PASS",
+      "FID_parity_max_abs": 1.9186077932300218e-13,
+      "physical_site_density_parity_max_abs": 3.2451126685723115e-15,
+      "population_parity_max_abs": 2.220446049250313e-16,
+      "minimum_physical_site_eigenvalue": 0.07999999999999999
+    },
+    {
+      "id": "open_cpmg16",
+      "status": "PASS",
+      "FID_parity_max_abs": 1.43812600995427e-13,
+      "physical_site_density_parity_max_abs": 1.490399463452152e-14,
+      "population_parity_max_abs": 0.0,
+      "minimum_physical_site_eigenvalue": 0.39999999999999997
+    }
+  ],
+  "relevant_source_sha256_binding": {
+    "src\\nmrnext\\spinforge\\engine.py": "380082420040b72751aeed489b55691bff88aedaf22d0e46ef4e64aa55a610a8",
+    "src\\nmrnext\\spinforge\\operators.py": "3711ab28e740fc946e648c5b46606c5316e64ed0d3db763a43b2e0d5a3fff5e0",
+    "src\\nmrnext\\spinforge\\project.py": "c7e5568359904200a8e55188a4d47c38d22aefa23174b07fac7d1aedb646ed14",
+    "src\\nmrnext\\spinforge\\open_dynamics.py": "335b0647b159b8812cc876daaa81357661835a2c11ee10408a7c64228b04b255",
+    "src\\nmrnext\\spinforge\\states.py": "9808c60c9c977d5322d29b209e60648eca9f398e586155af6a289781c13c4a2d"
+  },
+  "model": "LocalunitalT1/T2 +1spintwositeexchange; independentpositivephysicalQuTiPsite-jump representation vsSpinForge tracelesssiteblocks",
+  "measured_platform": "WindowsAMD64 CPython3.13.15; LinuxUNVERIFIED",
+  "external_versions": {
+    "qutip": "5.2.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "subject_versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "runner_seconds": {
+    "QuTiP": 0.0484721998218447,
+    "SpinForge": 0.017557799816131592
+  },
+  "original_coherent_protocol_sha256": "2577b0ca80ea517ff0c73613d58615c3de776c46615e6cf030a4c9cec6f15b9e",
+  "original_witness_sha256": "4fac4bb7520f3e9af9354792a41793b6eb8b506c8b95e4c8d5cab44fc2f69b57"
+}

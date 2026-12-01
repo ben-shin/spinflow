@@ -4,6 +4,11 @@ The **0.3.0b3 experimental beta** packages bounded adaptive viewport inspection,
 
 ## Near-term validation
 
+- Test the separate [SpinForge exact-commit Ubuntu desktop candidate](docs/spinforge-user-test.md)
+  with its offline kit. Named small-spin analytical and independent QuTiP
+  controls, automatic installed GUI actions and manual usability are distinct
+  evidence; the kit does not close the original acquired-data gate.
+
 - Retain the [Bruker qualification FAIL](docs/bruker-qualification-results.md): six of eighteen original fixed peak targets missed the strict gate. Separate stored-spectrum engineering checks do not repair that scientific result.
 - Have an actual Ubuntu researcher use the [Linux acceptance runner](docs/tutorials/linux-acceptance.md), complete its blank manual record and inspect the saved session, figure and intended external export. Automated VM trials cannot supply that human result.
 - Keep the exact b3 source, CI assets and actual public-download evidence pinned in [Stage 21](docs/stage21-results.md). Both Ubuntu CPython ABI lanes passed installed acquired/API/session checks; source-host Stage 20, private R6 timings and earlier installed b2 checks remain separate evidence.

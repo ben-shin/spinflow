@@ -33,6 +33,10 @@ class SimulationResult:
     _event_times: bytes
     event_ids: tuple
     spin_ids: tuple
+    _site_events: bytes = b''
+    _site_shape: tuple = (0,)
+    _site_populations: bytes = b''
+    _population_shape: tuple = (0,)
 
     @property
     def fid(self):
@@ -53,6 +57,16 @@ class SimulationResult:
     @property
     def event_times_s(self):
         return np.frombuffer(self._event_times, dtype=np.float64)
+
+    @property
+    def site_event_states(self):
+        """Open-model site deviations [cycle,position,event,site,row,column]."""
+        return np.frombuffer(self._site_events, dtype=np.complex128).reshape(self._site_shape)
+
+    @property
+    def site_populations(self):
+        """Classical site occupancies [event,site], separate from traceless deviations."""
+        return np.frombuffer(self._site_populations, dtype=np.float64).reshape(self._population_shape)
 
     @property
     def project(self):
@@ -136,6 +150,9 @@ def simulate(project, *, progress=None, cancel=None, max_memory_bytes=MAX_MEMORY
     normalized = validate_project(project, max_memory_bytes=max_memory_bytes, max_work=max_work)
     plan = resource_plan(normalized, max_memory_bytes=max_memory_bytes, max_work=max_work)
     _cancel(cancel)
+    if 'dynamics' in normalized:
+        from .open_dynamics import _simulate_open
+        return _simulate_open(normalized, plan, progress=progress, cancel=cancel)
     spin_ids = tuple((spin['id'] for spin in normalized['spins']))
     operators = spin_operators(spin_ids)
     dimension = 2 ** len(spin_ids)
@@ -243,6 +260,8 @@ def inspect(result, event_index, *, cycle=None, position=None):
             raise NMRNextError('INVALID_SPINFORGE_INSPECTION', 'Select both an existing cycle and spatial position')
         density = result.trajectory_states[cycle, position, event_index]
         scope = 'Individual coherent spatial/cycle trajectory; no pathway projection'
+        if 'dynamics' in normalized:
+            scope = 'Individual spatial/cycle total site deviation under open dynamics; not a pure trajectory or pathway'
     trace = np.trace(density)
     return {'event_id': result.event_ids[event_index],
         'event_index': event_index,

@@ -1,0 +1,27 @@
+{
+  "version": "spinforge-external-open-qutip-v1",
+  "prospective": true,
+  "parent_analytic_sha256": "8803af2a6929f4b18e39e59676140e678900110aff61aad33111938e519a50c5",
+  "external": "QuTiP5.2.2 jmat/tensor,Qobj.expm idealpulses,mesolve vern9 atol1e-14 rtol1e-13 nsteps100000 normalize_outputFalse; isolatedexistingpinnedenv",
+  "representation": "Physical normalizeddensity rho=I/2+epsilon*deviation,epsilon=.2. SitesclassicalorthogonalHilbertlabelA/B; eachsitephysicalblock=p_site*I/2+.2*site_deviation. Receiverphysicaltrace/(.2*Tr(Ix^2)); nooutputrenormalization.",
+  "independent_exchange": "H=|A><A|tensorHA+|B><B|tensorHB; collapse sqrt(kAB)|B><A|tensorIspin andsqrt(kBA)|A><B|tensorIspin. Localrelaxationcollapse tensorIsite. No productionLiouvillian/vectorization/blockmatrices reused.",
+  "local_model": "Cplus=Iplus/sqrt(2T1),Cminus=Iminus/sqrt(2T1),Cz=sqrt(2*(1/T2-1/(2T1)))*Iz; unitalhigh-temperature, physicalequilibriumI/2, deviationequilibrium0, NOTBoltzmannrecovery",
+  "conventions": "Same signedHamiltonian2pi*fIz, calibratedRF+2pi*nuIx, U=exp(-iHt),I+receiverexp(-iphase); eventsidealinstantaneousorcontinuousfiniteRFandrelaxationtogether; t=k*dwell seconds; complex128/float64; noalignment,scalingfit,rephasingorsnapshots",
+  "gates": {"density_and_population_atol":2e-12,"density_and_population_rtol":2e-12,"complex_FID_atol":3e-12,"complex_FID_rtol":3e-12,"positivity_min_eigenvalue":-2e-12,"trace_absolute":2e-12,"all_finite":true},
+  "cases": [
+    {"id":"open_t1_readout","initial":"z","fA":-125.0,"T1":0.7,"T2":0.3,"wait":0.37,"readout_y":true,"points":129,"dwell":0.0007,"receiver":0.0},
+    {"id":"open_t2_negative","initial":"x","fA":-125.0,"T1":0.7,"T2":0.3,"points":129,"dwell":0.0007,"receiver":0.0},
+    {"id":"open_finite_rf","initial":"z","fA":0.0,"T1":0.4,"T2":0.1,"rf_hz":80.0,"rf_duration":0.0017,"points":129,"dwell":0.0007,"receiver":0.0},
+    {"id":"open_exchange_asymmetric","initial":"x","fA":37.5,"fB":-83.25,"T1":0.7,"T2":0.3,"kAB":3.7,"kBA":11.2,"pA":0.8,"pB":0.2,"wait":0.0231,"points":129,"dwell":0.0007,"receiver":0.0},
+    {"id":"open_cpmg16","initial":"z","fA":125.0,"T1":0.7,"T2":0.1,"echoes":16,"tau":0.0025,"points":129,"dwell":0.0007,"receiver":-90.0}
+  ],
+  "analytic_controls": {
+    "T1_readout": "exp(-wait/T1)*exp(-t/T2)*exp(+i2pi*fA*t); beforepulseZdecayswithT1",
+    "T2": "exp(-t/T2)*exp(+i2pi*fA*t)",
+    "finite_RF": "a=(R1+R2)/2,d=(R1-R2)/2,w=2pi*nu,b=sqrt(w*w-d*d);y=-exp(-a*T)*w/b*sin(b*T);z=exp(-a*T)*(cos(b*T)-d/b*sin(b*T)); acquisition=i*y*exp(-t/T2)",
+    "exchange_population": "pA(t)=kBA/(kAB+kBA)+(pA0-kBA/(kAB+kBA))*exp(-(kAB+kBA)*t)",
+    "exchange_complex": "M=[[i2pi*fA-R2-kAB,kBA],[kAB,i2pi*fB-R2-kBA]];tr=Mtrace/2;D=M-trI;delta=sqrt(D00^2+kAB*kBA);v(t)=exp(tr*t)*(cosh(delta*t)*p+sinh(delta*t)/delta*D*p);FID=sumv; siteX=Rev,siteY=Imv. Scalar2x2closedformonly,noexpm/eig oracle.",
+    "CPMG": "echo n=-Iy*exp(-2*n*tau/T2); after16 fixedreceiver-90 FID=exp(-.08/T2)*exp(-t/T2)*exp(+i2pi*fA*t)"
+  },
+  "limits": "Fiveone-spinlocalunitalcases,onewithtwoclassicalsites; no2Ddynamics,thermalBoltzmann,Redfield,crossrelaxation,generalchemicalkineticsproof,experimentalparameterinferenceorhardwareclaims. No newcases/gateschosenafteroutputs. Originalcoherent51caseprotocol/witnessimmutable."
+}

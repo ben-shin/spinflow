@@ -1,0 +1,26 @@
+{
+  "engine": "SpinForge",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "protocol_sha256": "0662e4ba7099efa3adb0df54d15990ffca1c0b12345b35f62e06e98edb208580",
+  "runner_sha256": "cad50010894b1779cdeaf6bee9fb4cd2f51b3025b497df01e8c3e66bf571f2e5",
+  "source_sha256": {
+    "src\\nmrnext\\spinforge\\adapter.py": "3d07334bb7594e6efb43f785d74450ec355aea84cdc30db8367092aba9f7df84",
+    "src\\nmrnext\\spinforge\\cli.py": "260a84aaa46d5cbef2450ba0fc64b12720b3be255afaedb6a068ef85cd018c53",
+    "src\\nmrnext\\spinforge\\compare.py": "9204e9a0df3a92cc09655893545928da8232e8a51c0aeaf1607237c4b4c1d516",
+    "src\\nmrnext\\spinforge\\compare_gui.py": "321fd332303208bf618815de706b8b16f7f74069e4c0740410d715fe050b2021",
+    "src\\nmrnext\\spinforge\\engine.py": "380082420040b72751aeed489b55691bff88aedaf22d0e46ef4e64aa55a610a8",
+    "src\\nmrnext\\spinforge\\explore.py": "84a1ccf0a8511455e0eefad5366d5fc9c5ba1b50c2a0ad2dff6aa8ed61865bc0",
+    "src\\nmrnext\\spinforge\\gui.py": "6c73fe1b014a0942d165515fd50b965effcf0898e70b463e2fc5de14bcb8b5b1",
+    "src\\nmrnext\\spinforge\\library.py": "135bc3e9638c2c6f88aff5725c56314783a382b8114f1f315ebb4ebcb9dda02e",
+    "src\\nmrnext\\spinforge\\open_dynamics.py": "335b0647b159b8812cc876daaa81357661835a2c11ee10408a7c64228b04b255",
+    "src\\nmrnext\\spinforge\\operators.py": "3711ab28e740fc946e648c5b46606c5316e64ed0d3db763a43b2e0d5a3fff5e0",
+    "src\\nmrnext\\spinforge\\optimize.py": "165ebb0c64608a1b8f6d760453011846dbd500ce6b0c1857d7f9823e6d29771b",
+    "src\\nmrnext\\spinforge\\pathways.py": "567d3bb300a9540e69e587bc75d63e660ef567704977519c5de5b1e3364d4859",
+    "src\\nmrnext\\spinforge\\project.py": "c7e5568359904200a8e55188a4d47c38d22aefa23174b07fac7d1aedb646ed14",
+    "src\\nmrnext\\spinforge\\receiver.py": "af28842fc7258e7448df1aac1310abb8762bd9643e9761cb4d99b5c150847e26",
+    "src\\nmrnext\\spinforge\\states.py": "9808c60c9c977d5322d29b209e60648eca9f398e586155af6a289781c13c4a2d",
+    "src\\nmrnext\\spinforge\\__init__.py": "778014f2f9d197887315c8ffbdf94f09254ffa7b76260d487f02bc2668acc5cf"
+  },
+  "elapsed_s": 0.017557799816131592
+}

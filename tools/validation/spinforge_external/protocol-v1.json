@@ -1,0 +1,40 @@
+{
+  "version": "spinforge-external-qutip-v1",
+  "prospective": true,
+  "external_distribution": "qutip==5.2.2",
+  "external_wheel_sha256": "f243dfc3545851474ba2dc4b2bd1c0b68fda950157f6b376cc229c20758e8474",
+  "external_method": "QuTiP jmat/tensor Qobj, Qobj.expm hard pulses, mesolve density Liouvillian ODE with vern9, atol1e-14 rtol1e-13 nsteps100000 normalize_outputfalse. No SpinForge imports or operator builders.",
+  "conventions": {
+    "Hamiltonian": "2*pi*(fH*Iz+fN*Sz+J*IzSz) rad/s; signed offsetHz andJ",
+    "pulse": "exp(-i*angle*(cosphase*Ix+sinphase*Iy)), calibrated angle independent of gamma",
+    "receiver": "Tr(rho*(Ix+iIy))/Tr(Ix^2)*exp(-i*receiverphase)",
+    "sampling": "k*dwell seconds, starting at0, float64/complex128; no apodization, firstpointweight, padding, phase/scale fitting, spectral reflection or alignment",
+    "FFT": "negativeexponent DFT thenfftshift; positivecomplexprecession means positiveHz",
+    "states_channels": ["ReC", "ReS", "ImC", "ImS"],
+    "selection": "Eachincrement andC/Sreadout has2actual scans: N180x thenN180x vsN180x thenN180y, weights1/2; no analytical density projection"
+  },
+  "gates": {
+    "complex_observable_atol": 3e-12,
+    "complex_observable_rtol": 3e-12,
+    "checkpoint_coefficient_atol": 2e-12,
+    "checkpoint_coefficient_rtol": 2e-12,
+    "fft_atol": "N1*N2*2e-11 (1D N1=1)",
+    "fft_rtol": 2e-11,
+    "peak_bins": "exact for ongridcase; comparefullcomplexspectrum foroffgrid",
+    "all_finite": true,
+    "no_posthoc_adjustment": true
+  },
+  "inept_events": ["H90x", "tau", "H180y+N180x", "tau", "H90y+N90x", "tau", "H180x+N180x", "tau"],
+  "inept_checkpoints": {"event1_Hy": -1, "event4_2HxNz": "signJ", "event5_2HzNy": "signJ", "event8_Nx": -1},
+  "states_events": ["H90x", "tau", "H180y+N180x", "tau", "H90y+N90x", "t1/2", "H180x", "t1/2", "N90x(C)orN90y(S)", "N180x", "N180x(scanA)orN180y(scanB)", "H90y", "tau", "H180y+N180x", "tau"],
+  "states_expected": "C=cos(2*pi*fN*t1)*exp(i*2*pi*fH*t2); S=sin(2*pi*fN*t1)*exp(i*2*pi*fH*t2), receiverH-90,Ndecoupled; physical selectedcoefficient2HzNz=-signJ*cos/sin; no phasefit",
+  "cases": [
+    {"id":"h1_fid","kind":"fid","fH":125.0,"points2":256,"dwell2":0.0005,"expected_bin":144,"expected_amplitude":256},
+    {"id":"inept_plus","kind":"inept","fH":137.0,"fN":-125.0,"J":90.0,"points2":256,"dwell2":0.0005},
+    {"id":"inept_minus","kind":"inept","fH":137.0,"fN":-125.0,"J":-90.0,"points2":256,"dwell2":0.0005},
+    {"id":"states_grid","kind":"states","fH":125.0,"fN":-125.0,"J":90.0,"points1":64,"dwell1":0.002,"points2":256,"dwell2":0.0005,"expected_bin":[16,144],"expected_amplitude":16384},
+    {"id":"states_offgrid_minus","kind":"states","fH":127.25,"fN":-123.4,"J":-90.0,"points1":7,"dwell1":0.002,"points2":11,"dwell2":0.0005}
+  ],
+  "bounds": "5fixedcases, 284physical2Dscans, 15sequenceeventsperStatesScan, max4x64x256F64 resulttensor; no runtime/additionalcases chosenaftercomparison",
+  "limits": "Ideal closed spin1/2, weakcoupling, instantaneous selectiveRF, idealheteronuclear acquisitiondecoupling. Notrealdata, hardwarevalidation, RFcalibration, relaxation, diffusion, generalpulse-sequence certification oruniversalQuTiPparity. QuTiP andSpinForge use commonNumPy/SciPy stack but independent dynamics algorithms(ODE vsHermitian eigpropagation)."
+}

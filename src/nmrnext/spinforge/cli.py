@@ -1,5 +1,6 @@
 """Headless actions for the shared SpinForge project and native bridge."""
 from pathlib import Path
+import math
 
 from ..errors import NMRNextError
 from ..io import write_dataset
@@ -18,6 +19,11 @@ def _index(value, length, label):
 def _preflight_options(args, project):
     if args.forge_command == 'simulate':
         positive_int(args.threads, 'threads')
+        sigma, seed = args.noise_std, args.noise_seed
+        if (sigma is None) != (seed is None) or (sigma is not None and
+                (not math.isfinite(sigma) or not 0 <= sigma <= 1e6 or not 0 <= seed < 2**64)):
+            raise NMRNextError('INVALID_SPINFORGE_NOISE',
+                               'Supply both --noise-std (finite 0..1e6) and --noise-seed (uint64)')
     if args.forge_command != 'inspect':
         return
     event = len(project['events']) if args.event is None else args.event
@@ -38,10 +44,38 @@ def _preflight_options(args, project):
 
 
 def run(args):
+    if args.forge_command == 'compare':
+        from .compare import compare_files
+        from ..cli import _json_bytes, _save_new_files
+        targets = [Path(args.output)] + ([Path(args.residual)] if args.residual else [])
+        for target in targets:
+            if target.exists() or target.is_symlink():
+                raise NMRNextError('OUTPUT_EXISTS', f'Output already exists: {target}')
+        if len({p.resolve() for p in targets}) != len(targets):
+            raise NMRNextError('INVALID_OUTPUT', 'Comparison report and residual paths must differ')
+        mapping = {}
+        for pair in args.axis_map:
+            parts = pair.split('=')
+            if len(parts) != 2 or not all(parts) or parts[0] in mapping:
+                raise NMRNextError('INVALID_AXIS_MAP', 'Use each SIMULATED=REFERENCE axis mapping once')
+            mapping[parts[0]] = parts[1]
+        result = compare_files(args.simulated,args.reference,simulated_format=args.simulated_format,
+                               reference_format=args.reference_format,axis_map=mapping or None,
+                               units=args.units,reverse_axes=args.reverse_axis,channels=args.channels,
+                               allow_relative_hz=args.allow_relative_hz,coordinate_policy=args.coordinate_policy,
+                               memory_bytes=args.forge_memory_bytes or 256 << 20)
+        report = result.report
+        outputs = [(Path(args.output),lambda stage:stage.write_bytes(_json_bytes(report)))]
+        if args.residual:
+            outputs.append((Path(args.residual),lambda stage:write_dataset(result.residual,stage,format='native')))
+        _save_new_files(outputs)
+        return {'output':str(Path(args.output).absolute()),
+                'residual':str(Path(args.residual).absolute()) if args.residual else None,
+                'comparison':report}
     if args.forge_command == 'example':
         project = save_project(example_project(args.name), args.output)
         return {'path': str(Path(args.output).absolute()), 'project': project}
-    if args.forge_command in ('simulate', 'sweep'):
+    if args.forge_command in ('simulate', 'sweep', 'pathway', 'optimize'):
         target = Path(args.output)
         if target.exists() or target.is_symlink():
             raise NMRNextError('OUTPUT_EXISTS', f'Output already exists: {target}')
@@ -59,6 +93,18 @@ def run(args):
         report = sweep(project, paths, values, max_memory_bytes=memory).to_dict()
         _save_new_files([(Path(args.output), lambda target: target.write_bytes(_json_bytes(report)))])
         return {'output': str(Path(args.output).absolute()), 'rows': len(report['rows'])}
+    if args.forge_command in ('pathway', 'optimize'):
+        from ..cli import _json_bytes, _save_new_files
+        if args.forge_command == 'pathway':
+            from .pathways import analyze_pathways
+            report = analyze_pathways(project, read_project_json(args.checkpoints),
+                                      max_memory_bytes=memory).to_dict()
+        else:
+            from .optimize import optimize
+            report = optimize(project, read_project_json(args.paths), read_project_json(args.values),
+                              metric=args.metric, sense=args.sense, max_memory_bytes=memory).to_dict()
+        _save_new_files([(Path(args.output), lambda target: target.write_bytes(_json_bytes(report)))])
+        return {'output': str(Path(args.output).absolute()), 'analysis': args.forge_command}
     result = simulate(project, max_memory_bytes=memory)
     if args.forge_command == 'inspect':
         if is_states:
@@ -74,8 +120,18 @@ def run(args):
         return inspect(result, event, cycle=args.cycle, position=args.position)
     if args.forge_command == 'simulate':
         positive_int(args.threads, 'threads')
-        dataset = (spectrum_dataset(result, backend=args.backend, threads=args.threads, memory_bytes=memory)
-                   if args.spectrum else result_to_dataset(result))
+        if args.noise_std is None:
+            dataset = (spectrum_dataset(result, backend=args.backend, threads=args.threads, memory_bytes=memory)
+                       if args.spectrum else result_to_dataset(result))
+        else:
+            from .receiver import add_receiver_noise
+            from ..operations import run_operations
+            dataset = add_receiver_noise(result_to_dataset(result), sigma=args.noise_std,
+                                         seed=args.noise_seed, memory_bytes=memory)
+            if args.spectrum:
+                dataset = run_operations(dataset, [{'op': 'fft', 'axis': axis.id}
+                                                   for axis in reversed(dataset.axes)],
+                                         backend=args.backend, threads=args.threads, memory_bytes=memory)
         report = write_dataset(dataset, args.output, format='native')
         return {'output': report, 'domain': dataset.axes[0].domain,
                 'project_sha256': (result.provenance['source_project_sha256'] if is_states
