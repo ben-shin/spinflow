@@ -1,0 +1,996 @@
+{
+  "scope": "single-host sequential interleaved timings; no event-to-screen or frame-rate claim",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "correctness": [
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float32'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        1,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        193,
+        1
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        4,
+        193
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        195,
+        197
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        192,
+        192
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": 1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": 1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": -1.0,
+      "range": "full",
+      "status": "PASS"
+    },
+    {
+      "dtype": "<class 'numpy.float64'>",
+      "shape": [
+        200,
+        202
+      ],
+      "axis_step": -1.0,
+      "range": "partial",
+      "status": "PASS"
+    },
+    {
+      "zero_signbit": false,
+      "status": "PASS"
+    },
+    {
+      "zero_signbit": true,
+      "status": "PASS"
+    }
+  ],
+  "qt_geometry": [
+    {
+      "steps": [
+        1.0,
+        1.0
+      ],
+      "component": "positive",
+      "fraction": 0.15,
+      "path_elements": 15,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        1.0
+      ],
+      "component": "positive",
+      "fraction": 0.5,
+      "path_elements": 90,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        1.0
+      ],
+      "component": "positive",
+      "fraction": 0.85,
+      "path_elements": 101,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        1.0
+      ],
+      "component": "negative",
+      "fraction": 0.15,
+      "path_elements": 10,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        1.0
+      ],
+      "component": "negative",
+      "fraction": 0.5,
+      "path_elements": 78,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        1.0
+      ],
+      "component": "negative",
+      "fraction": 0.85,
+      "path_elements": 112,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        1.0
+      ],
+      "component": "positive",
+      "fraction": 0.15,
+      "path_elements": 9,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        1.0
+      ],
+      "component": "positive",
+      "fraction": 0.5,
+      "path_elements": 200,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        1.0
+      ],
+      "component": "positive",
+      "fraction": 0.85,
+      "path_elements": 10,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        1.0
+      ],
+      "component": "negative",
+      "fraction": 0.15,
+      "path_elements": 9,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        1.0
+      ],
+      "component": "negative",
+      "fraction": 0.5,
+      "path_elements": 81,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        1.0
+      ],
+      "component": "negative",
+      "fraction": 0.85,
+      "path_elements": 107,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        -1.0
+      ],
+      "component": "positive",
+      "fraction": 0.15,
+      "path_elements": 9,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        -1.0
+      ],
+      "component": "positive",
+      "fraction": 0.5,
+      "path_elements": 213,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        -1.0
+      ],
+      "component": "positive",
+      "fraction": 0.85,
+      "path_elements": 5,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        -1.0
+      ],
+      "component": "negative",
+      "fraction": 0.15,
+      "path_elements": 4,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        -1.0
+      ],
+      "component": "negative",
+      "fraction": 0.5,
+      "path_elements": 165,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        1.0,
+        -1.0
+      ],
+      "component": "negative",
+      "fraction": 0.85,
+      "path_elements": 15,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        -1.0
+      ],
+      "component": "positive",
+      "fraction": 0.15,
+      "path_elements": 14,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        -1.0
+      ],
+      "component": "positive",
+      "fraction": 0.5,
+      "path_elements": 300,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        -1.0
+      ],
+      "component": "positive",
+      "fraction": 0.85,
+      "path_elements": 20,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        -1.0
+      ],
+      "component": "negative",
+      "fraction": 0.15,
+      "path_elements": 5,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        -1.0
+      ],
+      "component": "negative",
+      "fraction": 0.5,
+      "path_elements": 139,
+      "status": "PASS"
+    },
+    {
+      "steps": [
+        -1.0,
+        -1.0
+      ],
+      "component": "negative",
+      "fraction": 0.85,
+      "path_elements": 45,
+      "status": "PASS"
+    }
+  ],
+  "aggregation": [
+    {
+      "name": "full_irregular",
+      "source_shape": [
+        1,
+        2048,
+        4096
+      ],
+      "source_dtype": "float32",
+      "ranges": null,
+      "grid_shape": [
+        187,
+        187
+      ],
+      "strides": [
+        11,
+        22
+      ],
+      "baseline_ns": [
+        135426700,
+        136904900,
+        134861300,
+        140681200,
+        135043700,
+        133167200,
+        135353600,
+        135932400,
+        138353600
+      ],
+      "candidate_ns": [
+        12943700,
+        12979500,
+        12575200,
+        12454500,
+        12459200,
+        12506900,
+        12387800,
+        12680800,
+        13718400
+      ],
+      "baseline_median_ms": 135.4267,
+      "candidate_median_ms": 12.5752,
+      "speedup": 10.769347604809466,
+      "tracemalloc_peak_bytes_baseline_candidate": [
+        304328,
+        351368
+      ]
+    },
+    {
+      "name": "zoom_irregular",
+      "source_shape": [
+        1,
+        2048,
+        4096
+      ],
+      "source_dtype": "float32",
+      "ranges": [
+        [
+          -1906.0,
+          -113.0
+        ],
+        [
+          257.0,
+          3765.0
+        ]
+      ],
+      "grid_shape": [
+        180,
+        185
+      ],
+      "strides": [
+        10,
+        19
+      ],
+      "baseline_ns": [
+        175146200,
+        168499900,
+        163948800,
+        170494300,
+        177481100,
+        176003700,
+        177178100,
+        170397100,
+        167986000
+      ],
+      "candidate_ns": [
+        17556900,
+        12942600,
+        13133500,
+        13444400,
+        16117900,
+        14914200,
+        14414800,
+        13431300,
+        14874800
+      ],
+      "baseline_median_ms": 170.4943,
+      "candidate_median_ms": 14.4148,
+      "speedup": 11.827725670838305,
+      "tracemalloc_peak_bytes_baseline_candidate": [
+        291304,
+        335252
+      ]
+    },
+    {
+      "name": "full_existing_fast",
+      "source_shape": [
+        1,
+        2304,
+        4608
+      ],
+      "source_dtype": "float32",
+      "ranges": null,
+      "grid_shape": [
+        192,
+        192
+      ],
+      "strides": [
+        12,
+        24
+      ],
+      "baseline_ns": [
+        18351200,
+        19102500,
+        20146700,
+        18453700,
+        23790900,
+        17250000,
+        18616500,
+        20985400,
+        17105900
+      ],
+      "candidate_ns": [
+        19068200,
+        16377400,
+        19886000,
+        19157800,
+        20942700,
+        21156400,
+        17935500,
+        21486400,
+        20559300
+      ],
+      "baseline_median_ms": 18.6165,
+      "candidate_median_ms": 19.886,
+      "speedup": 0.936161118374736,
+      "tracemalloc_peak_bytes_baseline_candidate": [
+        444148,
+        444228
+      ]
+    }
+  ],
+  "offscreen_draw": {
+    "baseline_ns": [
+      200707900,
+      208770100,
+      205911800,
+      193894800,
+      198983800,
+      187624000,
+      196456800
+    ],
+    "candidate_ns": [
+      46246100,
+      40751200,
+      39108300,
+      45786300,
+      42502600,
+      41766000,
+      39749100
+    ],
+    "baseline_median_ms": 198.9838,
+    "candidate_median_ms": 41.766,
+    "speedup": 4.76425322032275,
+    "exact_paths": true
+  },
+  "cache": "none introduced",
+  "read_only_base_sha256": "0dfc4a63c634c2b5d72521bd8a21ccc3631081def5368ee4692322c0dc5f5d8e"
+}

@@ -510,3 +510,221 @@ def test_rollback_never_deletes_same_byte_foreign_replacement(tmp_path,monkeypat
     assert len(replaced)==1 and second_output.read_bytes()==replaced[0]
     assert first_output.read_bytes()==prior_output
     assert {key:Path(prior[key]).read_bytes() for key in prior_receipts}==prior_receipts
+
+
+def test_create_manifest_does_not_inspect_hash_or_decode_inputs(tmp_path,monkeypatch):
+    import nmrnext.batch as batch
+    source = tmp_path / "raw-acquisition"
+    source.mkdir()
+    (source / "ser").write_bytes(b"not opened during creation")
+    outputs = tmp_path / "results"
+    outputs.mkdir()
+    def forbidden(*args,**kwargs):
+        pytest.fail("batch-create must not inspect, hash or decode source data")
+    for name in ("describe_dataset","_hash_file","read_dataset"):
+        monkeypatch.setattr(batch,name,forbidden)
+    path = tmp_path / "created.json"
+    saved = batch.create_batch_manifest(path, [source], output_dir=outputs, operations=[],
+                                        backend="numpy",threads=1,memory_bytes=64<<20)
+    assert saved == batch.load_batch_manifest(path)
+    assert saved["items"][0]["input"] == str(source)
+    assert list(outputs.iterdir()) == []
+
+
+def test_explicit_input_format_is_enforced_on_every_batch_plan(tmp_path):
+    import nmrnext.batch as batch
+    manifest,path,_,_ = _fixture(tmp_path,count=1)
+    manifest["input_format"] = "native"
+    batch.save_batch_manifest(manifest,path)
+    assert not batch.plan_batch(path)["refusals"]
+    wrong = deepcopy(manifest)
+    wrong["input_format"] = "bruker-raw-1d"
+    path.write_text(json.dumps(wrong))
+    assert batch.plan_batch(path)["refusals"]
+    result = batch.run_batch(path)
+    assert result["failed"] == 1
+    assert not Path(manifest["items"][0]["output"]).exists()
+
+
+@pytest.mark.parametrize("collision",["existing_output","inside_acquisition","existing_manifest"])
+def test_creator_refuses_collisions_without_reading_source_or_changing_files(tmp_path,collision):
+    import nmrnext.batch as batch
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque source bytes")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"created.json"
+    preserved=None
+    if collision=="existing_output":
+        preserved=outputs/"0001-source.nmrh5"
+        preserved.write_bytes(b"existing output")
+    elif collision=="inside_acquisition":
+        source=tmp_path/"acquisition"
+        source.mkdir()
+        outputs=source/"results"
+        outputs.mkdir()
+    else:
+        preserved=manifest
+        preserved.write_bytes(b"existing manifest")
+    before=preserved.read_bytes() if preserved else None
+    with pytest.raises(NMRNextError):
+        batch.create_batch_manifest(manifest,[source],output_dir=outputs,operations=[],backend="numpy")
+    assert (preserved.read_bytes()==before) if preserved else not manifest.exists()
+    if source.is_file(): assert source.read_bytes()==b"opaque source bytes"
+
+
+def test_input_format_constraint_rejects_replaced_source_on_future_plan(tmp_path):
+    import nmrnext.batch as batch
+    from nmrnext.io import read_dataset
+    manifest,path,first,_=_fixture(tmp_path,count=1)
+    manifest.pop("assignment_template")
+    manifest["items"][0]["axis_map"]={}
+    manifest["input_format"]="native"
+    batch.save_batch_manifest(manifest,path)
+    assert not batch.plan_batch(path)["refusals"]
+    foreign=tmp_path/"foreign.ft1"
+    from dataclasses import replace
+    native = read_dataset(first)
+    native = Dataset(native.data, [replace(native.axes[0], encoding="real")])
+    write_dataset(native,foreign,format="nmrpipe-real",
+                  allow_losses=("metadata","provenance","axis_annotations","reference_fields",
+                                "float32_quantization","quadrature_projection"))
+    first.write_bytes(foreign.read_bytes())
+    assert batch.plan_batch(path)["refusals"]
+    manifest.pop("input_format")
+    path.write_text(json.dumps(manifest))
+    assert not batch.plan_batch(path)["refusals"]
+
+
+@pytest.mark.parametrize("location",["manifest","output"])
+def test_creator_refuses_original_dangling_symlink_names(tmp_path,location):
+    import nmrnext.batch as batch
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque input")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"created.json"
+    target=tmp_path/("must-remain-missing.json" if location=="manifest" else "must-remain-missing.nmrh5")
+    link=manifest if location=="manifest" else outputs/"0001-source.nmrh5"
+    try:
+        link.symlink_to(target)
+    except (OSError,NotImplementedError) as exc:
+        pytest.skip(f"Symlink creation unavailable: {exc}")
+    with pytest.raises(NMRNextError) as caught:
+        batch.create_batch_manifest(manifest,[source],output_dir=outputs,operations=[],backend="numpy")
+    assert caught.value.code=="OUTPUT_EXISTS"
+    assert link.is_symlink() and not target.exists()
+    if location=="output": assert not manifest.exists()
+
+
+@pytest.mark.parametrize("location",["manifest","output"])
+def test_creator_checks_original_occupied_name_before_resolving_leaf(tmp_path,monkeypatch,location):
+    """Exercise the metadata guard even on Windows without symlink privilege."""
+    import nmrnext.batch as batch
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque input")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"created.json"
+    link=manifest if location=="manifest" else outputs/"0001-source.nmrh5"
+    target=tmp_path/("must-remain-missing.json" if location=="manifest" else "must-remain-missing.nmrh5")
+    resolve=Path.resolve
+    is_symlink=Path.is_symlink
+    def redirected(path,*args,**kwargs):
+        return target if path.absolute()==link else resolve(path,*args,**kwargs)
+    monkeypatch.setattr(Path,"resolve",redirected)
+    monkeypatch.setattr(Path,"is_symlink",lambda path:path.absolute()==link or is_symlink(path))
+    with pytest.raises(NMRNextError) as caught:
+        batch.create_batch_manifest(manifest,[source],output_dir=outputs,operations=[],backend="numpy")
+    assert caught.value.code=="OUTPUT_EXISTS"
+    assert not target.exists()
+
+
+@pytest.mark.parametrize("other_input",[False,True])
+def test_creator_manifest_never_writes_inside_any_acquisition(tmp_path,other_input):
+    import nmrnext.batch as batch
+    acquisition=tmp_path/"acquisition"
+    acquisition.mkdir()
+    (acquisition/"fid").write_bytes(b"read only acquisition")
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque file")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    path=acquisition/"batch.json"
+    inputs=[source,acquisition] if other_input else [acquisition]
+    with pytest.raises(NMRNextError) as caught:
+        batch.create_batch_manifest(path,inputs,output_dir=outputs,operations=[],backend="numpy")
+    assert caught.value.code=="OUTPUT_COLLISION"
+    assert list(acquisition.iterdir())==[acquisition/"fid"]
+    assert (acquisition/"fid").read_bytes()==b"read only acquisition"
+    assert not list(outputs.iterdir())
+
+
+def test_plan_and_run_refuse_cross_input_output_and_receipt_containment(tmp_path,monkeypatch):
+    import nmrnext.batch as batch
+    acquisition=tmp_path/"acquisition"
+    acquisition.mkdir()
+    (acquisition/"fid").write_bytes(b"unchanged acquisition")
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque source")
+    manifest={"schema_version":"1","kind":"batch_manifest","operations":[],"backend":"numpy",
+              "threads":1,"memory_bytes":64<<20,"items":[
+              {"item_id":"file","input":str(source),"output":str(acquisition/"foreign.nmrh5")},
+              {"item_id":"acquisition","input":str(acquisition),"output":str(tmp_path/"result.nmrh5")}]}
+    def forbidden(*args,**kwargs): pytest.fail("containment must precede source inspection")
+    monkeypatch.setattr(batch,"describe_dataset",forbidden)
+    for path in (tmp_path/"cross.json",acquisition/"receipts.json"):
+        batch.save_batch_manifest(manifest,path)
+        before={p.name:p.read_bytes() for p in acquisition.iterdir()}
+        for action in (batch.plan_batch,batch.run_batch):
+            with pytest.raises(NMRNextError) as caught: action(path)
+            assert caught.value.code=="OUTPUT_COLLISION"
+        assert {p.name:p.read_bytes() for p in acquisition.iterdir()}==before
+        assert not Path(manifest["items"][1]["output"]).exists()
+        manifest["items"][0]["output"]=str(tmp_path/"outside.nmrh5")
+
+
+def test_creator_allows_read_only_template_inside_acquisition(tmp_path):
+    import nmrnext.batch as batch
+    acquisition=tmp_path/"acquisition"
+    acquisition.mkdir()
+    template=acquisition/"labels.json"
+    template.write_bytes(b"contents checked only by explicit planning")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"batch.json"
+    result=batch.create_batch_manifest(manifest,[acquisition],output_dir=outputs,operations=[],backend="numpy",
+                                       assignment_template=template,axis_map={"h":"h"})
+    assert result["assignment_template"]==str(template)
+    assert list(acquisition.iterdir())==[template]
+
+
+@pytest.mark.parametrize("kind",["journal_path","json_path","csv_path","commit_path"])
+def test_creator_rejects_occupied_receipt_paths_before_manifest_creation(tmp_path,kind):
+    import nmrnext.batch as batch
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque source")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"batch.json"
+    receipt=batch._paths(manifest)[kind]
+    receipt.write_bytes(b"unchanged receipt")
+    with pytest.raises(NMRNextError) as caught:
+        batch.create_batch_manifest(manifest,[source],output_dir=outputs,operations=[],backend="numpy")
+    assert caught.value.code=="OUTPUT_EXISTS"
+    assert receipt.read_bytes()==b"unchanged receipt" and not manifest.exists()
+
+
+def test_creator_rejects_dangling_receipt_metadata(tmp_path,monkeypatch):
+    import nmrnext.batch as batch
+    source=tmp_path/"source.nmrh5"
+    source.write_bytes(b"opaque source")
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"batch.json"
+    receipt=batch._paths(manifest)["json_path"]
+    original=Path.is_symlink
+    monkeypatch.setattr(Path,"is_symlink",lambda path:path==receipt or original(path))
+    with pytest.raises(NMRNextError) as caught:
+        batch.create_batch_manifest(manifest,[source],output_dir=outputs,operations=[],backend="numpy")
+    assert caught.value.code=="OUTPUT_EXISTS" and not manifest.exists()

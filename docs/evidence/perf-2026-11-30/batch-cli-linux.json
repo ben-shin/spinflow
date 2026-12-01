@@ -1,0 +1,143 @@
+{
+  "scope": "Linux actual CLI functional smoke; no performance measurement",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "count": 12,
+  "statuses": [
+    "not_found",
+    "ambiguous",
+    "measured",
+    "measured",
+    "not_found",
+    "ambiguous",
+    "measured",
+    "measured",
+    "not_found",
+    "ambiguous",
+    "measured",
+    "measured"
+  ],
+  "native_arrays_and_metadata_exact": true,
+  "csv_statuses_match": true,
+  "source_hashes_unchanged": true,
+  "synthetic": true,
+  "source_state": "Combined A1+A2 with batch R1 path repairs; NumPy backend, no FFT",
+  "command_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "resources": {
+    "backend": "numpy",
+    "threads": 1,
+    "memory_bytes": 67108864,
+    "input_format": "native",
+    "operations": []
+  },
+  "measurements": [
+    {
+      "item_id": "item-0001",
+      "assignment_id": "signal",
+      "status": "not_found",
+      "height": null,
+      "volume": null,
+      "volume_unit": null
+    },
+    {
+      "item_id": "item-0002",
+      "assignment_id": "signal",
+      "status": "ambiguous",
+      "height": null,
+      "volume": null,
+      "volume_unit": null
+    },
+    {
+      "item_id": "item-0003",
+      "assignment_id": "signal",
+      "status": "measured",
+      "height": 8.0,
+      "volume": 16.0,
+      "volume_unit": "intensity*Hz"
+    },
+    {
+      "item_id": "item-0004",
+      "assignment_id": "signal",
+      "status": "measured",
+      "height": 9.0,
+      "volume": 18.0,
+      "volume_unit": "intensity*Hz"
+    },
+    {
+      "item_id": "item-0005",
+      "assignment_id": "signal",
+      "status": "not_found",
+      "height": null,
+      "volume": null,
+      "volume_unit": null
+    },
+    {
+      "item_id": "item-0006",
+      "assignment_id": "signal",
+      "status": "ambiguous",
+      "height": null,
+      "volume": null,
+      "volume_unit": null
+    },
+    {
+      "item_id": "item-0007",
+      "assignment_id": "signal",
+      "status": "measured",
+      "height": 12.0,
+      "volume": 24.0,
+      "volume_unit": "intensity*Hz"
+    },
+    {
+      "item_id": "item-0008",
+      "assignment_id": "signal",
+      "status": "measured",
+      "height": 13.0,
+      "volume": 26.0,
+      "volume_unit": "intensity*Hz"
+    },
+    {
+      "item_id": "item-0009",
+      "assignment_id": "signal",
+      "status": "not_found",
+      "height": null,
+      "volume": null,
+      "volume_unit": null
+    },
+    {
+      "item_id": "item-0010",
+      "assignment_id": "signal",
+      "status": "ambiguous",
+      "height": null,
+      "volume": null,
+      "volume_unit": null
+    },
+    {
+      "item_id": "item-0011",
+      "assignment_id": "signal",
+      "status": "measured",
+      "height": 16.0,
+      "volume": 32.0,
+      "volume_unit": "intensity*Hz"
+    },
+    {
+      "item_id": "item-0012",
+      "assignment_id": "signal",
+      "status": "measured",
+      "height": 17.0,
+      "volume": 34.0,
+      "volume_unit": "intensity*Hz"
+    }
+  ],
+  "source_sha256": {
+    "src/nmrnext/analysis.py": "5d3386060c0d889b99d02818fa3ee264e3c9bb9e55df5c857862106ed08df791",
+    "src/nmrnext/assignments.py": "601633f19fd08264b62b7afd3d35f82df2eb5fc8b3c0c14e39d519e035a8d445",
+    "src/nmrnext/batch.py": "5b8bde49c6300765f4aed2cea6e69103a473988612b16b5a315a692748b3d62b",
+    "src/nmrnext/cli.py": "ecac3ad54ddb48af090990057ba12c4126f00f5ed3f84ccf12eaf7db9aa54885",
+    "src/nmrnext/gui.py": "4bccc33bb28456f70358d90196331b5d0beff685cdbe0fab811b1cf389b70f6f",
+    "src/nmrnext/operations.py": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3",
+    "src/nmrnext/_viewport.py": "59d6d91355226b610ea5054d6fd1283cf95c12d649c89aaf916ffe51caea02a1"
+  }
+}

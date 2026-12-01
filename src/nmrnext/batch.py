@@ -64,7 +64,7 @@ def _validate_manifest(manifest):
     except NMRNextError as exc:
         raise NMRNextError("INVALID_BATCH_MANIFEST", str(exc)) from exc
     required = {"schema_version", "kind", "backend", "threads", "memory_bytes", "items"}
-    if not isinstance(m, dict) or set(m) - required - {"operations", "pipe_script", "assignment_template"} or required - set(m):
+    if not isinstance(m, dict) or set(m) - required - {"operations", "pipe_script", "assignment_template", "input_format"} or required - set(m):
         _fail("INVALID_BATCH_MANIFEST", "Manifest fields are missing or unknown")
     if m["schema_version"] != "1" or m["kind"] != "batch_manifest":
         _fail("INVALID_BATCH_MANIFEST", "Expected batch_manifest schema 1")
@@ -74,6 +74,8 @@ def _validate_manifest(manifest):
         _fail("INVALID_BATCH_MANIFEST", "operations must be a list")
     if "pipe_script" in m and (not isinstance(m["pipe_script"], str) or not m["pipe_script"]):
         _fail("INVALID_BATCH_MANIFEST", "pipe_script must name one file")
+    if "input_format" in m and (not isinstance(m["input_format"], str) or not m["input_format"]):
+        _fail("INVALID_BATCH_MANIFEST", "input_format must name a profile or be omitted")
     if not isinstance(m["backend"], str) or not m["backend"]:
         _fail("INVALID_BATCH_MANIFEST", "backend must be named")
     positive_int(m["threads"], "threads")
@@ -152,6 +154,61 @@ def _paths(manifest_path):
             "commit_path": path.with_name(path.stem + ".batch-commit.json")}
 
 
+def create_batch_manifest(path: Path, inputs, *, output_dir: Path, operations,
+                          backend="native", threads=1, memory_bytes=256 << 20,
+                          input_format=None, assignment_template=None, axis_map=None) -> dict:
+    """Save explicit bindings without inspecting, hashing or decoding inputs.
+
+    Source identities and operation compatibility belong to batch-plan/run.
+    Indexed names keep equal basenames and repeated inputs distinct.
+    """
+    named_path = Path(path).absolute()
+    if named_path.exists() or named_path.is_symlink():
+        _fail("OUTPUT_EXISTS", f"Manifest destination already exists: {named_path}")
+    # Resolve the parent only: exclusive creation must see the named leaf,
+    # including a dangling link that appears before the final open.
+    path = named_path.parent.resolve() / named_path.name
+    output_dir = Path(output_dir).resolve()
+    if not path.parent.is_dir() or path.suffix.lower() != ".json":
+        _fail("INVALID_BATCH_OUTPUT", "Manifest must be JSON in an existing directory")
+    if not output_dir.is_dir():
+        _fail("INVALID_BATCH_OUTPUT", "Output directory must already exist")
+    if isinstance(inputs, (str, Path)):
+        _fail("INVALID_BATCH_MANIFEST", "inputs must be an ordered collection of paths")
+    mapping = {} if axis_map is None else axis_map
+    template = Path(assignment_template).resolve() if assignment_template is not None else None
+    if template is not None and (not template.is_file() or not mapping):
+        _fail("INVALID_BATCH_MANIFEST", "Assignment template needs an existing file and explicit axis_map")
+    sources = [Path(source).resolve() for source in inputs]
+    m = {"schema_version": "1", "kind": "batch_manifest", "backend": backend,
+         "threads": threads, "memory_bytes": memory_bytes, "operations": operations,
+         "items": [{"item_id": f"item-{index:04d}", "input": str(source),
+                    "output": str(output_dir / f"{index:04d}-{source.stem or 'input'}.nmrh5"),
+                    "axis_map": mapping}
+                   for index, source in enumerate(sources, 1)]}
+    if input_format is not None:
+        m["input_format"] = input_format
+    if template is not None:
+        m["assignment_template"] = str(template)
+    m = _validate_manifest(m)
+    sidecars = _paths(path)
+    for receipt in sidecars.values():
+        if receipt.exists() or receipt.is_symlink():
+            _fail("OUTPUT_EXISTS", f"Batch report destination already exists: {receipt}")
+    protected = {path, *sidecars.values()}
+    if template is not None:
+        protected.add(template)
+    # Check generated names before _item_locations resolves their leaf entries.
+    for item in m["items"]:
+        target = Path(item["output"])
+        if target.exists() or target.is_symlink():
+            _fail("OUTPUT_EXISTS", f"Batch output already exists: {target}")
+    for _, source, target in _item_locations(m, path, protected):
+        if not source.is_file() and not source.is_dir():
+            _fail("INPUT_NOT_FOUND", f"Input file or acquisition directory does not exist: {source}")
+    return save_batch_manifest(m, path)
+
+
 def _source_identity(header, input_path):
     records = header.source_identity.get("files")
     if not isinstance(records, list) or not records:
@@ -170,6 +227,32 @@ def _source_identity(header, input_path):
             _fail("INPUT_CHANGED", "Input changed while hashing source identity")
     entries.sort(key=lambda x: x["path"])
     return {"files": entries, "sha256": _digest(entries)}
+
+
+def _item_locations(m, path, protected, *, existing=False):
+    base = path.parent
+    targets, locations = set(), []
+    for item in m["items"]:
+        source, target = _resolve(base, item["input"]), _resolve(base, item["output"])
+        if target.suffix.lower() not in (".nmrh5", ".h5") or not target.parent.is_dir():
+            _fail("INVALID_BATCH_OUTPUT", "Output must be a native file in an existing directory")
+        if target in targets or target in protected or target == source:
+            _fail("OUTPUT_COLLISION", "Output overlaps another item or a control file")
+        targets.add(target)
+        if target.exists() and not existing:
+            _fail("OUTPUT_EXISTS", f"Batch output already exists: {target}")
+        locations.append((item, source, target))
+    sources = {source for _, source, _ in locations}
+    if targets & sources:
+        _fail("OUTPUT_COLLISION", "Batch output overlaps an input source")
+    # Each destination walks its own ancestry once, independent of item count.
+    # Read-only templates/scripts may live in an acquisition; only writes are
+    # checked against every directory input, including cross-item destinations.
+    acquisition_roots = {source for source in sources if source.is_dir()}
+    for destination in {path, *_paths(path).values(), *targets}:
+        if any(parent in acquisition_roots for parent in (destination, *destination.parents)):
+            _fail("OUTPUT_COLLISION", "Batch writes cannot be inside any acquisition input")
+    return locations
 
 
 def _prepare(manifest_path, *, existing=False):
@@ -205,22 +288,7 @@ def _prepare(manifest_path, *, existing=False):
         protected.add(template_path)
     if script is not None:
         protected.add(script_path)
-    targets, locations = set(), []
-    for item in m["items"]:
-        source, target = _resolve(base, item["input"]), _resolve(base, item["output"])
-        if target.suffix.lower() not in (".nmrh5", ".h5") or not target.parent.is_dir():
-            _fail("INVALID_BATCH_OUTPUT", "Output must be a native file in an existing directory")
-        if target in targets or target in protected or target == source:
-            _fail("OUTPUT_COLLISION", "Output overlaps another item or a control file")
-        if source.is_dir() and target.is_relative_to(source):
-            _fail("OUTPUT_COLLISION", "Output cannot be inside its acquisition input")
-        targets.add(target)
-        if target.exists() and not existing:
-            _fail("OUTPUT_EXISTS", f"Batch output already exists: {target}")
-        locations.append((item, source, target))
-    sources = {source for _, source, _ in locations}
-    if targets & sources:
-        _fail("OUTPUT_COLLISION", "Batch output overlaps an input source")
+    locations = _item_locations(m, path, protected, existing=existing)
     prepared = []
     for item, source, target in locations:
         entry = {"item_id": item["item_id"], "input": source, "output": target,
@@ -228,7 +296,7 @@ def _prepare(manifest_path, *, existing=False):
                  "recipe": None, "plan": None, "operations": None, "recipe_sha256": None,
                  "refusal": None}
         try:
-            header = describe_dataset(source)
+            header = describe_dataset(source, format=m.get("input_format"))
             identity = _source_identity(header, source)
             if script is None:
                 operations = m["operations"]

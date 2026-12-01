@@ -23,7 +23,19 @@ Put two of your native spectra at `inputs/run-01.nmrh5` and `inputs/run-02.nmrh5
 
 Paths are relative to the manifest. Each item needs a unique ID and a new native output path. Files with the same basename, identical bytes or even the same input path can represent distinct items. List each entry explicitly. To process without measuring labels, keep the template field absent.
 
-To reuse a saved SpinFlow schema-1 recipe, copy its `operations` array into the manifest before running it. Keep the operation order and axis IDs, and set `backend`, `threads` and `memory_bytes` to the settings you intend. The batch supplies each input and output path. Inspect the example below with your actual files and chosen operations.
+As an alternative to the handwritten manifest above, reuse a saved SpinFlow schema-1 recipe to create a new manifest instead of copying operations by hand. Given a recipe such as `processing.json`, an existing empty `results` directory and your input files, run:
+
+```bash
+spinflow batch-create created-series.json --recipe processing.json --output-dir results inputs/run-01.nmrh5 inputs/run-02.nmrh5
+spinflow batch-plan created-series.json
+spinflow batch-run created-series.json
+```
+
+The creator preserves operation order, backend, threads and memory budget, replacing the single-file input/output bindings with your ordered inputs. Inputs can be files or individual supported acquisition directories. Linux shell globs such as `inputs/*.nmrh5` expand in the shell; SpinFlow does not evaluate shell text, recurse into folders or expand patterns. It assigns IDs `item-0001`, `item-0002`, and so on, with indexed native output names such as `0001-run-01.nmrh5`. Equal basenames and repeated input paths stay distinct. Generated paths are absolute; moving the manifest does not relocate its inputs or outputs.
+
+An explicit recipe `input_format` is retained in the manifest and enforced on every subsequent plan/run. Opening and saving that manifest in the GUI retains the restriction. Deliberately choosing a new batch processing mode or importing a new command file clears the prior workflow's format restriction. Default GUI workflow recipes with native input/output therefore work with native inputs and remain native-only. Recipes without an explicit input format retain per-input auto-detection. Non-native recipe output formats and nonempty loss acknowledgments are refused: batch outputs are native. Existing manifests, receipt destinations (including dangling links), output files and overlapping input/output locations are refused without overwriting them. The manifest, its future receipts and every spectrum output must stay outside every acquisition input directory, including other items' directories. Read-only recipe and template files may remain inside acquisitions.
+
+Creation performs path and manifest checks only. It does not inspect, hash or decode each input, validate the label file's contents or check operations against input axes. Run `batch-plan` to obtain source hashes, compatibility checks and per-item `refusals` before running. Creation never starts processing automatically. The handwritten manifest above remains supported for custom identities, names or per-item axis mappings.
 
 ```bash
 spinflow inspect inputs/run-01.nmrh5 --json
@@ -35,9 +47,20 @@ Read the plan before issuing the last command. Check every item's source identit
 
 ## Measure the same label in several spectra
 
-Use a processed frequency-domain 1D or 2D reference that you have inspected. Run `spinflow gui`, open the reference and switch to **Batch**. In **Optional labels and fixed regions**, use **New** to start a template from the current spectrum. Select the analysis component and choose **Label**. Give each label a stable assignment ID, positive or negative sign, cutoff, units, search bounds and separate fixed integration bounds for every axis. Choose **Save** and save a new template such as `labels.json`. The template records the actual reference axes, digest, complex-axis order and quadrature orientation.
+Use a processed frequency-domain 1D or 2D reference that you have inspected. Run `spinflow gui`, open the reference and switch to **Batch**. In **Optional labels and fixed regions**, use **New** to start a template from the current spectrum. Select the analysis component and choose **Label**. The GUI generates stable IDs such as `assignment-001`; that ID cell is read-only. Edit each descriptive label, positive or negative sign, cutoff, units, search bounds and separate fixed integration bounds for every axis. Choose **Save** and save a new template such as `labels.json`. The template records the actual reference axes, digest, complex-axis order and quadrature orientation.
 
 For analysis only, start a **new** manifest with fresh outputs, keep `"operations": []`, add `"assignment_template": "labels.json"` at the top level and give every item an `axis_map`. For example, `"axis_map": {"f2": "a0"}` maps reference axis ID `f2` to processed target axis ID `a0` in a 1D item. Substitute your actual IDs, and map both axes in 2D. To process first, supply the reviewed operation list and map to its **output** axes. Each spectrum's native output keeps the components produced by that recipe. Selecting `analysis_channel` (default 0) chooses one component for measurement without discarding the others.
+
+For a common explicit axis map, the same CLI helper can attach the saved template to every input:
+
+```bash
+mkdir labelled-results
+spinflow batch-create labelled.json --recipe processing.json --output-dir labelled-results --assignment-template labels.json --axis-map f2=a0 inputs/run-01.nmrh5 inputs/run-02.nmrh5
+spinflow batch-plan labelled.json
+spinflow batch-run labelled.json
+```
+
+Replace `f2=a0` with your reference-to-output axis IDs; repeat `--axis-map` for both axes in 2D. A template requires an explicit map, and mappings without a template are refused. For different mappings per input, edit a new manifest or use the GUI's per-item mapping controls.
 
 Use points only on identical mapped grids. Hz requires the same observation and reference frame. Ppm requires calibrated axes in both spectra. SpinFlow checks mapped axis semantics and quadrature order and orientation. It searches each specified box for a unique signed local extremum above the cutoff and integrates its fixed box with baseline set to none. Use non-overlapping integration boxes. The bounds stay fixed across spectra, with no alignment or recentering. Height and volume are relative signal measurements.
 
@@ -46,6 +69,8 @@ In the GUI, **Files…** adds spectra and **Folder…** adds an acquisition fold
 ## Read the results and resume
 
 The run summary names the current journal, JSON result and CSV beside the manifest. Follow the returned paths, including any numbered generation suffix. Preserve the journals, result generations, commit markers and native outputs together. The journal identifies item outcomes and output hashes. For processing-only runs the assignment CSV has a header and no measurement rows.
+
+`batch-create` checks the manifest and four initial receipt names, including dangling links. It does not scan every future numbered receipt name. An orphan such as `created-series.batch-results.0001.json` can therefore allow creation and later cause a safe publication refusal during the run; existing files are never replaced. Preserve that evidence and choose a fresh manifest basename for new work. Do not delete old receipts or bypass resume checks to force the run.
 
 With a template, use `item_id` and `assignment_id` to track a label across files. Read `status` before using `height`, `volume` and `volume_unit`.
 

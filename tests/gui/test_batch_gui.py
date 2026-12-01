@@ -211,13 +211,16 @@ def test_assignment_controls_follow_surviving_row_after_deleting_a(monkeypatch, 
     assert after_c == before_c
 
 
-def test_reopened_manifest_save_preserves_its_recipe_without_last_plan(tmp_path):
+@pytest.mark.parametrize("input_format",[None,"native","bruker-raw-2d"])
+def test_reopened_manifest_save_preserves_its_recipe_without_last_plan(tmp_path,input_format):
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     recipe = [{"op": "phase", "axis": "h", "p0": 20.0, "p1": 0.0, "pivot": 0.0}]
     manifest = {"schema_version": "1", "kind": "batch_manifest", "backend": "numpy", "threads": 1,
                 "memory_bytes": 128 * 1024**2, "operations": recipe,
                 "items": [{"item_id": "one", "input": "in.nmrh5", "output": "out.nmrh5"}]}
     from nmrnext.batch import save_batch_manifest
+    if input_format is not None:
+        manifest["input_format"] = input_format
     source = tmp_path / "saved.json"
     save_batch_manifest(manifest, source)
     window = Workbench()
@@ -229,6 +232,15 @@ def test_reopened_manifest_save_preserves_its_recipe_without_last_plan(tmp_path)
         assert saved["operations"] == recipe
         assert saved["backend"] == "numpy"
         assert saved["memory_bytes"] == 128 * 1024**2
+        if input_format is None:
+            assert "input_format" not in saved
+        else:
+            assert saved["input_format"] == input_format
+        destination = tmp_path / "resaved.json"
+        _save_manifest(window,destination)
+        assert load_batch_manifest(destination).get("input_format") == input_format
+        window.batch_processing_mode.setCurrentIndex(window.batch_processing_mode.findData("copy"))
+        assert "input_format" not in window._batch_manifest_from_widgets()
     finally:
         window.close()
         window.deleteLater()
@@ -766,3 +778,89 @@ def test_processing_only_manifest_copies_all_quadratures_with_real_service(workb
     with workbench._batch_csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
         assert list(csv.DictReader(stream)) == []
 
+
+
+def test_cli_created_native_format_survives_actual_gui_save_as(workbench,tmp_path):
+    import json
+    from nmrnext import cli
+    source=tmp_path/"source.nmrh5"
+    write_dataset(_frequency_source(),source,format="native")
+    recipe=tmp_path/"recipe.json"
+    recipe.write_text(json.dumps({"schema_version":"1","input":"old.nmrh5","output":"new.nmrh5",
+                                 "operations":[],"backend":"numpy","input_format":"native","output_format":"native"}))
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    manifest=tmp_path/"created.json"
+    assert cli.main(["batch-create",str(manifest),"--recipe",str(recipe),"--output-dir",str(outputs),str(source)])==0
+    workbench._batch_accept_manifest(manifest,load_batch_manifest(manifest),None,None)
+    destination=tmp_path/"saved-as.json"
+    _save_manifest(workbench,destination)
+    assert load_batch_manifest(destination)["input_format"]=="native"
+    # Loading a different ordinary manifest clears the previous restriction.
+    plain=load_batch_manifest(manifest)
+    plain.pop("input_format")
+    workbench._batch_accept_manifest(manifest,plain,None,None)
+    assert "input_format" not in workbench._batch_manifest_from_widgets()
+
+
+@pytest.mark.parametrize("input_format",[None,"native"])
+@pytest.mark.parametrize("labels",[False,True])
+def test_legacy_save_as_preserves_effective_paths_across_directories(workbench,tmp_path,input_format,labels):
+    import json
+    from nmrnext.analysis import dataset_digest
+    from nmrnext.assignments import save_assignment_template
+    from nmrnext.operations import quadrature_index_orientation
+    old,new=tmp_path/"old",tmp_path/"new"
+    old.mkdir();new.mkdir()
+    dataset=_frequency_source()
+    write_dataset(dataset,old/"in.nmrh5",format="native")
+    write_dataset(_frequency_source(offset=100),new/"in.nmrh5",format="native")
+    manifest={"schema_version":"1","kind":"batch_manifest","backend":"numpy","threads":1,
+              "memory_bytes":64<<20,"operations":[],
+              "items":[{"item_id":"one","input":"in.nmrh5","output":"out.nmrh5","axis_map":{}}]}
+    if input_format: manifest["input_format"]=input_format
+    template=None
+    if labels:
+        template={"schema_version":"1","kind":"assignment_template",
+                  "reference":{"dataset_digest":dataset_digest(dataset),"axes":[dataset.axes[0].to_dict()],
+                               "complex_axes":["h"],"quadrature_index_orientation":quadrature_index_orientation(dataset)},
+                  "analysis_channel":0,"assignments":[{"assignment_id":"signal","label":"signal",
+                  "sign":"positive","unit":"points","search_bounds":{"h":[2,10]},
+                  "integration_bounds":{"h":[2,10]},"threshold":1.}]}
+        save_assignment_template(template,old/"labels.json")
+        manifest["assignment_template"]="labels.json"
+        manifest["items"][0]["axis_map"]={"h":"h"}
+    source=old/"batch.json"
+    from nmrnext.batch import save_batch_manifest
+    save_batch_manifest(manifest,source)
+    loaded=load_batch_manifest(source)
+    workbench._batch_accept_manifest(source,loaded,template,Path("labels.json") if labels else None)
+    assert workbench._batch_manifest_snapshot==loaded  # stale-file guard keeps literal saved bytes
+    destination=new/"batch.json"
+    _save_manifest(workbench,destination)
+    saved=load_batch_manifest(destination)
+    assert Path(saved["items"][0]["input"]).resolve()==old/"in.nmrh5"
+    assert Path(saved["items"][0]["output"]).resolve()==old/"out.nmrh5"
+    assert saved.get("input_format")==input_format
+    assert saved["backend"]=="numpy" and saved["memory_bytes"]==64<<20
+    if labels: assert Path(saved["assignment_template"]).resolve()==old/"labels.json"
+    else: assert "assignment_template" not in saved
+
+
+def test_legacy_script_manifest_save_as_preserves_script_and_data_locations(workbench,tmp_path):
+    from nmrnext.batch import save_batch_manifest
+    old,new=tmp_path/"old",tmp_path/"new"
+    old.mkdir();new.mkdir()
+    script=old/"process.pipe"
+    script.write_text("nmrPipe -in in.fid | nmrPipe -fn EM -lb 1 -out out.ft")
+    source=old/"batch.json"
+    save_batch_manifest({"schema_version":"1","kind":"batch_manifest","backend":"numpy","threads":1,
+                         "memory_bytes":64<<20,"pipe_script":"process.pipe",
+                         "items":[{"item_id":"one","input":"in.nmrh5","output":"out.nmrh5"}]},source)
+    workbench._batch_accept_manifest(source,load_batch_manifest(source),None,None)
+    destination=new/"batch.json"
+    _save_manifest(workbench,destination)
+    saved=load_batch_manifest(destination)
+    assert Path(saved["pipe_script"]).resolve()==script
+    assert Path(saved["items"][0]["input"]).resolve()==old/"in.nmrh5"
+    assert Path(saved["items"][0]["output"]).resolve()==old/"out.nmrh5"

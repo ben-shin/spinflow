@@ -194,14 +194,35 @@ def contour_frame(dataset, component, frame, *, max_samples=192):
         else:
             positive = np.zeros(shape, dtype=dataset.data.dtype)
             negative = np.zeros(shape, dtype=dataset.data.dtype)
-            for out_y in range(shape[0]):
-                y0 = y_start + out_y * y_stride
-                for out_x in range(shape[1]):
-                    x0 = x_start + out_x * x_stride
-                    block = dataset.data[component, y0:min(y0 + y_stride, y_stop),
-                                         x0:min(x0 + x_stride, x_stop)]
-                    positive[out_y, out_x] = max(0., float(np.max(block)))
-                    negative[out_y, out_x] = min(0., float(np.min(block)))
+            # Splitting each source dimension is a reshape view even when a
+            # zoom leaves gaps between rows. Reduce full blocks together and
+            # keep the partial last row/column at their actual source extent.
+            full_y, full_x = (length // stride for length, stride in zip(lengths, strides))
+            y_end, x_end = full_y * y_stride, full_x * x_stride
+
+            def store_extrema(blocks, axes, selected):
+                reduced_shape = tuple(size for index, size in enumerate(blocks.shape)
+                                      if index not in axes)
+                upper = positive[selected].reshape(reduced_shape)
+                lower = negative[selected].reshape(reduced_shape)
+                # Scalar max(0., value)/min(0., value) returned positive zero
+                # for ties. Keep those exact bytes in this fallback path.
+                blocks.max(axis=axes, out=upper)
+                np.copyto(upper, 0, where=~(upper > 0))
+                blocks.min(axis=axes, out=lower)
+                np.copyto(lower, 0, where=~(lower < 0))
+
+            store_extrema(region[:y_end, :x_end].reshape(full_y, y_stride, full_x, x_stride),
+                          (1, 3), (slice(0, full_y), slice(0, full_x)))
+            if x_end < lengths[1]:
+                store_extrema(region[:y_end, x_end:].reshape(full_y, y_stride, -1),
+                              (1, 2), (slice(0, full_y), slice(full_x, full_x + 1)))
+            if y_end < lengths[0]:
+                store_extrema(region[y_end:, :x_end].reshape(-1, full_x, x_stride),
+                              (0, 2), (slice(full_y, full_y + 1), slice(0, full_x)))
+            if y_end < lengths[0] and x_end < lengths[1]:
+                store_extrema(region[y_end:, x_end:], (0, 1),
+                              (slice(full_y, full_y + 1), slice(full_x, full_x + 1)))
 
     coordinates, edges, units = [], [], []
     for axis, (start, stop), stride, count in zip(dataset.axes, bounds, strides, shape):

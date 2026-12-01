@@ -412,6 +412,7 @@ class Workbench(QtWidgets.QMainWindow):
         self._batch_capture_current_applied = False
         self._batch_preserve_loaded_settings = False
         self._batch_backend = None
+        self._batch_input_format = None
         self._batch_threads = 1
         self._batch_memory_bytes = None
         self._batch_pipe_script = None
@@ -1576,6 +1577,7 @@ class Workbench(QtWidgets.QMainWindow):
 
     def _batch_processing_mode_changed(self, *_args):
         mode = self.batch_processing_mode.currentData()
+        self._batch_input_format = None
         self._batch_pipe_script = None
         self._batch_capture_current_applied = mode == "applied"
         self._batch_preserve_loaded_settings = False
@@ -1638,6 +1640,7 @@ class Workbench(QtWidgets.QMainWindow):
             return parse_pipe_script(text, source_name=str(source))
 
         def done(parsed):
+            self._batch_input_format = None
             self._batch_pipe_script = source
             self._batch_operations = None
             self._batch_backend = backend
@@ -1693,6 +1696,8 @@ class Workbench(QtWidgets.QMainWindow):
             raise NMRNextError("INVALID_BATCH_MANIFEST", "Add at least one input item")
         record = {"schema_version": "1", "kind": "batch_manifest", "backend": self._batch_backend,
                   "threads": self._batch_threads, "memory_bytes": self._batch_memory_bytes, "items": items}
+        if self._batch_input_format is not None:
+            record["input_format"] = self._batch_input_format
         if include_labels:
             record["assignment_template"] = str(self._batch_template_path)
         if mode == "script":
@@ -1752,19 +1757,23 @@ class Workbench(QtWidgets.QMainWindow):
                         "Opening batch manifest and template…")
 
     def _batch_accept_manifest(self, path, manifest, template, template_path):
+        base = Path(path).resolve().parent
+        def effective(name):
+            return str((base / Path(name)).resolve())
         self._batch_manifest_path = Path(path)
         self._batch_manifest_snapshot = deepcopy(manifest)
         self._batch_manifest_dirty = False
         self._batch_plan_result = None
         self._batch_csv_path = None
         self._batch_backend = manifest["backend"]
+        self._batch_input_format = manifest.get("input_format")
         self._batch_threads = manifest["threads"]
         self._batch_memory_bytes = manifest["memory_bytes"]
         self._batch_operations = deepcopy(manifest.get("operations"))
         self._batch_capture_current_applied = False
         self._batch_pipe_script = None
         if template is not None:
-            self._batch_accept_template(template, template_path)
+            self._batch_accept_template(template, Path(effective(template_path)))
             self.batch_include_labels_check.setChecked(True)
         else:
             self._batch_template = None
@@ -1800,15 +1809,15 @@ class Workbench(QtWidgets.QMainWindow):
                     if column == 3:
                         cell.setData(QtCore.Qt.ItemDataRole.UserRole, deepcopy(axis_map))
                     elif column == 1:
-                        cell.setData(QtCore.Qt.ItemDataRole.UserRole, item["input"])
-                        cell.setToolTip(item["input"])
+                        cell.setData(QtCore.Qt.ItemDataRole.UserRole, effective(item["input"]))
+                        cell.setToolTip(effective(item["input"]))
                     elif column == 2:
-                        cell.setData(QtCore.Qt.ItemDataRole.UserRole, item["output"])
-                        cell.setToolTip(item["output"])
+                        cell.setData(QtCore.Qt.ItemDataRole.UserRole, effective(item["output"]))
+                        cell.setToolTip(effective(item["output"]))
                     self.batch_items_table.setItem(row, column, cell)
         finally:
             self.batch_items_table.blockSignals(False)
-        outputs = [Path(item["output"]) for item in manifest["items"]]
+        outputs = [Path(effective(item["output"])) for item in manifest["items"]]
         if outputs:
             self.batch_output_directory_edit.setText(str(outputs[0].parent))
         self._batch_manifest_dirty = False

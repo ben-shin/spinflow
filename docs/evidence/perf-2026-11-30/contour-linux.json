@@ -1,0 +1,345 @@
+{
+  "status": "PASS_LINUX_HEADLESS_CONTOUR_COMPARISON",
+  "environment": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "distribution": {
+      "PRETTY_NAME": "Ubuntu 26.04.1 LTS",
+      "VERSION_ID": "26.04",
+      "ID": "ubuntu"
+    },
+    "cpu": {
+      "vendor_id": "AuthenticAMD",
+      "model name": "AMD Ryzen 7 9800X3D 8-Core Processor"
+    },
+    "logical_cpu_count": 16,
+    "affinity_count": 16,
+    "wsl": "WSL2 as indicated by kernel; host wsl.exe version recorded separately",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "h5py": "3.16.0",
+      "nmrglue": "0.12",
+      "pytest": "9.2.0",
+      "pip": "26.2.2"
+    },
+    "Qt_installed": false,
+    "native_product_build": "NOT_INSTALLED",
+    "environment_scope": "isolated workspace venv, standard PyPI wheels; no sudo or system package modifications",
+    "wsl_host_version": "3.0.5.0",
+    "wslg_version": "1.0.79"
+  },
+  "benchmark": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "reference_file": "src/nmrnext/_viewport.py",
+    "reference_sha256": "0dfc4a63c634c2b5d72521bd8a21ccc3631081def5368ee4692322c0dc5f5d8e",
+    "candidate_file": "src/nmrnext/_viewport.py",
+    "candidate_sha256": "59d6d91355226b610ea5054d6fd1283cf95c12d649c89aaf916ffe51caea02a1",
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "QT_QPA_PLATFORM": null
+    },
+    "aggregation": [
+      {
+        "reference_ns": [
+          110708119,
+          116141086,
+          108178950,
+          111888619,
+          112453954,
+          109215975,
+          110167073,
+          113495073,
+          110112877
+        ],
+        "candidate_ns": [
+          23292996,
+          23476535,
+          23305289,
+          23225690,
+          23638277,
+          23801812,
+          23320727,
+          23133403,
+          23396061
+        ],
+        "reference_median_ms": 110.708119,
+        "candidate_median_ms": 23.320727,
+        "speedup": 4.747198447115307,
+        "name": "full_irregular",
+        "shape": [
+          1,
+          2048,
+          4096
+        ],
+        "ranges": null,
+        "grid_shape": [
+          187,
+          187
+        ],
+        "strides": [
+          11,
+          22
+        ],
+        "source_bytes": 33554432,
+        "output_array_bytes": 285752,
+        "exact_output_bytes": true,
+        "source_immutable": true,
+        "traced_peak_bytes_reference_candidate": [
+          304680,
+          351640
+        ]
+      },
+      {
+        "reference_ns": [
+          104345841,
+          108938142,
+          111984384,
+          104838932,
+          105851084,
+          110724949,
+          112329819,
+          108561376,
+          106252958
+        ],
+        "candidate_ns": [
+          18960833,
+          17926365,
+          19472029,
+          17967282,
+          19984524,
+          18808505,
+          19854171,
+          18185537,
+          19808229
+        ],
+        "reference_median_ms": 108.561376,
+        "candidate_median_ms": 18.960833,
+        "speedup": 5.725559420306059,
+        "name": "zoom_irregular",
+        "shape": [
+          1,
+          2048,
+          4096
+        ],
+        "ranges": [
+          [
+            -1906.0,
+            -113.0
+          ],
+          [
+            257.0,
+            3765.0
+          ]
+        ],
+        "grid_shape": [
+          180,
+          185
+        ],
+        "strides": [
+          10,
+          19
+        ],
+        "source_bytes": 33554432,
+        "output_array_bytes": 272256,
+        "exact_output_bytes": true,
+        "source_immutable": true,
+        "traced_peak_bytes_reference_candidate": [
+          291480,
+          335524
+        ]
+      },
+      {
+        "reference_ns": [
+          29413139,
+          29226905,
+          28916126,
+          28759915,
+          29423781,
+          29366621,
+          29232246,
+          29505697,
+          29026378
+        ],
+        "candidate_ns": [
+          29000015,
+          32556008,
+          29377237,
+          29105724,
+          29630919,
+          29092241,
+          29502962,
+          29372908,
+          29044963
+        ],
+        "reference_median_ms": 29.232246,
+        "candidate_median_ms": 29.372908,
+        "speedup": 0.9952111653364386,
+        "name": "full_existing_fast",
+        "shape": [
+          1,
+          2304,
+          4608
+        ],
+        "ranges": null,
+        "grid_shape": [
+          192,
+          192
+        ],
+        "strides": [
+          12,
+          24
+        ],
+        "source_bytes": 42467328,
+        "output_array_bytes": 301072,
+        "exact_output_bytes": true,
+        "source_immutable": true,
+        "traced_peak_bytes_reference_candidate": [
+          444372,
+          444452
+        ]
+      }
+    ],
+    "qt_draw": null,
+    "process_lifetime_peak": {
+      "bytes": 203366400,
+      "method": "getrusage(RUSAGE_SELF).ru_maxrss"
+    },
+    "memory_scope": "tracemalloc separate untimed call; includes traced NumPy scratch, excludes resident source/Qt opaque allocations; not process RSS",
+    "timing_scope": "single host sequential alternating arms, one warmup each, fixed caps/precision/levels; no timing during memory tracing"
+  },
+  "fresh_process_memory": {
+    "reference": {
+      "arm": "reference",
+      "process_lifetime_peak_before_call": {
+        "bytes": 143142912,
+        "method": "getrusage(RUSAGE_SELF).ru_maxrss"
+      },
+      "process_lifetime_peak_after_call": {
+        "bytes": 143142912,
+        "method": "getrusage(RUSAGE_SELF).ru_maxrss"
+      },
+      "scope": "fresh-process lifetime peak including interpreter, imports and source construction; not kernel-only allocation or subtraction estimate",
+      "source_bytes": 33554432,
+      "positive_digest": "c1eaba2d97484dc2c75880da41479ff921669cb0d23b48e9e6d2eb6f854e32cc",
+      "negative_digest": "47ea93987cb75361d4c1c93169d64c58ef14f72194003ca2a86f07bda9539023",
+      "reference_sha256": "0dfc4a63c634c2b5d72521bd8a21ccc3631081def5368ee4692322c0dc5f5d8e",
+      "candidate_sha256": "59d6d91355226b610ea5054d6fd1283cf95c12d649c89aaf916ffe51caea02a1"
+    },
+    "candidate": {
+      "arm": "candidate",
+      "process_lifetime_peak_before_call": {
+        "bytes": 142934016,
+        "method": "getrusage(RUSAGE_SELF).ru_maxrss"
+      },
+      "process_lifetime_peak_after_call": {
+        "bytes": 142934016,
+        "method": "getrusage(RUSAGE_SELF).ru_maxrss"
+      },
+      "scope": "fresh-process lifetime peak including interpreter, imports and source construction; not kernel-only allocation or subtraction estimate",
+      "source_bytes": 33554432,
+      "positive_digest": "c1eaba2d97484dc2c75880da41479ff921669cb0d23b48e9e6d2eb6f854e32cc",
+      "negative_digest": "47ea93987cb75361d4c1c93169d64c58ef14f72194003ca2a86f07bda9539023",
+      "reference_sha256": "0dfc4a63c634c2b5d72521bd8a21ccc3631081def5368ee4692322c0dc5f5d8e",
+      "candidate_sha256": "59d6d91355226b610ea5054d6fd1283cf95c12d649c89aaf916ffe51caea02a1"
+    }
+  },
+  "focused_regression": {
+    "passed": 29,
+    "failed": 0,
+    "seconds": 1.6,
+    "tests": [
+      "tests/test_viewport.py",
+      "tests/test_contour_reductions.py"
+    ],
+    "notes": "Includes cropped source-reshape shares-memory assertion; no Qt or native extension required."
+  },
+  "acquired_untimed_windows_comparison": {
+    "status": "PASS_UNTIMED_LOCAL_ACQUIRED_EQUIVALENCE",
+    "input_label": "approved processed_2d/plot_2d/nmrpipe_2d/test.ft2",
+    "input_bytes": 33556480,
+    "input_sha256": "7baaaf03137561a39a362ee35dfff0c5a7e480c3c2e0e9fdfe9befc7f6c503b8",
+    "source_shape": [
+      1,
+      2048,
+      4096
+    ],
+    "source_dtype": "float32",
+    "source_sample_sha256": "59f45c44d984d892ee622e449771a97f7411f0e89968ca2709243c4129caf887",
+    "selected_point_intervals_half_open": [
+      [
+        292,
+        1756
+      ],
+      [
+        585,
+        3511
+      ]
+    ],
+    "ranges": [
+      [
+        80.84811269339642,
+        159.2054419588013
+      ],
+      [
+        -86.9885323265777,
+        197.08563263953886
+      ]
+    ],
+    "arrays": {
+      "positive": {
+        "shape": [
+          183,
+          183
+        ],
+        "dtype": "float32",
+        "sha256": "0e7a88141b2eae76097620b20a66bbef909dcda6b352f4c4d428b9a9d4f56877",
+        "nonzero_count": 33489,
+        "reference_candidate_equal": true
+      },
+      "negative": {
+        "shape": [
+          183,
+          183
+        ],
+        "dtype": "float32",
+        "sha256": "0734e092a91daaa41d1c516af43f2f9286ee937b40fcc700ff683be6f46dfd4d",
+        "nonzero_count": 33446,
+        "reference_candidate_equal": true
+      },
+      "coordinates": [
+        {
+          "sha256": "b012f1db02c83143cb99cc6b501fbe3317add7efbf6be958cd46515ab82de6dd",
+          "count": 183,
+          "reference_candidate_equal": true
+        },
+        {
+          "sha256": "1c80e2a98a3902076737f5874d0cc405a6c675d2399491ebd3f5d542468239fe",
+          "count": 183,
+          "reference_candidate_equal": true
+        }
+      ],
+      "edges": [
+        {
+          "sha256": "287ae136540877f5a95a9fdcf060b6bec37cb67a8507448d981dcae4ff65fc44",
+          "count": 184,
+          "reference_candidate_equal": true
+        },
+        {
+          "sha256": "9e24f2911f636aaff42977f59315f206e9b8427dec58d142292104a444b1ff7b",
+          "count": 184,
+          "reference_candidate_equal": true
+        }
+      ]
+    },
+    "source_and_input_unchanged": true,
+    "scope": "existing processed plane; exact signed contour summaries and physical geometry inputs, no acquisition reprocessing or phase truth claim"
+  },
+  "scope": "Single WSL2 host, Ubuntu26.04/Python3.14; no Ubuntu24.04/CP313 qualification claim; no Linux Qt claim. Timed arms sequential and no package installations during timing."
+}

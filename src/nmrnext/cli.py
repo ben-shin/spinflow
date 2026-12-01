@@ -447,6 +447,26 @@ def _analysis_dispatch(args):
 
 
 def _dispatch(args):
+    if args.command == "batch-create":
+        from .batch import create_batch_manifest
+        recipe, _, target, memory, backend, threads = _load_recipe(args)
+        if (_format(target, recipe.get("output_format")) not in ("native", "hdf5", "nmrnext-hdf5")
+                or recipe.get("allow_losses")):
+            raise NMRNextError("UNSUPPORTED_BATCH_RECIPE", "Batch recipes require native output without loss acknowledgments")
+        mapping = {}
+        for pair in args.axis_map:
+            if "=" not in pair:
+                raise NMRNextError("INVALID_BATCH_MANIFEST", "--axis-map requires REFERENCE=TARGET")
+            reference, target_axis = pair.split("=", 1)
+            if not reference or not target_axis or reference in mapping:
+                raise NMRNextError("INVALID_BATCH_MANIFEST", "--axis-map requires distinct nonempty reference IDs")
+            mapping[reference] = target_axis
+        manifest = create_batch_manifest(Path(args.manifest), args.inputs,
+            output_dir=Path(args.output_dir), operations=recipe["operations"],
+            backend=backend, threads=threads, memory_bytes=memory,
+            input_format=recipe.get("input_format"),
+            assignment_template=args.assignment_template, axis_map=mapping)
+        return {"manifest_path": str(Path(args.manifest).resolve()), "total": len(manifest["items"])}, 0
     if args.command in ("batch-plan", "batch-run"):
         from .batch import plan_batch, run_batch
         if args.command == "batch-plan":
@@ -603,6 +623,14 @@ def _parser():
     demo.add_argument("--format")
     inspect=sub.add_parser("inspect",help="Inspect metadata and storage")
     inspect.add_argument("input");inspect.add_argument("--format");inspect.add_argument("--json",action="store_true");inspect.add_argument("--memory")
+    batch_create=sub.add_parser("batch-create",help="Save a batch manifest from one saved recipe and explicit inputs")
+    batch_create.add_argument("manifest")
+    batch_create.add_argument("--recipe",required=True)
+    batch_create.add_argument("--output-dir",required=True)
+    batch_create.add_argument("--assignment-template")
+    batch_create.add_argument("--axis-map",action="append",default=[],metavar="REFERENCE=TARGET")
+    batch_create.add_argument("inputs",nargs="+")
+    batch_create.set_defaults(backend=None,threads=None,memory=None)
     batch_plan=sub.add_parser("batch-plan",help="Preflight a saved batch manifest")
     batch_plan.add_argument("manifest")
     batch_run=sub.add_parser("batch-run",help="Run a saved batch manifest serially")

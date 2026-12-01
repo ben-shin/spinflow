@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "checkpoint": "2026-12-01, before development publication",
+  "scope": "Extra local Ubuntu26/WSL Python3.14 native source-tree headless attempt; not primary Ubuntu24 CP312/313 wheel qualification",
+  "runtime_source_archive_sha256": "01c73da53fa2c2fa3f6b1114a5873280be38997c81fe9a02073f0ae80dba6595",
+  "native_sha256": "f5a14fecb3c5188febafb5089d5e2e94bb414629918b535a345b53e5ebd2c58b",
+  "native_version": "0.4.0b2",
+  "native_build_import": "PASS; unchanged baseline C++ inputs, private matching Ubuntu headers, no system package installation",
+  "first_full_attempt": {
+    "exit_code": 1,
+    "passed": 1198,
+    "failed": 10,
+    "deselected": 3,
+    "skipped": 0,
+    "passing_subtests": 85,
+    "pytest_seconds": 313.43,
+    "elapsed_seconds_diagnostic": 316.5306433059741,
+    "source_and_native_unchanged": true
+  },
+  "diagnosed_environment_groups": {
+    "isolated_CLI_cases_without_installed_package": 6,
+    "replacement_inode_checks_on_DrvFS": 2,
+    "fixed_subprocess_startup_timeout": 1,
+    "unchanged_license_export_line_endings": 1
+  },
+  "license_lineage": {
+    "path": "third_party/pybind11/LICENSE",
+    "git_blob_sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+    "git_blob_bytes": 1684,
+    "git_blob_crlf": 0,
+    "candidate_sha256": "5494773a5dcf654c0c3c844fbb11cfc4f898ea0ea44cf467f29e5c99097da6e7",
+    "candidate_bytes": 1713,
+    "candidate_crlf": 29,
+    "frozen_equals_candidate": true,
+    "real_workcopy_equals_candidate": true,
+    "normalized_candidate_equals_git_blob": true,
+    "changed_by_candidate": false
+  },
+  "corrected_environment_status": "Normal Linux installation/filesystem and canonical Git-license checks are underway at this checkpoint; no passing full-suite rerun claimed",
+  "criteria_unchanged": true,
+  "CI_status": "Exact development-commit CI remains pending publication at this checkpoint"
+}

@@ -120,6 +120,37 @@ def test_physical_peak_separation_is_absolute_for_descending_axes():
     assert len(r["peaks"]) == 3
 
 
+@pytest.mark.parametrize("sign,polarity", [("positive", 1), ("negative", -1)])
+def test_singleton_mask_islands_need_a_valid_strictly_lower_neighbor(sign, polarity):
+    d = spectrum(np.array([0, 3, 0, 0, 4, 0, 0, 5, 0])*polarity)
+    mask = np.array([0, 1, 0, 0, 1, 0, 0, 1, 0], dtype=bool)
+    assert pick_peaks(d, sign=sign, threshold=0, baseline="none", mask=mask)["peaks"] == []
+    mask[2] = True
+    peak, = pick_peaks(d, sign=sign, threshold=0, baseline="none", mask=mask)["peaks"]
+    assert peak["points"] == {"f0": 1}
+    assert peak["intensity"] == 3*polarity
+    assert peak["flags"] == ["mask_edge"]
+
+
+def test_unmasked_peak_flags_match_explicit_all_included_mask():
+    y = np.zeros((10, 12)); y[0, 0] = -7; y[4:6, 4:6] = 5; y[8, 10] = 5
+    d = spectrum(y)
+    implicit = pick_peaks(d, sign="both", threshold=0, baseline="none")
+    explicit = pick_peaks(d, sign="both", threshold=0, baseline="none", mask=np.ones_like(y, dtype=bool))
+    assert implicit["parameters"]["mask_digest"] is None
+    assert explicit["parameters"]["mask_digest"] is not None
+    explicit["parameters"]["mask_digest"] = None
+    assert implicit == explicit
+
+
+def test_singleton_and_plateau_keep_equal_height_ties_and_cap():
+    d = spectrum([0., 4., 4., 0., -4., -0., 4., 0., -4., 0.])
+    report = pick_peaks(d, sign="both", baseline="none", threshold=0, max_peaks=3)
+    assert [peak["points"] for peak in report["peaks"]] == [{"f0": 1}, {"f0": 4}, {"f0": 6}]
+    assert [peak["flags"] for peak in report["peaks"]] == [["plateau"], [], []]
+    assert "max_peaks_reached" in report["flags"]
+
+
 def test_noise_estimate_sparse_signals_and_user_baseline():
     rng = np.random.default_rng(42)
     y = rng.normal(10,.2,40000); y[500] += 8.; y[10000] -= 8.

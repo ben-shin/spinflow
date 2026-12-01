@@ -14,7 +14,7 @@ import re
 from .analysis import (_overlaps, _region_bounds, dataset_digest,
                        integrate_regions, pick_peaks)
 from .errors import NMRNextError
-from .model import Axis, Dataset, finite, json_copy
+from .model import Axis, Dataset, _has_immutable_storage, finite, json_copy
 from .operations import quadrature_index_orientation
 from .regions import _coordinates, _selection
 
@@ -231,7 +231,10 @@ def measure_assignments(dataset: Dataset, template: dict, *, axis_map: dict[str,
                 continue
             peak = peaks[0]
             points = {axis.id: selection[0][axis.id] + peak["points"][axis.id] for axis in dataset.axes}
-            integral_view = _view(dataset, support)
+            # Identical integer support means identical samples and axes. Keep
+            # dynamic subclass properties on their original public-copy path.
+            integral_view = (view if _has_immutable_storage(dataset) and selection[:2] == support[:2]
+                             else _view(dataset, support))
             local = {k: [v - support[0][k] for v in pair] for k, pair in region["point_bounds"].items()}
             result = integrate_regions(integral_view, [{"id": a["assignment_id"], "bounds": local, "unit": "points"}], channel=t["analysis_channel"])
             integral, = result["regions"]

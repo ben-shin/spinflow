@@ -184,3 +184,87 @@ def test_import_preserves_crlf_original_bytes_and_caps_large_script(tmp_path):
     assert refused.returncode==2
     assert json.loads(refused.stderr)["error"]["code"]=="INVALID_SCRIPT"
     assert not target.exists()
+
+
+def test_batch_create_reuses_gui_recipe_settings_and_runs_duplicate_basenames(tmp_path):
+    source, dataset = _source(tmp_path)
+    other = tmp_path / "other"
+    other.mkdir()
+    duplicate = other / source.name
+    duplicate.write_bytes(source.read_bytes())
+    outputs = tmp_path / "results"
+    outputs.mkdir()
+    recipe = tmp_path / "workflow.json"
+    operations = [{"op":"reference", "axis":"h", "reference_ppm":4.8, "reference_hz":0., "observation_mhz":500.},
+                  {"op":"crop", "axis":"h", "start":1, "stop":8}]
+    settings = {"schema_version":"1", "input":"old-source.nmrh5", "output":"old-result.nmrh5",
+                "input_format":"native", "output_format":"native", "allow_losses":[],
+                "operations":operations, "backend":"numpy", "threads":1,"memory_bytes":64<<20}
+    recipe.write_text(json.dumps(settings))
+    manifest = tmp_path / "created.json"
+    made = _command("batch-create",manifest,"--recipe",recipe,"--output-dir",outputs,source,duplicate)
+    assert made.returncode == 0, made.stderr
+    saved = json.loads(manifest.read_text())
+    assert saved["operations"] == operations
+    assert saved["input_format"] == "native"
+    assert {k:saved[k] for k in ("backend","threads","memory_bytes")} == {k:settings[k] for k in ("backend","threads","memory_bytes")}
+    assert [item["input"] for item in saved["items"]] == [str(source),str(duplicate)]
+    assert [item["item_id"] for item in saved["items"]] == ["item-0001","item-0002"]
+    assert [Path(item["output"]).name for item in saved["items"]] == ["0001-source.nmrh5","0002-source.nmrh5"]
+    assert list(outputs.iterdir()) == []
+    plan = _command("batch-plan",manifest)
+    assert plan.returncode == 0 and not json.loads(plan.stdout)["refusals"]
+    run = _command("batch-run",manifest)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout)["completed"] == 2
+    from nmrnext.io import read_dataset
+    from nmrnext.operations import run_operations
+    expected = run_operations(dataset, operations, backend="numpy")
+    for item in saved["items"]:
+        actual = read_dataset(item["output"])
+        np.testing.assert_array_equal(actual.data, expected.data)
+        assert actual.to_metadata() == expected.to_metadata()
+    original = manifest.read_bytes()
+    again = _command("batch-create",manifest,"--recipe",recipe,"--output-dir",outputs,source)
+    assert again.returncode == 2 and manifest.read_bytes() == original
+
+
+def test_batch_create_optional_template_and_explicit_mapping(tmp_path):
+    _, old = _batch_manifest(tmp_path, two=False)
+    recipe = tmp_path / "workflow.json"
+    recipe.write_text(json.dumps({"schema_version":"1","input":"old.nmrh5","output":"new.nmrh5",
+                                 "operations":[],"backend":"numpy"}))
+    outputs = tmp_path / "results"
+    outputs.mkdir()
+    manifest = tmp_path / "created.json"
+    proc = _command("batch-create",manifest,"--recipe",recipe,"--output-dir",outputs,
+                    "--assignment-template",old["assignment_template"],"--axis-map","h=h",old["items"][0]["input"])
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(manifest.read_text())["items"][0]["axis_map"] == {"h":"h"}
+    run = _command("batch-run",manifest)
+    assert run.returncode == 0, run.stderr
+    rows=json.loads(Path(json.loads(run.stdout)["json_path"]).read_text())["rows"]
+    assert rows[0]["height"] == 6 and rows[0]["volume"] == 20
+
+
+@pytest.mark.parametrize("change",["output_format","losses","duplicate_map","map_without_template","missing_input","invalid_threads","unknown_recipe_field"])
+def test_batch_create_refuses_unsupported_settings_without_manifest_or_outputs(tmp_path,change):
+    source,_ = _source(tmp_path)
+    outputs=tmp_path/"results"
+    outputs.mkdir()
+    recipe=tmp_path/"recipe.json"
+    config={"schema_version":"1","input":"old.nmrh5","output":"new.nmrh5","operations":[],"backend":"numpy"}
+    extra=[]
+    if change=="output_format": config["output_format"]="nmrpipe-real"
+    elif change=="losses": config["allow_losses"]=["metadata"]
+    elif change=="duplicate_map": extra=["--axis-map","h=h","--axis-map","h=x"]
+    elif change=="map_without_template": extra=["--axis-map","h=h"]
+    elif change=="missing_input": source=tmp_path/"missing.nmrh5"
+    elif change=="invalid_threads": config["threads"]=0
+    else: config["shell"]="never executed"
+    recipe.write_text(json.dumps(config))
+    manifest=tmp_path/"created.json"
+    result=_command("batch-create",manifest,"--recipe",recipe,"--output-dir",outputs,*extra,source)
+    assert result.returncode==2
+    assert "error" in json.loads(result.stderr)
+    assert not manifest.exists() and list(outputs.iterdir())==[]

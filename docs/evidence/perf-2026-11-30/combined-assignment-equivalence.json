@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "FINAL_A1_A2_UNTIMED_ASSIGNMENT_EQUIVALENCE",
+  "timed_calls": 0,
+  "cases": {
+    "many": {
+      "affinity": {
+        "kind": "cpu_id",
+        "value": 0
+      },
+      "analysis_sha256": "5d3386060c0d889b99d02818fa3ee264e3c9bb9e55df5c857862106ed08df791",
+      "arm": "after",
+      "assignments_sha256": "601633f19fd08264b62b7afd3d35f82df2eb5fc8b3c0c14e39d519e035a8d445",
+      "case": "many",
+      "cpu_ns": [],
+      "input_dataset_digest": "23e357a86793bd8c827924185652a1005fe329fe2e922cc84f9590c30a13422c",
+      "input_file": null,
+      "numpy": "2.5.4",
+      "operations_sha256": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3",
+      "output_canonical_bytes": 946092,
+      "output_sha256": "82d77646341136d40e351e4559146aa4ca62737a1db809b8c385a7a25c5b14ad",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "row_count": 1000,
+      "row_status_histogram": {
+        "measured": 1000
+      },
+      "rss": {
+        "lifetime_peak_rss_kib": 123980
+      },
+      "scipy": "1.18.1",
+      "source_arm": "after",
+      "template_sha256": "174b42eb0d5085bad3a57f0f88af9916e348ac5fdd11a146788211fd34def9eb",
+      "traced_peak_bytes_separate_untimed_call": null,
+      "wall_ns": []
+    },
+    "real": {
+      "affinity": {
+        "kind": "cpu_id",
+        "value": 0
+      },
+      "analysis_sha256": "5d3386060c0d889b99d02818fa3ee264e3c9bb9e55df5c857862106ed08df791",
+      "arm": "after",
+      "assignments_sha256": "601633f19fd08264b62b7afd3d35f82df2eb5fc8b3c0c14e39d519e035a8d445",
+      "case": "real",
+      "cpu_ns": [],
+      "input_dataset_digest": "3e5c4c22a409cd060c30e256b45ece87e67221f9472466c3b92cea2d1552e7c8",
+      "input_file": {
+        "name": "test.ft2",
+        "sha256": "7baaaf03137561a39a362ee35dfff0c5a7e480c3c2e0e9fdfe9befc7f6c503b8"
+      },
+      "numpy": "2.5.4",
+      "operations_sha256": "6bb7c1eb53780688d60bfcfd1c854e78d44a1f447e5590251824447f6678ceb3",
+      "output_canonical_bytes": 5538,
+      "output_sha256": "a096c55f7709341e34b32c5d679fb55aac7b23961f69e83c7d8232375f628116",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "row_count": 5,
+      "row_status_histogram": {
+        "ambiguous": 1,
+        "measured": 4
+      },
+      "rss": {
+        "lifetime_peak_rss_kib": 199392
+      },
+      "scipy": "1.18.1",
+      "source_arm": "after",
+      "template_sha256": "d1795e0134cc5e12d0201b8f8a65348eda28eaf9d55f1a018cfa7aab6b3349e9",
+      "traced_peak_bytes_separate_untimed_call": null,
+      "wall_ns": []
+    }
+  }
+}

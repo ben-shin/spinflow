@@ -1,0 +1,11 @@
+# Linux signed-contour follow-up, 2026-11-30
+
+The unchanged frozen candidate was compared with base515bb902 in Ubuntu26.04.1 LTS on WSL2 3.0.5.0/kernel6.18.58.1-microsoft-standard-WSL2, AMD Ryzen7 9800X3D,16 logical CPUs. Python3.14.4 and the exact project NumPy2.5.4/SciPy1.18.1/h5py3.16.0/nmrglue0.12 pins were installed from official binary PyPI wheels in an isolated venv. No system packages were changed. This is a local WSL result, not an Ubuntu24.04 CP313 release-wheel qualification.
+
+The timed planes are deterministic synthetic float32 arrays; the acquired-plane check below is untimed. With9 sequential alternating pairs and external runtime thread variables fixed to1, full irregular2048x4096 aggregation measured110.71â†’23.32ms (4.75x), partial zoom108.56â†’18.96ms (5.73x), and the unchanged contiguous/divisible fast path29.23â†’29.37ms (0.995x). All signed array bytes, coordinates and edges match exactly and source storage remains immutable. No Qt was installed or timed on Linux; Windows actual offscreen draw results remain separate.
+
+Two fresh processes reported lifetime peak RSS143142912/142934016 bytes (reference/candidate). Both were already at that peak before aggregation because interpreter/imports and fixture creation dominate; this is not evidence of kernel memory savings. Untimed traced allocation results are retained separately in the JSON. Focused viewport/regression tests passed29/29, including shared-storage reshapes for cropped regions. No cache is retained.
+
+One additional untimed Windows check used the approved local processed2D spectrum,33556480 bytes, SHA2567baaaf03137561a39a362ee35dfff0c5a7e480c3c2e0e9fdfe9befc7f6c503b8. A partial zoom produced183x183 positive and negative grids, both nonempty; baseline/candidate array bytes, coordinates and physical edges matched exactly. The complete input and immutable source digest were unchanged. This demonstrates geometry-input equivalence for that existing processed plane, not new acquisition processing or phase truth.
+
+[Detailed sanitized evidence](contour-linux.json) contains all timing samples, versions, source identities, traced allocations, process-memory scope, and acquired output hashes. The reproducible driver remains `benchmarks/contour_workload.py`; see [Windows evidence and command](contour.md). No source changes followed the frozen candidate.

@@ -35,6 +35,12 @@ def quadrature_index_orientation(dataset):
     records, undo only coordinate reflections after the most recent FFT so that
     saved pre-field native spectra retain their original quadrature meaning.
     """
+    if _has_immutable_storage(dataset):
+        # This resolver only reads the owned normalized records and returns a
+        # fresh dict. Avoid defensive copies for internal reads, without caching
+        # an orientation or weakening public metadata/provenance isolation.
+        return _quadrature_orientation(dataset.axes, dataset.complex_axes,
+                                       dataset._metadata, dataset._provenance)
     return _quadrature_orientation(dataset.axes, dataset.complex_axes, dataset.metadata, dataset.provenance)
 
 

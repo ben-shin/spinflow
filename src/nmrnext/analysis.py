@@ -242,7 +242,7 @@ def pick_peaks(dataset, *, channel=0, sign="positive", threshold=None, snr=5.,
     centered = data - offset
     candidates = []
     structure = np.ones((3,) * data.ndim, dtype=bool)
-    near_mask = ndimage.maximum_filter(~valid, size=3, mode="constant", cval=0)
+    near_mask = None if mask is None else ndimage.maximum_filter(~valid, size=3, mode="constant", cval=0)
     for polarity in ((1, -1) if sign == "both" else (1,) if sign == "positive" else (-1,)):
         work = np.where(valid, polarity * centered, -np.inf)
         maximum = ndimage.maximum_filter(work, size=3, mode="constant", cval=-np.inf)
@@ -251,22 +251,31 @@ def pick_peaks(dataset, *, channel=0, sign="positive", threshold=None, snr=5.,
         if count > 50000:
             raise NMRNextError("TOO_MANY_CANDIDATES", "More than 50000 peak candidates; raise threshold or crop")
         for label, region in enumerate(ndimage.find_objects(labels), start=1):
-            pts = np.argwhere(labels[region] == label)
-            pts += np.array([s.start for s in region])
-            distances = np.sum((pts - pts.mean(axis=0))**2, axis=1)
-            point = tuple(int(v) for v in pts[np.argmin(distances)])
             neighborhood = tuple(slice(max(0, s.start-1), min(size, s.stop+1)) for s, size in zip(region, data.shape))
-            plateau = labels[neighborhood] == label
-            border = ndimage.binary_dilation(plateau, structure=structure) & ~plateau & valid[neighborhood]
-            if not np.any(work[neighborhood][border] < work[point]):
+            singleton = all(s.stop-s.start == 1 for s in region)
+            if singleton:
+                point = tuple(s.start for s in region)
+                # Dilation of a single point covers this entire neighborhood.
+                # Including the center is harmless: it is never strictly lower
+                # than itself. Masked neighbors still cannot establish a peak.
+                lower_neighbor = np.any(work[neighborhood][valid[neighborhood]] < work[point])
+            else:
+                pts = np.argwhere(labels[region] == label)
+                pts += np.array([s.start for s in region])
+                distances = np.sum((pts - pts.mean(axis=0))**2, axis=1)
+                point = tuple(int(v) for v in pts[np.argmin(distances)])
+                plateau = labels[neighborhood] == label
+                border = ndimage.binary_dilation(plateau, structure=structure) & ~plateau & valid[neighborhood]
+                lower_neighbor = np.any(work[neighborhood][border] < work[point])
+            if not lower_neighbor:
                 # A constant spectrum or isolated mask island is not a peak.
                 continue
             flags = []
-            if len(pts) > 1:
+            if not singleton:
                 flags.append("plateau")
             if any(p == 0 or p == size - 1 for p, size in zip(point, data.shape)):
                 flags.append("spectrum_edge")
-            if near_mask[point]:
+            if near_mask is not None and near_mask[point]:
                 flags.append("mask_edge")
             candidates.append((abs(float(centered[point])), point, polarity, flags))
     candidates.sort(key=lambda item: (-item[0], item[1], -item[2]))
@@ -339,12 +348,25 @@ def _region_bounds(dataset, regions):
 
 def _overlaps(regions):
     overlaps = {r["id"]: [] for r in regions}
-    for index, left in enumerate(regions):
-        for right in regions[index+1:]:
+    if len(regions) < 2:
+        return overlaps
+    # Parsed regions have positive-width bounds on the same axes. Sweep one
+    # axis so disjoint boxes never enter the all-axis intersection check.
+    axis = next(iter(regions[0]["point_bounds"]))
+    ordered = sorted(enumerate(regions), key=lambda item: item[1]["point_bounds"][axis][0])
+    active = []
+    for index, right in ordered:
+        start = right["point_bounds"][axis][0]
+        active = [(i, r) for i, r in active if r["point_bounds"][axis][1] > start]
+        for other_index, left in active:
             if all(max(pair[0], right["point_bounds"][axis][0]) < min(pair[1], right["point_bounds"][axis][1])
                    for axis, pair in left["point_bounds"].items()):
-                overlaps[left["id"]].append(right["id"])
-                overlaps[right["id"]].append(left["id"])
+                overlaps[left["id"]].append(index)
+                overlaps[right["id"]].append(other_index)
+        active.append((index, right))
+    # Public reports use original input order, including each overlap list.
+    for identity, indices in overlaps.items():
+        overlaps[identity] = [regions[i]["id"] for i in sorted(indices)]
     return overlaps
 
 

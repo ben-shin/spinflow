@@ -289,3 +289,91 @@ def test_signed_2d_volume_and_axis_rename_preserve_parent_mapping():
     assert row["status"] == "measured" and row["height"] == -7.
     assert row["volume"] == -42. and row["volume_unit"] == "intensity*Hz^2"
     assert row["parent_points"] == {"x": 2, "y": 2}
+
+
+@pytest.mark.parametrize("dimensions", [1, 2])
+def test_overlap_sweep_matches_pairwise_oracle_in_original_order(dimensions):
+    from nmrnext.analysis import _overlaps
+    rng = np.random.default_rng(20261130)
+    regions = []
+    for index in range(150):
+        starts = rng.integers(0, 30, size=dimensions)
+        widths = rng.integers(1, 10, size=dimensions)
+        regions.append({"id": str(index), "point_bounds": {
+            str(axis): [float(start), float(start+width)]
+            for axis, (start, width) in enumerate(zip(starts, widths))}})
+    # Include touching endpoints, duplicate geometry, nested boxes and ties.
+    regions.extend({"id": str(150+i), "point_bounds": {
+        str(axis): list(pair) for axis in range(dimensions)}}
+        for i, pair in enumerate(([0., 1.], [1., 2.], [0., 1.], [0., 40.], [.25, .75])))
+    rng.shuffle(regions)
+    expected = {r["id"]: [] for r in regions}
+    for i, left in enumerate(regions):
+        for right in regions[i+1:]:
+            if all(max(lo, right["point_bounds"][axis][0]) < min(hi, right["point_bounds"][axis][1])
+                   for axis, (lo, hi) in left["point_bounds"].items()):
+                expected[left["id"]].append(right["id"])
+                expected[right["id"]].append(left["id"])
+    before = deepcopy(regions)
+    assert _overlaps(regions) == expected
+    assert regions == before
+    assert _overlaps([]) == {}
+    assert _overlaps(regions[:1]) == {regions[0]["id"]: []}
+
+
+@pytest.mark.parametrize("same_support", [True, False])
+def test_assignment_view_reuse_preserves_complete_report(monkeypatch, same_support):
+    from nmrnext import assignments
+    d = spectrum()
+    t = template(d, integration=(1.25, 4.75) if same_support else (2.25, 3.75))
+    original = assignments._view
+    views = []
+    def record(*args):
+        view = original(*args)
+        views.append(view)
+        return view
+    monkeypatch.setattr(assignments, "_view", record)
+    optimized = assignments.measure_assignments(d, t, axis_map={"h": "h"})
+    assert len(views) == (1 if same_support else 2)
+    monkeypatch.setattr(assignments, "_has_immutable_storage", lambda ds: False)
+    unshared = assignments.measure_assignments(d, t, axis_map={"h": "h"})
+    assert optimized == unshared
+    assert all(not view.data.flags.writeable for view in views)
+
+
+def test_orientation_owned_reads_preserve_metadata_history_isolation():
+    from nmrnext.operations import _quadrature_orientation
+    axis = Axis("h", 5, domain="frequency", unit="Hz", step=-1)
+    metadata = {"other": {"list": [1, 2]}}
+    history = [{"operation": {"op": "fft", "axis": "h"}},
+               {"operation": {"op": "reference", "axis": "h", "frequency_scale": -1}}]
+    d = Dataset(np.zeros((2, 5)), [axis], ["h"], metadata, history)
+    expected = _quadrature_orientation(d.axes, d.complex_axes, d.metadata, d.provenance)
+    metadata["quadrature_index_orientation"] = {"h": -1}
+    history[-1]["operation"]["frequency_scale"] = 7
+    exported = d.provenance
+    exported[-1]["operation"]["frequency_scale"] = 99
+    result = quadrature_index_orientation(d)
+    assert result == expected == {"h": 1}
+    result["h"] = -1
+    assert quadrature_index_orientation(d) == expected
+    assert d.metadata == {"other": {"list": [1, 2]}}
+    assert d.provenance[-1]["operation"]["frequency_scale"] == -1
+
+
+def test_orientation_subclass_keeps_public_dynamic_properties():
+    class Dynamic(Dataset):
+        declared = 1
+        @property
+        def metadata(self):
+            return {"quadrature_index_orientation": {"h": self.declared}}
+        @property
+        def provenance(self):
+            return []
+    d = Dynamic(np.zeros((2, 5)), [Axis("h", 5, domain="frequency", unit="Hz")], ["h"])
+    assert quadrature_index_orientation(d) == {"h": 1}
+    d.declared = -1
+    assert quadrature_index_orientation(d) == {"h": -1}
+    d.declared = 0
+    with pytest.raises(NMRNextError, match="quadrature_index_orientation"):
+        quadrature_index_orientation(d)
